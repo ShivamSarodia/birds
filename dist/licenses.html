@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licenses · Baybird</title>
+<link rel="icon" href="mark.svg">
+<style>
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2);font-weight:100 900}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2);font-weight:100 900}
+*{box-sizing:border-box}
+body{background:#fbfaf6;color:#193e34;font:16px/1.55 DM,Arial,sans-serif;margin:0 auto;padding:30px 20px 70px;max-width:760px}
+h1,h2{font:600 2.35rem/1.15 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:26px 0 12px}
+h2{font-size:1.55rem}
+p{margin:8px 0}
+a{color:#18634d;text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid #dd963d;outline-offset:2px}
+input{width:100%;border:1px solid #aabcb2;padding:10px 12px;background:white;color:inherit;border-radius:10px;font:inherit;margin:8px 0}
+section{padding:16px 0;border-bottom:1px solid #dbe1d6;overflow-wrap:anywhere}
+h3{font-size:1rem;margin:0 0 4px}
+section p{font-size:.94rem;margin:4px 0}
+#status{color:#536960;font-size:.91rem}
+</style>
+</head>
+<body>
+<a href="./">← Baybird</a>
+<main>
+<h1>Licenses</h1>
+<h2>Data</h2>
+<p>Taxonomy and checklist data include the <a href="https://californiabirds.org/ca_list.asp">California Bird Records Committee checklist</a> and <a href="https://www.inaturalist.org/">iNaturalist</a>.</p>
+<p>Measurements and ecological traits are summarized from <a href="https://doi.org/10.1111/ele.13898">Tobias et al. (2022), AVONET</a>, using the <a href="https://doi.org/10.6084/m9.figshare.16586228.v7">eBird taxonomy dataset</a>.</p>
+<p>Statewide records come from <a href="https://www.inaturalist.org/observations?taxon_id=3&amp;quality_grade=research&amp;place_id=14">iNaturalist research-grade observations</a>. Seasonal range estimates use aggregated <a href="https://www.gbif.org/">GBIF</a> and iNaturalist observations with geography from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+<p>The Emeryville collection uses aggregated records from the Cornell Lab of Ornithology, <a href="https://doi.org/10.15468/aomfnb">eBird via GBIF</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Checklist times were matched to tide predictions from <a href="https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=9414816">NOAA’s Berkeley station</a>.</p>
+<p>Practice notes are adapted from <a href="https://fieldmark-ca.ssarodia.chatgpt.site/">Fieldmark</a>.</p>
+<h2>Fonts</h2>
+<p><a href="fonts/dmsans-LICENSE.txt">DM Sans</a> and <a href="fonts/fraunces-LICENSE.txt">Fraunces</a> are used under the SIL Open Font License.</p>
+<h2>Photographs</h2>
+<p>Each round shows four photos from the collection below. Each credit links to the original photo on iNaturalist. Photos may be resized, compressed or cropped for display. Adaptations retain the license shown.</p>
+<input type="search" id="search" aria-label="Search by bird or photographer" placeholder="Search by bird or photographer">
+<p id="status" role="status"></p>
+<div id="photos"></div>
+</main>
+<script src="birds.js"></script>
+<script src="emeryville.js?v=2"></script>
+<script src="photo-bank.js?v=1"></script>
+<script>
+const entries=birds.concat(emeryvilleExtras).map(b=>({...b,photos:b.photos.concat(extraPhotos[b.id]||[])})).sort((a,b)=>a.name.localeCompare(b.name));
+const photos=document.getElementById('photos');
+const search=document.getElementById('search');
+function link(text,href){
+ const a=document.createElement('a');
+ a.textContent=text;a.href=href;return a;
+}
+function render(){
+ const query=search.value.trim().toLowerCase();
+ const result=document.createDocumentFragment();
+ let count=0;
+ for(const bird of entries){
+  if(![bird.name,bird.latin,...bird.photos.map(p=>p[1])].some(text=>text.toLowerCase().includes(query)))continue;
+  const section=document.createElement('section');
+  const title=document.createElement('h3');
+  title.textContent=bird.name;
+  section.append(title);
+  bird.photos.forEach(([id,owner,code],i)=>{
+   const row=document.createElement('p');
+   const path=code==='cc0'?'publicdomain/zero/1.0/':'licenses/'+code.slice(3)+'/4.0/';
+   const label=code==='cc0'?'CC0 1.0':code.toUpperCase().replace('CC-','CC ')+' 4.0';
+   row.append(String(i+1)+'. ',link(owner,'https://www.inaturalist.org/photos/'+id),' · ',link(label,'https://creativecommons.org/'+path));
+   section.append(row);
+  });
+  result.append(section);count++;
+ }
+ photos.replaceChildren(result);
+ document.getElementById('status').textContent=count?count+' species':'No matches';
+}
+search.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>

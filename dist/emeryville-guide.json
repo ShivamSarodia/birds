@@ -1,0 +1,3049 @@
+{
+ "order:Charadriiformes": {
+  "title": "Watch the feet between pecks",
+  "tip": "Plovers often run, stop and pick a visible item using a short bill. Many sandpipers keep stepping while probing. Some sandpipers also pick from the surface, so compare eye size and bill length.",
+  "example": true,
+  "items": [
+   {
+    "name": "Recurvirostridae",
+    "caption": "Stilts and Avocets",
+    "notes": [
+     "Exceptionally long legs beneath bold, contrasting wings",
+     "The fine black bill is straight in the stilt and curves noticeably upward in the avocet.",
+     "Slender bodies show strong black-and-white wing patterns, with long legs extending far beyond the tail in flight.",
+     "In shallow water, avocets often sweep their bills sideways while stilts pick prey from the surface.",
+     "Yellowlegs also wade on long legs but have mottled upperparts and less contrasting wings."
+    ]
+   },
+   {
+    "name": "Haematopodidae",
+    "caption": "Black Oystercatcher",
+    "notes": [
+     "An entirely dark body with a brilliant bill",
+     "Adults have a heavy orange-red bill and a yellow eye ringed red.",
+     "A black head blends into a dark brown body without white wing stripes.",
+     "Look for pairs working rocky shorelines and calling in loud, piping bursts.",
+     "Young birds have darker bill tips and duller eyes than adults."
+    ]
+   },
+   {
+    "name": "Charadriidae",
+    "caption": "Plovers and Lapwings",
+    "notes": [
+     "A large eye and a stop-and-run gait",
+     "Most have a rounded head, large dark eye and relatively short, straight bill.",
+     "A short neck and upright stance often give a top-heavy appearance, sometimes accented by dark breast bands.",
+     "Often pause to scan, run several steps and snatch a single item from the surface.",
+     "Some small sandpipers also run and pause, so check for the plover’s rounded head and comparatively short bill."
+    ]
+   },
+   {
+    "name": "Scolopacidae",
+    "caption": "Sandpipers and Allies",
+    "notes": [
+     "Check how the bill reaches the prey",
+     "Bill shapes range from fine, short tips to very long probes that may curve upward or downward.",
+     "Compare leg length, how far the folded wings reach past the tail, and the pattern on the back.",
+     "Many walk steadily while picking or probing repeatedly, though phalaropes often swim and spin to stir prey.",
+     "Check posture and feeding rhythm when short-billed sandpipers feed by sight and resemble plovers."
+    ]
+   },
+   {
+    "name": "Laridae",
+    "caption": "Gulls, Terns, and Skimmers",
+    "notes": [
+     "Long-winged birds that often feed near the surface",
+     "Gulls usually have a hooked bill tip, terns a pointed bill, and skimmers an elongated lower mandible.",
+     "Long wings range from fairly broad in large gulls to sharply tapered in terns, often with a forked tail.",
+     "Gulls frequently glide and pick food from the surface, terns often plunge, and skimmers slice through the water.",
+     "When young gulls resemble jaegers, compare the bill tip, central tail feathers and pursuit style."
+    ]
+   }
+  ]
+ },
+ "order:Pelecaniformes": {
+  "title": "First clues",
+  "tip": "Confirm these clues with body shape and feeding movements. Broad groups can contain very different birds.",
+  "items": [
+   {
+    "name": "Pelecanidae",
+    "caption": "Pelicans",
+    "notes": [
+     "An enormous bill with a flexible throat pouch",
+     "The bill extends far beyond the head, with a small hook at the tip above a stretchable pouch.",
+     "A heavy body and very broad wings contrast with short legs and large webbed feet.",
+     "Brown Pelicans often plunge from the air, while American White Pelicans frequently swim together to herd fish.",
+     "Both tuck their necks in flight like herons, but pelicans have much larger bills and short, barely trailing legs."
+    ]
+   },
+   {
+    "name": "Ardeidae",
+    "caption": "Herons, Egrets, and Bitterns",
+    "notes": [
+     "A spear-shaped bill and a folding neck",
+     "Look for a straight, sharply pointed bill and an eye that aims down the bill toward prey.",
+     "Long toes and legs usually project beyond the tail in flight, while the neck folds back against the shoulders.",
+     "Many stand still or stalk slowly before striking, though some egrets actively chase fish through the shallows.",
+     "Bitterns and night herons may look short-necked until you see how far the neck extends during a strike."
+    ]
+   }
+  ]
+ },
+ "order:Accipitriformes": {
+  "title": "Watch what they eat",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Pandionidae",
+    "Aquatic prey",
+    "1 of 1 species"
+   ],
+   [
+    "Accipitridae",
+    "Land vertebrates",
+    "3 of 4 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Pandionidae",
+    "caption": "Osprey",
+    "notes": [
+     "Follow bent wings to dark wrist patches",
+     "A dark stripe crosses the eye and extends behind a mostly white head.",
+     "Long angled wings show dark wrist patches against largely white underparts.",
+     "Hovers over water before diving feet first, often carrying fish headfirst afterward.",
+     "A streaky breast band varies considerably. The dark eye stripe is more consistent."
+    ]
+   },
+   {
+    "name": "Accipitridae",
+    "caption": "Hawks, Eagles, and Kites",
+    "notes": [
+     "Compare the shape of the wings and tail",
+     "A strongly hooked bill projects from a feathered head, often beneath a prominent brow.",
+     "Soaring hawks and eagles tend toward broad wings, woodland hawks toward long tails, and many kites toward tapered wings.",
+     "Watch for prey searches from perches, low quartering flights or high circles, often followed by a feet-first pounce.",
+     "The Osprey belongs to a separate family and shows bowed wings, dark wrist patches and a dark eye stripe."
+    ]
+   }
+  ]
+ },
+ "order:Passeriformes": {
+  "groups": [
+   {
+    "title": "Thick, triangular bill",
+    "clue": "Start with sparrows and finches. Watch for a bird cracking seeds, either on the ground or clinging to a seed head.",
+    "members": [
+     "Passerellidae",
+     "Fringillidae",
+     "Passeridae"
+    ]
+   },
+   {
+    "title": "Tiny bird among leaves",
+    "clue": "Check for warblers and kinglets picking at leaf tips, chickadees hanging upside down or a vireo searching more deliberately.",
+    "members": [
+     "Parulidae",
+     "Regulidae",
+     "Paridae",
+     "Vireonidae",
+     "Aegithalidae"
+    ]
+   },
+   {
+    "title": "Upright on an exposed perch",
+    "clue": "A phoebe often dips its tail and darts out after insects. A smooth crest and dark mask point toward Cedar Waxwing.",
+    "members": [
+     "Tyrannidae",
+     "Bombycillidae"
+    ]
+   },
+   {
+    "title": "Close to bark or deep in cover",
+    "clue": "A creeper spirals up a trunk and a nuthatch can walk down it. Check for a wren flicking its tail in tangled brush.",
+    "members": [
+     "Certhiidae",
+     "Sittidae",
+     "Troglodytidae"
+    ]
+   },
+   {
+    "title": "Striding or hopping in the open",
+    "clue": "A thrush pauses between hops and a pipit pumps its tail. Starlings and blackbirds often walk through grass in flocks. Check a heavy bill for a crow or jay.",
+    "members": [
+     "Turdidae",
+     "Motacillidae",
+     "Sturnidae",
+     "Icteridae",
+     "Corvidae"
+    ]
+   }
+  ],
+  "title": "Watch the feeding pace, then the bill",
+  "tip": "Kinglets often flick their wings and hover or hang under twigs. Vireos usually move more deliberately, pausing to inspect leaves with a thicker, slightly hooked bill. Both may feed upside down, so posture alone is weak evidence.",
+  "example": true,
+  "items": [
+   {
+    "name": "Tyrannidae",
+    "caption": "Tyrant Flycatchers",
+    "notes": [
+     "Watch for a pause, pursuit and return",
+     "A broad bill base and bristles at the corners help many catch flying insects.",
+     "Most sit upright with a large-looking head, squared shoulders and a fairly straight tail.",
+     "Look for a bird scanning from a perch, flying out after prey and settling again.",
+     "Bluebirds also hunt from perches. Check bill width, wing bars and calls before deciding."
+    ]
+   },
+   {
+    "name": "Vireonidae",
+    "caption": "Hutton's Vireo",
+    "notes": [
+     "Check for a thick, slightly hooked bill",
+     "The pale eye ring usually breaks above the eye and connects to pale lores.",
+     "Olive-gray above, with two whitish wing bars and a short primary projection.",
+     "Slowly searches oak foliage, often repeating one nasal note for long stretches.",
+     "Ruby-crowned Kinglet flicks its wings more and shows black just below the lower wing bar."
+    ]
+   },
+   {
+    "name": "Corvidae",
+    "caption": "Crows, Jays, and Magpies",
+    "notes": [
+     "Substantial bills, strong feet and purposeful movements",
+     "Most have a strong, fairly straight bill, ranging from the nutcracker’s spike to the raven’s arch.",
+     "Broad wings and a sturdy build unite many, from blue jays to long-tailed magpies and black crows.",
+     "Watch for birds carrying food away to hide it or calling loudly to companions.",
+     "Dark grackles can resemble small crows. Compare bill depth, head size and how the tail folds."
+    ]
+   },
+   {
+    "name": "Paridae",
+    "caption": "Tits, Chickadees, and Titmice",
+    "notes": [
+     "Small, round-headed acrobats working the twigs",
+     "A short, stubby bill sits below a chickadee’s contrasting cap or a titmouse’s pointed crest.",
+     "Small rounded bodies, short wings and fairly long tails help them maneuver among branches.",
+     "Often hang beneath twigs, hold seeds against a branch to hammer them and trade chattering calls.",
+     "Nuthatches can join the same flock. Look for their longer pointed bills and shorter tails."
+    ]
+   },
+   {
+    "name": "Aegithalidae",
+    "caption": "Bushtit",
+    "notes": [
+     "Tiny round body with a long narrow tail",
+     "The bill is stubby, and adult females have pale eyes while males have dark eyes.",
+     "Soft gray-brown plumage lacks strong wing bars, and the tail looks disproportionately long.",
+     "Chattering flocks pour through shrubs, often dangling upside down to inspect leaves.",
+     "Blue-gray Gnatcatcher has a longer bill, white eye ring and white outer tail feathers."
+    ]
+   },
+   {
+    "name": "Regulidae",
+    "caption": "Ruby-crowned Kinglet",
+    "notes": [
+     "Look below the lower wing bar",
+     "A broken white eye ring surrounds a large-looking eye beside a needle-fine bill.",
+     "A black band borders the lower white wing bar. Males often hide the ruby crown.",
+     "Constantly flicks the wings and sometimes hovers briefly while picking insects from leaves.",
+     "Hutton’s Vireo has a heavier bill and a paler area immediately below the wing bars."
+    ]
+   },
+   {
+    "name": "Bombycillidae",
+    "caption": "Cedar Waxwing",
+    "notes": [
+     "Pale yellow belly and white undertail coverts",
+     "A smooth brown crest sweeps back from a black mask edged in white.",
+     "Warm brown grades into soft yellow below, with relatively plain gray wings.",
+     "Sociable flocks pass berries between birds and give very high, thin whistles.",
+     "Young birds are streaked. Both waxwings usually have yellow tips to their tails."
+    ]
+   },
+   {
+    "name": "Sittidae",
+    "caption": "Red-breasted Nuthatch",
+    "notes": [
+     "Black eye stripe beneath a white eyebrow",
+     "A bold white eyebrow and white cheek frame a dark stripe through the eye.",
+     "Short tail and blue-gray upperparts contrast with rusty orange or buff underparts.",
+     "It works down conifer trunks and gives a high, nasal, toy-horn call.",
+     "Females can look very pale below. The striped face is a better guide."
+    ]
+   },
+   {
+    "name": "Certhiidae",
+    "caption": "Brown Creeper",
+    "notes": [
+     "Slender curved bill and bark-patterned back",
+     "A pale eyebrow follows the curve of a long, thin, downturned bill.",
+     "Streaky brown upperparts blend into bark, while white underparts and stiff tail tips stand out.",
+     "It spirals up trunks, braces against its tail and flies down to another tree’s base.",
+     "Nuthatches often climb downward and have shorter tails and straighter bills."
+    ]
+   },
+   {
+    "name": "Troglodytidae",
+    "caption": "Bewick's Wren",
+    "notes": [
+     "Long white eyebrow and white tail corners",
+     "A strong white eyebrow extends behind the eye above a long, gently curved bill.",
+     "The plain grayish breast contrasts with brown upperparts and a long barred tail.",
+     "It twitches the raised tail sideways and sings varied whistles and trills from shrubs.",
+     "Northern House Wren usually lacks the bold eyebrow and conspicuous white tail corners."
+    ]
+   },
+   {
+    "name": "Sturnidae",
+    "caption": "European Starling",
+    "notes": [
+     "Short tail and sharply triangular wings",
+     "The straight pointed bill changes from dark in winter to yellow during breeding.",
+     "Adults gleam purple and green, with pale spots most obvious in fresh fall plumage.",
+     "It walks across lawns probing soil and gathers into dense, rapidly turning flocks.",
+     "Juveniles are plain gray-brown. The short tail and pointed bill help distinguish blackbirds."
+    ]
+   },
+   {
+    "name": "Turdidae",
+    "caption": "Thrushes",
+    "notes": [
+     "Watch for upright pauses and a level bill",
+     "Most show a relatively straight, medium-fine bill, often with a large eye or pale eye ring.",
+     "Shapes range from compact bluebirds to larger robins, and several woodland species have spotted breasts.",
+     "Many hop, stop and scan the ground or drop from perches. Woodland species often sing flutelike phrases.",
+     "Thrashers usually show longer tails and more curved bills. Bluebirds can hunt much like flycatchers."
+    ]
+   },
+   {
+    "name": "Passeridae",
+    "caption": "House Sparrow",
+    "notes": [
+     "Stout bill and a pale wing bar",
+     "Males show a gray crown and black bib. Females have a broad buff eyebrow.",
+     "The chunky body has a streaked brown back, short legs and relatively plain underparts.",
+     "Noisy groups hop around buildings and give repeated chirps from roof edges.",
+     "The male’s bib is partly hidden by pale feather tips in fresh fall plumage."
+    ]
+   },
+   {
+    "name": "Motacillidae",
+    "caption": "American Pipit",
+    "notes": [
+     "Frequent tail pumping and a thin pip-it call",
+     "A pale eye ring and eyebrow frame a fine bill and rather plain cheek.",
+     "Nonbreeding birds are usually brownish above with buff, streaked underparts and white outer tail feathers.",
+     "Loose flocks walk across fields and shorelines, dipping their tails repeatedly as they forage.",
+     "Siberian Pipit often looks whiter and more heavily marked. Leg color alone is unreliable."
+    ]
+   },
+   {
+    "name": "Fringillidae",
+    "caption": "Finches, Euphonias, and Allies",
+    "notes": [
+     "Watch the bill at work on seeds",
+     "Most have short, conical bills, but crossbills have overlapping tips and siskins have narrow points.",
+     "Many show a shallow tail notch or contrasting wing markings, with large differences between sexes in some species.",
+     "Often feed in flocks on cones, buds or seed heads and call through bouncing flights.",
+     "Sparrows and cardinals also have seed-cracking bills. Check face markings, wing pattern and calls together."
+    ]
+   },
+   {
+    "name": "Passerellidae",
+    "caption": "New World Sparrows",
+    "notes": [
+     "Read the face above a short seed bill",
+     "The pattern of crown stripes, eyebrows, cheek borders and throat patches often matters more than overall color.",
+     "Many have streaked brown backs and sturdy legs, though juncos and towhees can look strikingly plain or boldly colored.",
+     "Often hop and scratch in leaf litter or feed among grasses, diving toward cover when alarmed.",
+     "Finches and Old World buntings can look similar. Compare bill profile, tail shape and call notes."
+    ]
+   },
+   {
+    "name": "Icteridae",
+    "caption": "New World Blackbirds and Orioles",
+    "notes": [
+     "Check the pointed bill and how it probes",
+     "Most have a sharply pointed bill, although cowbirds and Bobolinks have shorter, deeper bills.",
+     "Forms range from long-tailed grackles to compact blackbirds, bright orioles and heavily streaked meadowlarks.",
+     "Many pry apart grass or fruit by opening the bill inside it, sometimes in large feeding flocks.",
+     "Cowbirds can look like finches. Check the pointed wings and habit of walking among larger blackbirds."
+    ]
+   },
+   {
+    "name": "Parulidae",
+    "caption": "New World Warblers",
+    "notes": [
+     "Fine bills and a wealth of face patterns",
+     "A slim pointed bill usually lacks the conspicuous hooked tip of a vireo.",
+     "Many have olive backs with bands, patches or streaks best checked on the wings, rump and undertail.",
+     "Many pick insects from foliage and give thin chips. Waterthrushes and Ovenbirds often walk on the ground.",
+     "Several species look very plain outside breeding season. Check feeding style and the exact placement of color."
+    ]
+   }
+  ]
+ },
+ "family:Anatidae": {
+  "groups": [
+   {
+    "title": "Long black neck",
+    "clue": "Look for a bulky bird with a white chinstrap. Canada Geese often graze upright or swim in family groups.",
+    "members": [
+     "Branta"
+    ]
+   },
+   {
+    "title": "Tail up in shallow water",
+    "clue": "Dabblers often tip forward to feed. Look for the shoveler’s spoon-shaped bill or a wigeon’s short, pale bill.",
+    "members": [
+     "Spatula",
+     "Mareca",
+     "Anas"
+    ]
+   },
+   {
+    "title": "Low in the water, diving often",
+    "clue": "Check scaup and their relatives for a broad bill and a compact body. A stiff tail tilted upward suggests a Ruddy Duck.",
+    "members": [
+     "Aythya",
+     "Oxyura"
+    ]
+   },
+   {
+    "title": "Large, heavy wedge of a bill",
+    "clue": "Think Surf Scoter. Look for a sloping forehead, dark body and either pale face patches or a swollen, colorful bill.",
+    "members": [
+     "Melanitta"
+    ]
+   },
+   {
+    "title": "Short bill and puffy head",
+    "clue": "Check goldeneyes and Buffleheads for a very short bill. A large white patch wrapping around the back of the head favors male Bufflehead.",
+    "members": [
+     "Bucephala"
+    ]
+   }
+  ],
+  "title": "Check how the bird gets underwater",
+  "tip": "Anas ducks often tip forward to reach below the surface, while Aythya usually dive completely. Watch repeated feeding attempts because either group can occasionally change tactics.",
+  "example": true,
+  "items": [
+   {
+    "name": "Branta",
+    "caption": "Canada Goose",
+    "notes": [
+     "Long black neck with a white chinstrap",
+     "Look for a long black bill blending into a gently sloping forehead.",
+     "A large brown body contrasts with the black neck and pale breast.",
+     "Deep resonant honks often announce flocks flying in a V.",
+     "Neck length changes with posture. Small birds overlap with large Cackling Geese."
+    ]
+   },
+   {
+    "name": "Spatula",
+    "caption": "Northern Shoveler",
+    "notes": [
+     "Oversized bill broadens into a spoon",
+     "The bill widens dramatically toward the tip in both sexes.",
+     "Drakes show a white chest and chestnut sides. Females are mottled brown.",
+     "Groups often swim in tight circles filtering food from the surface.",
+     "A resting bird can hide its bill. Look for the white inner wing patch."
+    ]
+   },
+   {
+    "name": "Mareca",
+    "caption": "Eurasian Wigeon, American Wigeon",
+    "notes": [
+     "Check the pale patches on the inner wing",
+     "Many have a rounded head and modest bill, especially the short, narrow-tipped bills of wigeons.",
+     "Gadwall flash white on the trailing part of the wing, while male wigeons show white farther forward.",
+     "These ducks often crop vegetation near the surface or graze on land, sometimes taking plants from diving ducks.",
+     "The pale wing markings vary by species and sex. A resting bird may hide nearly all of them."
+    ]
+   },
+   {
+    "name": "Anas",
+    "caption": "Mallard, Northern Pintail, Green-winged Teal",
+    "notes": [
+     "Compare the colored panel along the trailing wing",
+     "Bills are typically straight-sided and fairly broad, with no extreme flare toward the tip.",
+     "Body size ranges from small teal to hefty Mallards, often with a green, blue or purple inner wing panel.",
+     "Often feed by tipping forward in shallow water, with females giving quacks and males more varied calls.",
+     "Several other dabblers have similar wing panels. Check the bars bordering the color and the forewing above it."
+    ]
+   },
+   {
+    "name": "Aythya",
+    "caption": "Canvasback, Ring-necked Duck, Greater Scaup, Lesser Scaup",
+    "notes": [
+     "Compact divers with relatively broad, flat bills",
+     "Bill profiles vary from the Canvasback’s long slope to steeper brows, often with a dark nail at the tip.",
+     "Short tails, fairly compact bodies and pale wing stripes are useful clues in departing flocks.",
+     "They repeatedly dive for food on lakes or bays and usually run over water to become airborne.",
+     "Female goldeneyes also have brown heads. Compare their shorter, deeper bills and contrasting pale wing patches."
+    ]
+   },
+   {
+    "name": "Melanitta",
+    "caption": "Surf Scoter",
+    "notes": [
+     "Bulky wedge-shaped bill and entirely dark wings",
+     "Adult males have a multicolored bill and white patches on forehead and nape.",
+     "Females are brown with a sloping profile and usually two pale face patches.",
+     "Rafts repeatedly dive just beyond breakers or over mussel beds in bays.",
+     "White-winged Scoters may conceal their white wing patch until they stretch or fly."
+    ]
+   },
+   {
+    "name": "Bucephala",
+    "caption": "Bufflehead, Common Goldeneye, Barrow's Goldeneye",
+    "notes": [
+     "Short bills and large, rounded or peaked heads",
+     "The head looks disproportionately large above a short bill, with distinctive white facial patches on adult males.",
+     "Compact diving ducks show conspicuous white wing patches and often a sharp contrast between head and body.",
+     "They dive frequently for food, and the wings of flying goldeneyes can whistle loudly.",
+     "Hooded Merganser can show a large white head patch. Look for its much thinner bill and fan-shaped crest."
+    ]
+   },
+   {
+    "name": "Oxyura",
+    "caption": "Ruddy Duck",
+    "notes": [
+     "Stiff tail often cocked upright",
+     "Breeding drakes have blue bills and white cheeks. Females show a dark cheek stripe.",
+     "The short, thick neck and compact body sit very low in the water.",
+     "Displaying drakes drum their bills against their chests, raising a patch of bubbles.",
+     "Sleeping birds often lay the tail flat. Look for the large, scoop-shaped bill."
+    ]
+   }
+  ]
+ },
+ "family:Podicipedidae": {
+  "title": "Compare bill length",
+  "tip": "Among these California birds, species averages for Podilymbus reach 28.8 mm, while those for Aechmophorus start at 73.2 mm. Individuals vary. Check shape and behavior too, since photos use different scales.",
+  "items": [
+   {
+    "name": "Podilymbus",
+    "caption": "Pied-billed Grebe",
+    "notes": [
+     "Short, thick, chickenlike bill",
+     "Breeding adults show a black band on a pale bill and a black throat.",
+     "A round brown head and stubby body sit low above a pale rear.",
+     "Watch birds gradually sink below the surface or dive into marsh vegetation.",
+     "The bill band disappears outside breeding season, but the chunky shape remains."
+    ]
+   },
+   {
+    "name": "Podiceps",
+    "caption": "Horned Grebe, Red-necked Grebe, Eared Grebe",
+    "notes": [
+     "Pointed bill on a low-floating, short-tailed diver",
+     "The bill ranges from fine and dark to strong with a yellow base, remaining narrower than a Pied-billed Grebe’s.",
+     "A relatively short body rides low, and breeding birds develop colorful necks or ornamental head feathers.",
+     "Often dive from a quiet float, resurfacing some distance away on lakes or sheltered coastal water.",
+     "Western and Clark’s Grebes usually show much longer, slender necks and conspicuously longer yellowish bills."
+    ]
+   },
+   {
+    "name": "Aechmophorus",
+    "caption": "Western Grebe, Clark's Grebe",
+    "notes": [
+     "Long white neck with a black rear stripe",
+     "A long yellowish bill and red eye stand out against a sharply black-and-white head.",
+     "These large grebes have slim necks, long low bodies, dark backs and little visible tail.",
+     "Often travel in groups on open water, and courting pairs may rush side by side across the surface.",
+     "Loons also ride low but generally show thicker necks and heavier heads. Check several relaxed postures."
+    ]
+   }
+  ]
+ },
+ "family:Columbidae": {
+  "title": "Watch what they eat",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Zenaida",
+    "Seeds and nuts",
+    "1 of 1 species"
+   ],
+   [
+    "Streptopelia",
+    "A varied diet",
+    "1 of 1 species"
+   ],
+   [
+    "Columba",
+    "Seeds and nuts",
+    "1 of 1 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Zenaida",
+    "caption": "Mourning Dove",
+    "notes": [
+     "Long, tapered tail with white outer tips",
+     "A small round head carries a dark cheek spot and thin black bill.",
+     "Soft tan plumage is broken by scattered black spots on the folded wing.",
+     "Listen for a mournful descending coo and a sharp wing whistle at takeoff.",
+     "Juveniles have pale feather edges that can create a temporary scaly appearance."
+    ]
+   },
+   {
+    "name": "Streptopelia",
+    "caption": "Eurasian Collared-Dove",
+    "notes": [
+     "Thin black crescent on the back of the neck",
+     "A plain pale head has a dark eye and slender black bill.",
+     "Broad pale wings show darker tips above a long, squared white-ended tail.",
+     "Listen for a regular three-part coo and a harsh rasp during landing.",
+     "Young birds can lack the collar. Mourning Doves have a sharper tail and wing spots."
+    ]
+   },
+   {
+    "name": "Columba",
+    "caption": "Rock Pigeon",
+    "notes": [
+     "Stocky pigeon with fast, direct flight",
+     "Typical adults have a pale fleshy bill base and orange or red eyes.",
+     "Classic gray birds show two dark wing bars, a pale rump and dark tail band.",
+     "Flocks wheel together around buildings, bridges and cliff ledges before settling.",
+     "Domestic variants range from white to nearly black, so body proportions help."
+    ]
+   }
+  ]
+ },
+ "family:Recurvirostridae": {
+  "title": "Compare proportions",
+  "tip": "Average bill length ranges from 66.6 mm in Black-necked Stilt to 91.2 mm in American Avocet. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Himantopus",
+    "caption": "Black-necked Stilt",
+    "notes": [
+     "Extraordinary pink legs and a straight black bill",
+     "The needle-thin bill extends straight from a boldly black and white head.",
+     "Black wings and back contrast with white underparts and exceptionally long legs.",
+     "It picks at the surface while wading and gives sharp, repeated yapping calls.",
+     "Juveniles have brownish backs and paler legs but keep those long proportions."
+    ]
+   },
+   {
+    "name": "Recurvirostra",
+    "caption": "American Avocet",
+    "notes": [
+     "Watch the upturned bill sweep sideways",
+     "A slender black bill curves upward, often more strongly in females.",
+     "Black and white wings contrast with long blue-gray legs and a pale body.",
+     "Watch for side-to-side sweeping through shallow water, sometimes in synchronized groups.",
+     "The cinnamon head and neck turn pale gray outside the breeding season."
+    ]
+   }
+  ]
+ },
+ "family:Charadriidae": {
+  "title": "Compare habitats",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Pluvialis",
+    "Open grassland",
+    "1 of 1 species"
+   ],
+   [
+    "Charadrius",
+    "Freshwater wetlands",
+    "2 of 2 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Pluvialis",
+    "caption": "Black-bellied Plover",
+    "notes": [
+     "Check the black armpits in flight",
+     "The large rounded head carries a thicker bill than either golden-plover’s.",
+     "Even pale winter birds show black underwing patches, white wing stripes and white rumps.",
+     "It pauses upright between short runs on mudflats and beaches.",
+     "Breeding black bellies are seasonal, but the black armpits persist year-round."
+    ]
+   },
+   {
+    "name": "Charadrius",
+    "caption": "Killdeer, Semipalmated Plover",
+    "notes": [
+     "Look for a dark breast band or two",
+     "A short, fairly stout bill and a contrasting forehead or eye stripe are common in breeding adults.",
+     "Compact birds often show a complete dark band across white underparts, with two bands on Killdeer.",
+     "They run, stop and peck, sometimes trembling a foot to bring small prey to the surface.",
+     "Piping Plover can show an incomplete band. Other plovers also wear bands, so compare face pattern and calls."
+    ]
+   }
+  ]
+ },
+ "family:Scolopacidae": {
+  "groups": [
+   {
+    "title": "Very long, curved bill",
+    "clue": "A downward arc points to a curlew or whimbrel. A slightly upturned, two-toned bill suggests a godwit.",
+    "members": [
+     "Numenius",
+     "Limosa"
+    ]
+   },
+   {
+    "title": "Straight bill pumping into mud",
+    "clue": "Dowitchers work the mud with fast, repeated jabs. The bill is very long and straight, and the head often goes underwater.",
+    "members": [
+     "Limnodromus"
+    ]
+   },
+   {
+    "title": "Stout bill prying at debris",
+    "clue": "Look for a turnstone flipping stones or seaweed. The bill is short and wedge-shaped and the legs are orange.",
+    "members": [
+     "Arenaria"
+    ]
+   },
+   {
+    "title": "Compact flock along the edge",
+    "clue": "Check the smaller sandpipers for bill length and leg color. Look for quick steps along wet sand or close feeding on exposed mud.",
+    "members": [
+     "Calidris"
+    ]
+   },
+   {
+    "title": "Walking the waterline",
+    "clue": "Look for yellowlegs and relatives striding through shallows. A smaller bird teetering its rear end suggests Spotted Sandpiper.",
+    "members": [
+     "Tringa",
+     "Actitis"
+    ]
+   }
+  ],
+  "title": "Trace the bill from base to tip",
+  "tip": "Curlew bills bend downward. Godwit bills tend to be straighter or slightly upturned and often have a pink base. Use a side view because foreshortening can hide the curve.",
+  "example": true,
+  "items": [
+   {
+    "name": "Numenius",
+    "caption": "Hudsonian Whimbrel, Long-billed Curlew",
+    "notes": [
+     "Trace the downward arc of the bill",
+     "The slender bill curves downward toward the tip, often below a boldly striped crown.",
+     "These long-legged shorebirds carry broad, pointed wings and usually show brown mottling over the back.",
+     "Watch for leisurely strides and deep probes on mudflats or grassland, often accompanied by rolling whistles.",
+     "Young curlews have shorter bills, and Little Curlew shows only a slight downward bend."
+    ]
+   },
+   {
+    "name": "Limosa",
+    "caption": "Marbled Godwit",
+    "notes": [
+     "Warm cinnamon underwings and a marbled back",
+     "The very long, pink-based bill angles slightly upward toward its dark tip.",
+     "A large buff body shows fine dark markings and warm brown wings in flight.",
+     "It often probes belly-deep alongside curlews or follows the retreating surf.",
+     "Long-billed Curlew shares the cinnamon wing color but its bill curves downward."
+    ]
+   },
+   {
+    "name": "Arenaria",
+    "caption": "Ruddy Turnstone, Black Turnstone",
+    "notes": [
+     "A short wedge for flipping beach debris",
+     "A thick, pointed bill with a slightly upturned lower edge gives the head a chiseled profile.",
+     "Short orange legs support a stocky body, and bold white patches flash across the wings and back.",
+     "They work rocky edges and tide lines, prying up stones and seaweed with sideways thrusts.",
+     "Surfbird shares rocky shores and a white wing stripe but lacks the ornate white back pattern."
+    ]
+   },
+   {
+    "name": "Calidris",
+    "caption": "Red Knot, Surfbird, Sanderling, Dunlin, Least Sandpiper, Western Sandpiper",
+    "notes": [
+     "Compare bill shape, proportions and feeding rhythm",
+     "Bills range from short and blunt to long and drooping, with many species showing fine dark tips.",
+     "Most have compact bodies and pointed wings, but leg length varies considerably from stints to Stilt Sandpiper.",
+     "Many pick rapidly or probe in shallow mud, often taking off together in tightly turning flocks.",
+     "Ruffs and several long-legged species can resemble yellowlegs, so check posture, voice and flight pattern together."
+    ]
+   },
+   {
+    "name": "Limnodromus",
+    "caption": "Short-billed Dowitcher, Long-billed Dowitcher",
+    "notes": [
+     "Rapid vertical probing with a long straight bill",
+     "The straight, dark bill projects far beyond the head beneath a strong pale eyebrow.",
+     "Compact bodies and medium-length legs contrast with a conspicuous white wedge extending up the back in flight.",
+     "These birds often feed shoulder to shoulder, pumping their heads rapidly like sewing machines.",
+     "Snipe show much stronger pale stripes along the back and usually flush singly from cover."
+    ]
+   },
+   {
+    "name": "Actitis",
+    "caption": "Spotted Sandpiper",
+    "notes": [
+     "Watch for constant teetering at the water’s edge",
+     "The fairly straight bill changes from orange in breeding plumage to duller tones in winter.",
+     "A white wedge extends up in front of the folded wing in all seasons.",
+     "It bobs its rear repeatedly and flies low with quick, shallow wingbeats.",
+     "Winter and juvenile birds lack belly spots. Look for the white shoulder wedge."
+    ]
+   },
+   {
+    "name": "Tringa",
+    "caption": "Prairie Willet, Greater Yellowlegs",
+    "notes": [
+     "Upright waders with prominent legs and ringing calls",
+     "Most have a narrow, straight or slightly upturned bill, though the willet’s bill looks noticeably heavier.",
+     "Many show a long neck, extended legs and relatively plain gray or brown upperparts.",
+     "They often wade actively, picking at visible prey and giving clear whistles when disturbed.",
+     "Tattlers have shorter legs and favor rocks, so a tall marsh-wader silhouette misses part of this genus."
+    ]
+   }
+  ]
+ },
+ "family:Laridae": {
+  "title": "Watch the wingbeats over water",
+  "tip": "Sterna terns often hover and plunge on narrow pointed wings, with forked tails and straight bills. Larus gulls usually have broader wings, heavier bills and a more even glide.",
+  "example": true,
+  "items": [
+   {
+    "name": "Sterna",
+    "caption": "Forster's Tern",
+    "notes": [
+     "Black winter eye mask and frosty wings",
+     "Outside breeding plumage, a bold black mask stands isolated on the white head.",
+     "Long tail streamers and pale silvery outer wings stand out on breeding adults.",
+     "It often hovers over shallow marshes and rests on posts above water.",
+     "Summer Common Tern looks similar. Compare darker outer wings and shorter streamers there."
+    ]
+   },
+   {
+    "name": "Rynchops",
+    "caption": "Black Skimmer",
+    "notes": [
+     "The lower bill projects beyond the upper",
+     "Adults have a flattened red-based, black-tipped bill with an exceptionally long lower blade.",
+     "Very long angled wings carry a black back over crisp white underparts.",
+     "Watch for low passes with the lower blade slicing through still water.",
+     "Young birds have mottled backs and initially less unequal bill lengths."
+    ]
+   },
+   {
+    "name": "Larus",
+    "caption": "Short-billed Gull, Ring-billed Gull, Western Gull, California Gull, American Herring Gull, Iceland Gull, Lesser Black-backed Gull, Glaucous-winged Gull",
+    "notes": [
+     "Check the bill, mantle and open wing together",
+     "Many adults have a substantial hooked bill with a colored spot or band near the tip.",
+     "Most California representatives have broad wings, square tails and gray backs above white underparts as adults.",
+     "They often walk to forage, scavenge along shorelines and gather in mixed flocks around concentrated food.",
+     "Heermann’s adults are dark below, and immature plumage and hybrids complicate nearly every color comparison."
+    ]
+   }
+  ]
+ },
+ "family:Phalacrocoracidae": {
+  "title": "Check the bare skin around the bill",
+  "tip": "In California, orange or yellow skin on the face or throat points toward Nannopterum. Look for a dark, fine bill or a pale chin patch with a blue breeding pouch in Urile. Urile favors rocky coasts, but both genera use salt water.",
+  "items": [
+   {
+    "name": "Urile",
+    "caption": "Brandt's Cormorant, Pelagic Cormorant",
+    "notes": [
+     "Ocean cormorants without the orange throat patch",
+     "Look for a small bare facial area that can turn blue or red in breeding adults.",
+     "Dark glossy plumage covers a body ranging from pencil-necked Pelagic to much heavier Brandt’s.",
+     "Both species dive along rocky Pacific shores and often return to rocks or cliff ledges to rest.",
+     "Immatures can look brown, and Double-crested Cormorants also use rocky coasts, so check for orange facial skin."
+    ]
+   },
+   {
+    "name": "Nannopterum",
+    "caption": "Double-crested Cormorant",
+    "notes": [
+     "Orange skin in front of the eye",
+     "Orange-yellow facial skin extends above the base of a fairly heavy hooked bill.",
+     "Broad wings and a thick, often kinked neck give a heavy silhouette.",
+     "Flocks fly in lines over reservoirs, bays and coastlines, often well above water.",
+     "The paired crests are seasonal. Young birds may have a very pale breast."
+    ]
+   }
+  ]
+ },
+ "family:Ardeidae": {
+  "title": "Compare bulk and hunting movements",
+  "tip": "Ardea generally look long-necked and heavy-billed, often waiting motionless before striking. Egretta tend to look finer and often chase prey or stir it with their feet. White plumage occurs in both.",
+  "example": true,
+  "items": [
+   {
+    "name": "Egretta",
+    "caption": "Snowy Egret",
+    "notes": [
+     "Look for yellow feet below black legs",
+     "A slender black bill meets bright yellow skin between the bill and eye.",
+     "Adults are entirely white with black legs and conspicuously yellow feet.",
+     "Often stirs the bottom with one foot or runs after small fish.",
+     "Young birds may have greenish legs. Mud can hide the yellow toes."
+    ]
+   },
+   {
+    "name": "Nycticorax",
+    "caption": "Black-crowned Night Heron",
+    "notes": [
+     "Look for a squat build and black saddle",
+     "Adults have a black crown, red eye, white cheek and stout dark bill.",
+     "A black back contrasts with gray wings and a short, thick neck.",
+     "Often roosts communally by day and leaves at dusk with a hoarse quawk.",
+     "Brown juveniles have large pale wing spots. Check for a yellowish lower bill."
+    ]
+   },
+   {
+    "name": "Ardea",
+    "caption": "American Egret, Great Blue Heron",
+    "notes": [
+     "Check the bill proportions and the stalking posture",
+     "The bill forms a substantial spear in Great Blue and American Egret, but looks short on Western Cattle-Egret.",
+     "Two members are tall, long-necked waders, while Western Cattle-Egret looks remarkably compact beside them.",
+     "The taller species often wait motionless before striking, while cattle-egrets frequently follow grazing animals in fields.",
+     "White plumage alone can mislead, especially when comparing young or pale herons from other genera."
+    ]
+   }
+  ]
+ },
+ "family:Accipitridae": {
+  "title": "Compare habitats",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Elanus",
+    "Towns, gardens or farmland",
+    "1 of 1 species"
+   ],
+   [
+    "Haliaeetus",
+    "Freshwater wetlands",
+    "1 of 1 species"
+   ],
+   [
+    "Buteo",
+    "Woodland or forest edges",
+    "2 of 2 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Elanus",
+    "caption": "White-tailed Kite",
+    "notes": [
+     "Look for a hovering white bird with black shoulders",
+     "Adults have a dark eye patch, red eyes and a short black bill.",
+     "Black shoulder patches contrast with pale gray upperwings, white underparts and a long white tail.",
+     "Frequently hovers facing the wind over open grass before dropping onto small mammals.",
+     "Young birds have rusty breast streaks and darker markings on the tail."
+    ]
+   },
+   {
+    "name": "Haliaeetus",
+    "caption": "Bald Eagle",
+    "notes": [
+     "Compare the large projecting head and broad wings",
+     "Adults show an enormous yellow bill and white head. Young birds have darker bills.",
+     "Plank-like wings carry a relatively short tail, white in full adults.",
+     "Often perches near open water and soars with wings stretched level.",
+     "Immatures often have irregular white underwing mottling, especially near the body."
+    ]
+   },
+   {
+    "name": "Buteo",
+    "caption": "Red-shouldered Hawk, Red-tailed Hawk",
+    "notes": [
+     "Broad soaring wings and a relatively short tail",
+     "Most have a compact head with a hooked bill, projecting less prominently than an eagle’s.",
+     "Broad wings with fingered tips often balance a relatively short, wide tail, though proportions vary by species.",
+     "They commonly watch from exposed perches or circle on rising air, scanning open ground for prey.",
+     "Swainson’s has long tapered wings, and Zone-tailed can rock on raised wings much like a Turkey Vulture."
+    ]
+   }
+  ]
+ },
+ "family:Corvidae": {
+  "title": "Compare bill depth",
+  "tip": "Among these California birds, species averages for Aphelocoma reach 9.5 mm, while those for Corvus start at 16.6 mm. Individuals vary. Check shape and behavior too, since photos use different scales.",
+  "items": [
+   {
+    "name": "Aphelocoma",
+    "caption": "California Scrub-Jay",
+    "notes": [
+     "Bold blue necklace and white throat",
+     "A clear white eyebrow and dark cheek frame a stout, slightly hooked bill.",
+     "Rich blue wings and tail contrast with a brown back and whitish belly.",
+     "It calls harshly from oaks, buries acorns and readily visits suburban yards.",
+     "Woodhouse’s typically shows a less complete necklace and grayer underparts. Some populations intergrade."
+    ]
+   },
+   {
+    "name": "Corvus",
+    "caption": "American Crow, Common Raven",
+    "notes": [
+     "Large all-black birds with broad, fingered wings",
+     "Both have a sturdy black bill with bristly feathers covering its base and extending over the nostrils.",
+     "The wings are broad with visibly separated outer feathers, and the tail is fan-shaped or wedge-shaped.",
+     "Crows and ravens walk, scavenge and carry food, giving calls ranging from sharp caws to low croaks.",
+     "Grackles have slimmer bills and more conspicuous tails. Size at a distance rarely separates crow from raven."
+    ]
+   }
+  ]
+ },
+ "family:Paridae": {
+  "title": "Compare habitats",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Poecile",
+    "Closed forest",
+    "1 of 1 species"
+   ],
+   [
+    "Baeolophus",
+    "Shrubby cover",
+    "1 of 1 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Poecile",
+    "caption": "Chestnut-backed Chickadee",
+    "notes": [
+     "Rich chestnut back beneath a dark cap",
+     "Broad white cheeks separate a sooty brown cap from the dark throat.",
+     "The warm reddish brown mantle contrasts with gray wings and a white belly.",
+     "It often hangs upside down in dense evergreen foliage, giving quick, squeaky calls.",
+     "Some California populations have gray flanks. Check the back for chestnut."
+    ]
+   },
+   {
+    "name": "Baeolophus",
+    "caption": "Oak Titmouse",
+    "notes": [
+     "Plain gray titmouse of oak woodland",
+     "A short pointed crest, dark eye and stubby black bill mark the plain face.",
+     "The warm gray back fades to a pale breast, with little contrasting wing pattern.",
+     "Pairs work through oaks and give repeated, whistled phrases that change pitch.",
+     "Juniper Titmouse looks extremely similar. Habitat, location and a recorded song help most."
+    ]
+   }
+  ]
+ },
+ "family:Turdidae": {
+  "title": "Compare proportions",
+  "tip": "Average bill depth ranges from 3.7 mm in Hermit Thrush to 6.8 mm in American Robin. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Catharus",
+    "caption": "Hermit Thrush",
+    "notes": [
+     "Rusty tail contrasting with a browner back",
+     "A narrow pale eye ring stands apart from fairly plain brown lores.",
+     "Distinct dark spots cover a pale breast, and the reddish tail contrasts with the upperparts.",
+     "It often lifts its tail quickly, then lowers it slowly while flicking its wings.",
+     "Tail contrast varies by population. Check the face for Swainson’s stronger buff spectacles."
+    ]
+   },
+   {
+    "name": "Turdus",
+    "caption": "American Robin",
+    "notes": [
+     "Orange breast and broken white eye ring",
+     "White arcs frame the eye, with a yellow bill and streaky white throat below.",
+     "A dark or grayish back contrasts with orange underparts and a white lower belly.",
+     "It runs, stops and tilts its head on lawns, then gathers at fruiting trees.",
+     "Young robins have dark breast spots. Varied Thrush shows a bold orange eyebrow."
+    ]
+   }
+  ]
+ },
+ "family:Fringillidae": {
+  "title": "Where to start",
+  "tip": "Compare bill profile, face pattern and flank streaks. The intensity of red or yellow depends on age, sex and diet. Average tail length ranges from 40.4 mm in Lesser Goldfinch to 66.2 mm in House Finch. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Haemorhous",
+    "caption": "House Finch",
+    "notes": [
+     "Heavy flank streaks beneath a plain face",
+     "The stout bill has a curved upper edge. Females show a weak facial pattern.",
+     "Males usually show red on forehead, breast and rump with brown-streaked sides.",
+     "Often sings a busy warble ending in a buzzy note from rooftops or wires.",
+     "Males may be yellow or orange. Brown flank streaks matter more than red intensity."
+    ]
+   },
+   {
+    "name": "Spinus",
+    "caption": "Lesser Goldfinch",
+    "notes": [
+     "Look for a white patch at the primaries",
+     "Adult males have a black cap with yellow extending to the chin.",
+     "Compact and short-tailed, often showing yellow undertail coverts and white at the bases of the primaries.",
+     "Often gives plaintive, descending whistles and mimics other species from exposed perches.",
+     "Females can be dull olive. American Goldfinches generally have white under the tail."
+    ]
+   }
+  ]
+ },
+ "family:Passerellidae": {
+  "groups": [
+   {
+    "title": "Bold crown stripes or a gold patch",
+    "clue": "Check the large crowned sparrows for the pattern on top of the head, then compare the throat and the area just in front of the eye.",
+    "members": [
+     "Zonotrichia"
+    ]
+   },
+   {
+    "title": "Dark hood with a pale belly",
+    "clue": "Look for a junco’s pale pink bill and white outer tail feathers that flash as the bird takes flight.",
+    "members": [
+     "Junco"
+    ]
+   },
+   {
+    "title": "Heavy streaks down the breast",
+    "clue": "Check for thick, arrow-shaped spots on Fox Sparrows or finer streaks that often meet in a central spot on Song Sparrows.",
+    "members": [
+     "Passerella",
+     "Melospiza"
+    ]
+   },
+   {
+    "title": "Fine streaks and a short tail",
+    "clue": "A small bird in short grass with a pale stripe over the eye, often yellow near the bill, suggests Savannah Sparrow.",
+    "members": [
+     "Passerculus"
+    ]
+   },
+   {
+    "title": "Large and plain brown",
+    "clue": "Check for a long tail and rusty undertail on a California Towhee scratching through leaves or feeding near shrubs.",
+    "members": [
+     "Melozone"
+    ]
+   }
+  ],
+  "title": "Compare habitats",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Passerella",
+    "Closed forest",
+    "1 of 1 species"
+   ],
+   [
+    "Junco",
+    "Closed forest",
+    "1 of 1 species"
+   ],
+   [
+    "Zonotrichia",
+    "Shrubby cover",
+    "2 of 3 species"
+   ],
+   [
+    "Passerculus",
+    "Open grassland",
+    "1 of 1 species"
+   ],
+   [
+    "Melospiza",
+    "Shrubby cover",
+    "1 of 1 species"
+   ],
+   [
+    "Melozone",
+    "Shrubby cover",
+    "1 of 1 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Passerella",
+    "caption": "Fox Sparrow",
+    "notes": [
+     "Big sparrow with triangular marks on white",
+     "The bill looks substantial, exceptionally deep in some mountain populations, with a fairly plain face.",
+     "Bold arrowhead spots often merge into a central blotch on a clean white breast.",
+     "Listen for vigorous two-footed scratching under dense shrubs, sometimes louder than the bird seems capable of.",
+     "California birds range from sooty brown to gray and rusty. Color alone is unreliable."
+    ]
+   },
+   {
+    "name": "Junco",
+    "caption": "Dark-eyed Junco",
+    "notes": [
+     "Look for white flashing down both tail edges",
+     "Most have a short pale pink bill against a hood darker than the belly.",
+     "Oregon birds have a dark hood, brown back and warm sides above a white belly.",
+     "Flocks shuffle under feeders or along woodland edges, flashing white as they fly up.",
+     "Hood and back colors vary widely across populations. Check the outer tail feathers in flight."
+    ]
+   },
+   {
+    "name": "Zonotrichia",
+    "caption": "White-crowned Sparrow, Golden-crowned Sparrow, White-throated Sparrow",
+    "notes": [
+     "Large sparrows with striking crown or throat patterns",
+     "The sturdy conical bill sits beneath conspicuous crown stripes, a colored crown patch or a dark hood in adults.",
+     "The broad chest is usually fairly plain below the throat, with a long tail and streaked back.",
+     "They often scratch backward with both feet beneath shrub edges, moving in loose winter flocks.",
+     "Immature crowns can be tan or muted brown. Compare the bigger frame and bill with Spizella."
+    ]
+   },
+   {
+    "name": "Passerculus",
+    "caption": "Savannah Sparrow",
+    "notes": [
+     "Short notched tail and fine breast streaks",
+     "Many birds show yellow in the eyebrow just above the bill and a pale crown stripe.",
+     "The tail is short relative to the body, with dark streaking across the breast and sides.",
+     "It often flushes from open grass and flies low before dropping into cover.",
+     "Yellow can be absent, especially in coastal birds. Song Sparrow has a longer, rounder tail."
+    ]
+   },
+   {
+    "name": "Melospiza",
+    "caption": "Song Sparrow",
+    "notes": [
+     "Long rounded tail and heavy facial stripes",
+     "Dark broad whiskers flank a pale throat below a conspicuously striped gray and brown face.",
+     "Coarse breast streaks often converge at a dark spot. The tail looks long and rounded.",
+     "It pumps its tail in flight and often sings from a prominent low perch.",
+     "A breast spot occurs on several sparrows. Compare tail shape and streak thickness with Savannah."
+    ]
+   },
+   {
+    "name": "Melozone",
+    "caption": "California Towhee",
+    "notes": [
+     "Plain brown towhee with rusty undertail feathers",
+     "A thick bill sits above a rusty throat often edged by small darker marks.",
+     "The rest of the plumage looks almost uniformly gray-brown across a stout body and long tail.",
+     "Listen for a sharp metallic chip from paths or a loud double kick in dry leaves.",
+     "Abert’s is usually sandier, with conspicuous dark feathers surrounding the bill."
+    ]
+   }
+  ]
+ },
+ "family:Icteridae": {
+  "title": "Compare habitats",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Sturnella",
+    "Open grassland",
+    "1 of 1 species"
+   ],
+   [
+    "Agelaius",
+    "Freshwater wetlands",
+    "1 of 1 species"
+   ],
+   [
+    "Euphagus",
+    "Towns, gardens or farmland",
+    "1 of 1 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Sturnella",
+    "caption": "Western Meadowlark",
+    "notes": [
+     "Listen for a cascading, flutelike song",
+     "In breeding plumage, yellow usually extends sideways from the throat into the lower cheek.",
+     "A black V crosses the yellow chest. White outer tail feathers flash in low, gliding flight.",
+     "Listen for a liquid, tumbling whistle or a low hollow chuck from open grassland.",
+     "Winter feather tips can obscure cheek color and chest markings. Voice usually beats plumage."
+    ]
+   },
+   {
+    "name": "Agelaius",
+    "caption": "Red-winged Blackbird",
+    "notes": [
+     "Check the narrow band below the red shoulder",
+     "Males have a pointed dark bill. Females show a conspicuous pale eyebrow and dark eye stripe.",
+     "Males usually have yellow edging below red shoulders. Females are brown with heavy streaks on pale underparts.",
+     "Displaying males spread their shoulders and give a rising, buzzy conk-la-ree from reeds or wires.",
+     "Some California males lack yellow edging. Tricolored males typically have a distinctly white lower band."
+    ]
+   },
+   {
+    "name": "Euphagus",
+    "caption": "Brewer's Blackbird",
+    "notes": [
+     "Glossy male with a pale staring eye",
+     "Males show a purple head and pale yellow eye. Most females have dark eyes and gray-brown faces.",
+     "Green gloss covers the male’s body. Females are largely plain brown with an elongated silhouette.",
+     "Often walks briskly across lawns or parking lots, stopping to pick food from the ground.",
+     "Rusty Blackbirds often show pale eyebrows in winter. Cowbirds have shorter, stouter bills."
+    ]
+   }
+  ]
+ },
+ "family:Parulidae": {
+  "title": "Compare habitats",
+  "tip": "These habits are typical across each species’ global range. Season and local conditions can change what you see.",
+  "rows": [
+   [
+    "Geothlypis",
+    "Freshwater wetlands",
+    "1 of 1 species"
+   ],
+   [
+    "Setophaga",
+    "Closed forest",
+    "2 of 2 species"
+   ]
+  ],
+  "items": [
+   {
+    "name": "Geothlypis",
+    "caption": "Common Yellowthroat",
+    "notes": [
+     "Olive back and a bright yellow throat",
+     "Males show a broad black mask with a pale upper border. Females have a subtle pale eye ring.",
+     "The throat and undertail are yellow, often separated by a much paler belly and brownish sides.",
+     "It works low through reeds, cocking its tail and giving a loud, dry chatter or repeated witchity song.",
+     "Females can resemble Orange-crowned. Check for an unstreaked breast and more sharply contrasting yellow throat."
+    ]
+   },
+   {
+    "name": "Setophaga",
+    "caption": "Yellow-rumped Warbler, Townsend's Warbler",
+    "notes": [
+     "Check wing bars and the spread tail",
+     "Many show distinctive cheek patches, eye stripes or throat colors around a slender, pointed bill.",
+     "Contrasting wing bars and pale tail patches are frequent, but plumage varies enormously across this large genus.",
+     "Many glean insects in trees, though Palm Warblers often walk on the ground and American Redstarts fan their tails.",
+     "No single pattern covers this genus. Yellow Warblers, for example, have yellow in the tail rather than white."
+    ]
+   }
+  ]
+ },
+ "genus:Branta": {
+  "items": [
+   {
+    "name": "Canada Goose",
+    "caption": "Branta canadensis",
+    "notes": [
+     "Long black neck with a white chinstrap",
+     "Look for a long black bill blending into a gently sloping forehead.",
+     "A large brown body contrasts with the black neck and pale breast.",
+     "Deep resonant honks often announce flocks flying in a V.",
+     "Neck length changes with posture. Small birds overlap with large Cackling Geese."
+    ]
+   }
+  ]
+ },
+ "genus:Spatula": {
+  "items": [
+   {
+    "name": "Northern Shoveler",
+    "caption": "Spatula clypeata",
+    "notes": [
+     "Oversized bill broadens into a spoon",
+     "The bill widens dramatically toward the tip in both sexes.",
+     "Drakes show a white chest and chestnut sides. Females are mottled brown.",
+     "Groups often swim in tight circles filtering food from the surface.",
+     "A resting bird can hide its bill. Look for the white inner wing patch."
+    ]
+   }
+  ]
+ },
+ "genus:Mareca": {
+  "title": "Where to start",
+  "tip": "Look at the outline of the head and the bill before relying on body color. Females and molting males can look very different from breeding males. These birds are close in overall measurements. Prioritize plumage and behavior over apparent size.",
+  "items": [
+   {
+    "name": "Eurasian Wigeon",
+    "caption": "Mareca penelope",
+    "notes": [
+     "Cream forehead on a chestnut male head",
+     "Look for a short blue-gray bill with a black tip.",
+     "Drakes have gray sides. Females often have a warm brown head matching the flanks.",
+     "Listen for a clear rising and falling whistle from grazing flocks.",
+     "American Wigeon hybrids can mix head colors. Check for gray underwing coverts."
+    ]
+   },
+   {
+    "name": "American Wigeon",
+    "caption": "Mareca americana",
+    "notes": [
+     "Dark bill base and pale underwing coverts",
+     "Breeding males have a white crown and a green stripe behind the eye.",
+     "Warm pinkish brown sides contrast with a pale belly and white wing patches.",
+     "Listen for a three-part whistle as flocks graze lawns and wet fields.",
+     "Females lack the white crown. Look for a grayish head against warmer flanks."
+    ]
+   }
+  ]
+ },
+ "genus:Anas": {
+  "title": "Where to start",
+  "tip": "Look at the outline of the head and the bill before relying on body color. Females and molting males can look very different from breeding males. Average tail length ranges from 61.5 mm in Green-winged Teal to 124.7 mm in Northern Pintail. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Mallard",
+    "caption": "Anas platyrhynchos",
+    "notes": [
+     "Blue wing panel bordered above and below in white",
+     "Adult drakes have yellow bills. Females usually show black and orange mottling on the bill.",
+     "Breeding drakes have a green head, chestnut breast and curled black tail feathers.",
+     "Listen for the female’s familiar descending quacks around ponds and marshes.",
+     "Domestic ancestry and hybridization can produce unusual colors or obscure the usual pattern."
+    ]
+   },
+   {
+    "name": "Northern Pintail",
+    "caption": "Anas acuta",
+    "notes": [
+     "Long, graceful neck and tapered rear",
+     "Breeding males have a white stripe climbing the chocolate-brown head behind the cheek.",
+     "Long central tail feathers accentuate the male’s slim body. Females also look elongated.",
+     "Watch for birds tipping steeply to reach food in deeper shallows.",
+     "Females lack long tail streamers. Look for a plain face and slender gray bill."
+    ]
+   },
+   {
+    "name": "Green-winged Teal",
+    "caption": "Anas crecca",
+    "notes": [
+     "Tiny dabbling duck with a green wing panel",
+     "Breeding males have a chestnut head and green band sweeping back from the eye.",
+     "Most North American drakes show a vertical white stripe beside the breast.",
+     "Dense flocks twist rapidly in flight and feed along muddy margins.",
+     "Eurasian drakes have a horizontal white shoulder stripe. Females lack either bold stripe."
+    ]
+   }
+  ]
+ },
+ "genus:Aythya": {
+  "title": "Where to start",
+  "tip": "Look at the outline of the head and the bill before relying on body color. Females and molting males can look very different from breeding males. Average bill length ranges from 47.3 mm in Lesser Scaup to 58.5 mm in Canvasback. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Canvasback",
+    "caption": "Aythya valisineria",
+    "notes": [
+     "Sloping forehead continues into a long black bill",
+     "The long face forms a wedge, chestnut in adult males and tan in females.",
+     "The pale-backed drake has a dark chest and rear around a bulky body.",
+     "Watch for repeated dives to pull roots and tubers from the lake bottom.",
+     "Redheads have a rounder crown and a shorter, usually pale-banded bill."
+    ]
+   },
+   {
+    "name": "Ring-necked Duck",
+    "caption": "Aythya collaris",
+    "notes": [
+     "Peaked crown and a pale ring near bill tip",
+     "Females often show a white eye ring extending into a narrow stripe behind the eye.",
+     "Breeding males have a black back and white spur rising at the shoulder.",
+     "Watch for dives close to emergent plants on smaller freshwater ponds.",
+     "The namesake chestnut neck ring is usually hard to see, even on males."
+    ]
+   },
+   {
+    "name": "Greater Scaup",
+    "caption": "Aythya marila",
+    "notes": [
+     "Round crown and white extending into outer wing",
+     "The head often looks broad from the front, with a relatively wide bill tip.",
+     "The male’s finely barred gray back contrasts with bright white sides.",
+     "Look for dense rafts diving together on bays, estuaries and large lakes.",
+     "Lesser Scaup overlaps widely. Judge relaxed head shape and the open wing together."
+    ]
+   },
+   {
+    "name": "Lesser Scaup",
+    "caption": "Aythya affinis",
+    "notes": [
+     "Slight peak toward the back of the head",
+     "The narrower head often has a small rear corner above the nape.",
+     "The white wing stripe typically fades to gray across the outer flight feathers.",
+     "Watch for diving flocks on inland ponds as well as sheltered bays.",
+     "Head shape changes after diving, and purple or green sheen depends on lighting."
+    ]
+   }
+  ]
+ },
+ "genus:Melanitta": {
+  "items": [
+   {
+    "name": "Surf Scoter",
+    "caption": "Melanitta perspicillata",
+    "notes": [
+     "Bulky wedge-shaped bill and entirely dark wings",
+     "Adult males have a multicolored bill and white patches on forehead and nape.",
+     "Females are brown with a sloping profile and usually two pale face patches.",
+     "Rafts repeatedly dive just beyond breakers or over mussel beds in bays.",
+     "White-winged Scoters may conceal their white wing patch until they stretch or fly."
+    ]
+   }
+  ]
+ },
+ "genus:Bucephala": {
+  "title": "Where to start",
+  "tip": "Look at the outline of the head and the bill before relying on body color. Females and molting males can look very different from breeding males. Average body mass ranges from 397.5 g in Bufflehead to 921.2 g in Barrow's Goldeneye. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Bufflehead",
+    "caption": "Bucephala albeola",
+    "notes": [
+     "Tiny diver with white behind the eye",
+     "Males have a broad white wedge wrapping the nape. Females show an oval white cheek spot.",
+     "The buoyant, compact body carries a disproportionately large round head.",
+     "Watch birds pop quickly underwater and resurface nearby after short dives.",
+     "Female goldeneyes are larger and lack the Bufflehead’s isolated white cheek patch."
+    ]
+   },
+   {
+    "name": "Common Goldeneye",
+    "caption": "Bucephala clangula",
+    "notes": [
+     "Round white spot between a drake’s eye and bill",
+     "A gently sloping forehead meets the bill. Females have chocolate heads and golden eyes.",
+     "Drakes show broad white shoulders crossed by fine black lines.",
+     "Listen for the ringing wing whistle as small groups fly low over water.",
+     "Female Barrow’s Goldeneyes usually have steeper foreheads and shorter, deeper bills."
+    ]
+   },
+   {
+    "name": "Barrow's Goldeneye",
+    "caption": "Bucephala islandica",
+    "notes": [
+     "White crescent at the base of a drake’s bill",
+     "Look for a steep forehead, rounded hindcrown and short bill.",
+     "Male shoulders show separate white spots and a black spur extending onto the breast.",
+     "Look among diving flocks near rocky shorelines, rivers and sheltered bays.",
+     "Western females often have yellow bills, but age and season affect bill color."
+    ]
+   }
+  ]
+ },
+ "genus:Oxyura": {
+  "items": [
+   {
+    "name": "Ruddy Duck",
+    "caption": "Oxyura jamaicensis",
+    "notes": [
+     "Stiff tail often cocked upright",
+     "Breeding drakes have blue bills and white cheeks. Females show a dark cheek stripe.",
+     "The short, thick neck and compact body sit very low in the water.",
+     "Displaying drakes drum their bills against their chests, raising a patch of bubbles.",
+     "Sleeping birds often lay the tail flat. Look for the large, scoop-shaped bill."
+    ]
+   }
+  ]
+ },
+ "genus:Meleagris": {
+  "items": [
+   {
+    "name": "Wild Turkey",
+    "caption": "Meleagris gallopavo",
+    "notes": [
+     "Huge ground bird with a bare head",
+     "Males have fleshy red wattles, and the bare head can turn blue or white.",
+     "The heavy body carries bronze iridescence and a broad, rounded tail.",
+     "Watch flocks scratch through leaf litter and fly into trees to roost.",
+     "Hens are smaller and duller, with much less conspicuous bare skin."
+    ]
+   }
+  ]
+ },
+ "genus:Podilymbus": {
+  "items": [
+   {
+    "name": "Pied-billed Grebe",
+    "caption": "Podilymbus podiceps",
+    "notes": [
+     "Short, thick, chickenlike bill",
+     "Breeding adults show a black band on a pale bill and a black throat.",
+     "A round brown head and stubby body sit low above a pale rear.",
+     "Watch birds gradually sink below the surface or dive into marsh vegetation.",
+     "The bill band disappears outside breeding season, but the chunky shape remains."
+    ]
+   }
+  ]
+ },
+ "genus:Podiceps": {
+  "title": "Where to start",
+  "tip": "Check the bill angle and where the dark cap ends relative to the eye. Wait for the head feathers to settle after a dive. Average bill length ranges from 26.2 mm in Eared Grebe to 48.1 mm in Red-necked Grebe. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Horned Grebe",
+    "caption": "Podiceps auritus",
+    "notes": [
+     "Straight bill and clean white winter cheeks",
+     "Winter adults show a sharp border between the dark cap and white cheek.",
+     "Breeding birds have golden ear tufts, a chestnut neck and a dark face.",
+     "Watch for low, fairly level swimmers diving in bays or on large lakes.",
+     "Eared Grebes often have a higher rear, peaked head and finer upturned bill."
+    ]
+   },
+   {
+    "name": "Red-necked Grebe",
+    "caption": "Podiceps grisegena",
+    "notes": [
+     "Long, heavy bill with a yellow base",
+     "Winter birds show gray cheeks and a pale patch curving behind the face.",
+     "In breeding plumage a rich chestnut neck contrasts with a black cap and pale cheek.",
+     "Look for solitary divers on coastal bays, often surfacing with small fish.",
+     "Horned Grebes are smaller and have much shorter bills with little yellow."
+    ]
+   },
+   {
+    "name": "Eared Grebe",
+    "caption": "Podiceps nigricollis",
+    "notes": [
+     "Fine upturned bill and a peaked crown",
+     "Winter birds have a dusky cheek and pale crescent behind the eye.",
+     "Breeding adults show golden fans behind red eyes, a black neck and rusty sides.",
+     "Watch for a high fluffy rear when resting in flocks on saline lakes.",
+     "Horned Grebe has a straighter, sturdier bill and usually whiter winter cheeks."
+    ]
+   }
+  ]
+ },
+ "genus:Aechmophorus": {
+  "title": "Where to start",
+  "tip": "Check the bill angle and where the dark cap ends relative to the eye. Wait for the head feathers to settle after a dive. These birds are close in overall measurements. Prioritize plumage and behavior over apparent size.",
+  "items": [
+   {
+    "name": "Western Grebe",
+    "caption": "Aechmophorus occidentalis",
+    "notes": [
+     "Black cap surrounds the eye",
+     "Look for a straight, greenish yellow bill extending from a dark face.",
+     "The very long white fore-neck contrasts with a broad dark stripe down the back.",
+     "Listen for a repeated two-part creaking call from courting birds on lakes.",
+     "Clark’s Grebe usually has white around the eye. Winter birds can be intermediate."
+    ]
+   },
+   {
+    "name": "Clark's Grebe",
+    "caption": "Aechmophorus clarkii",
+    "notes": [
+     "White plumage surrounding a red eye",
+     "A bright orange-yellow bill projects from a white cheek below the black cap.",
+     "The long neck has a narrow dark stripe behind, and flanks often look pale.",
+     "Listen for a single creaking note and watch for synchronized courtship runs.",
+     "Western Grebes also run on water. Check both face pattern and bill color."
+    ]
+   }
+  ]
+ },
+ "genus:Zenaida": {
+  "items": [
+   {
+    "name": "Mourning Dove",
+    "caption": "Zenaida macroura",
+    "notes": [
+     "Long, tapered tail with white outer tips",
+     "A small round head carries a dark cheek spot and thin black bill.",
+     "Soft tan plumage is broken by scattered black spots on the folded wing.",
+     "Listen for a mournful descending coo and a sharp wing whistle at takeoff.",
+     "Juveniles have pale feather edges that can create a temporary scaly appearance."
+    ]
+   }
+  ]
+ },
+ "genus:Streptopelia": {
+  "items": [
+   {
+    "name": "Eurasian Collared-Dove",
+    "caption": "Streptopelia decaocto",
+    "notes": [
+     "Thin black crescent on the back of the neck",
+     "A plain pale head has a dark eye and slender black bill.",
+     "Broad pale wings show darker tips above a long, squared white-ended tail.",
+     "Listen for a regular three-part coo and a harsh rasp during landing.",
+     "Young birds can lack the collar. Mourning Doves have a sharper tail and wing spots."
+    ]
+   }
+  ]
+ },
+ "genus:Columba": {
+  "items": [
+   {
+    "name": "Rock Pigeon",
+    "caption": "Columba livia",
+    "notes": [
+     "Stocky pigeon with fast, direct flight",
+     "Typical adults have a pale fleshy bill base and orange or red eyes.",
+     "Classic gray birds show two dark wing bars, a pale rump and dark tail band.",
+     "Flocks wheel together around buildings, bridges and cliff ledges before settling.",
+     "Domestic variants range from white to nearly black, so body proportions help."
+    ]
+   }
+  ]
+ },
+ "genus:Calypte": {
+  "items": [
+   {
+    "name": "Anna's Hummingbird",
+    "caption": "Calypte anna",
+    "notes": [
+     "Pink crown and throat on adult males",
+     "Females often have a small central patch of pink on a gray throat.",
+     "A relatively sturdy body has green sides and a grayish belly.",
+     "Listen for a scratchy, buzzing song from high perches and a sharp chirp during dives.",
+     "Costa’s Hummingbird males have much longer flared throat corners and usually look more compact."
+    ]
+   }
+  ]
+ },
+ "genus:Fulica": {
+  "items": [
+   {
+    "name": "American Coot",
+    "caption": "Fulica americana",
+    "notes": [
+     "White bill on a charcoal swimmer",
+     "Most adults have a chalky white bill and a small dark forehead spot.",
+     "A rounded dark body lacks the gallinule’s long white flank stripe.",
+     "Watch for repeated dives or a splashing run across the water before takeoff.",
+     "Young birds look paler below and can have a dusky bill."
+    ]
+   }
+  ]
+ },
+ "genus:Himantopus": {
+  "items": [
+   {
+    "name": "Black-necked Stilt",
+    "caption": "Himantopus mexicanus",
+    "notes": [
+     "Extraordinary pink legs and a straight black bill",
+     "The needle-thin bill extends straight from a boldly black and white head.",
+     "Black wings and back contrast with white underparts and exceptionally long legs.",
+     "It picks at the surface while wading and gives sharp, repeated yapping calls.",
+     "Juveniles have brownish backs and paler legs but keep those long proportions."
+    ]
+   }
+  ]
+ },
+ "genus:Recurvirostra": {
+  "items": [
+   {
+    "name": "American Avocet",
+    "caption": "Recurvirostra americana",
+    "notes": [
+     "Watch the upturned bill sweep sideways",
+     "A slender black bill curves upward, often more strongly in females.",
+     "Black and white wings contrast with long blue-gray legs and a pale body.",
+     "Watch for side-to-side sweeping through shallow water, sometimes in synchronized groups.",
+     "The cinnamon head and neck turn pale gray outside the breeding season."
+    ]
+   }
+  ]
+ },
+ "genus:Haematopus": {
+  "items": [
+   {
+    "name": "Black Oystercatcher",
+    "caption": "Haematopus bachmani",
+    "notes": [
+     "An entirely dark body with a brilliant bill",
+     "Adults have a heavy orange-red bill and a yellow eye ringed red.",
+     "A black head blends into a dark brown body without white wing stripes.",
+     "Look for pairs working rocky shorelines and calling in loud, piping bursts.",
+     "Young birds have darker bill tips and duller eyes than adults."
+    ]
+   }
+  ]
+ },
+ "genus:Pluvialis": {
+  "items": [
+   {
+    "name": "Black-bellied Plover",
+    "caption": "Pluvialis squatarola",
+    "notes": [
+     "Check the black armpits in flight",
+     "The large rounded head carries a thicker bill than either golden-plover’s.",
+     "Even pale winter birds show black underwing patches, white wing stripes and white rumps.",
+     "It pauses upright between short runs on mudflats and beaches.",
+     "Breeding black bellies are seasonal, but the black armpits persist year-round."
+    ]
+   }
+  ]
+ },
+ "genus:Charadrius": {
+  "title": "Compare proportions",
+  "tip": "Average tail length ranges from 51.8 mm in Semipalmated Plover to 85.8 mm in Killdeer. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Killdeer",
+    "caption": "Charadrius vociferus",
+    "notes": [
+     "Count two dark breast bands",
+     "A red orbital ring and black bill stand out on the patterned face.",
+     "The elongated tail and bright orange rump are especially clear in flight.",
+     "Listen for loud kill-deer calls even over fields far from water.",
+     "Downy chicks have only one band. Check size and proportions in young birds."
+    ]
+   },
+   {
+    "name": "Semipalmated Plover",
+    "caption": "Charadrius semipalmatus",
+    "notes": [
+     "A small, dark plover with a rising whistle",
+     "Adults often show a thin yellow eye ring and orange at the bill base.",
+     "A single breast band crosses white underparts below a brown back.",
+     "It runs, stops and picks at wet sand, often calling a rising chu-wee.",
+     "Some lose most bill color in winter. Common Ringed Plover is extremely similar."
+    ]
+   }
+  ]
+ },
+ "genus:Numenius": {
+  "title": "Where to start",
+  "tip": "Compare bill length to the bird’s own head. Check leg color in good light, then watch whether it picks, probes or sweeps.",
+  "items": [
+   {
+    "name": "Hudsonian Whimbrel",
+    "caption": "Numenius hudsonicus",
+    "notes": [
+     "Listen for a rippling series of whistles",
+     "A pale central crown stripe and bold eyebrow contrast with dark head stripes.",
+     "Look for a long downcurved bill and a brown, barred rump in flight.",
+     "It walks steadily across mudflats and often pulls crabs from burrows.",
+     "Young Long-billed Curlews may have similar bill lengths but lack bold head stripes."
+    ]
+   },
+   {
+    "name": "Long-billed Curlew",
+    "caption": "Numenius americanus",
+    "notes": [
+     "An exceptionally long bill arcs toward the ground",
+     "The buff head lacks the whimbrel’s boldly contrasting dark and pale stripes.",
+     "A large, warm brown body opens into bright cinnamon underwings in flight.",
+     "It probes deeply in mud or strides through grass in search of prey.",
+     "Juveniles and males have shorter bills than adult females. Check the plain crown."
+    ]
+   }
+  ]
+ },
+ "genus:Limosa": {
+  "items": [
+   {
+    "name": "Marbled Godwit",
+    "caption": "Limosa fedoa",
+    "notes": [
+     "Warm cinnamon underwings and a marbled back",
+     "The very long, pink-based bill angles slightly upward toward its dark tip.",
+     "A large buff body shows fine dark markings and warm brown wings in flight.",
+     "It often probes belly-deep alongside curlews or follows the retreating surf.",
+     "Long-billed Curlew shares the cinnamon wing color but its bill curves downward."
+    ]
+   }
+  ]
+ },
+ "genus:Arenaria": {
+  "title": "Where to start",
+  "tip": "Compare bill length to the bird’s own head. Check leg color in good light, then watch whether it picks, probes or sweeps. These birds are close in overall measurements. Prioritize plumage and behavior over apparent size.",
+  "items": [
+   {
+    "name": "Ruddy Turnstone",
+    "caption": "Arenaria interpres",
+    "notes": [
+     "Orange legs beneath a bold breast bib",
+     "A short, stout bill turns slightly upward below a strongly patterned face.",
+     "Breeding adults have chestnut backs, and all ages flash striking white wing and rump patches.",
+     "Watch it flip stones, shells and tangled seaweed with quick thrusts of the bill.",
+     "Winter birds turn brown. Check the orange legs against Black Turnstone."
+    ]
+   },
+   {
+    "name": "Black Turnstone",
+    "caption": "Arenaria melanocephala",
+    "notes": [
+     "Dark chest and dull legs on shoreline rocks",
+     "The dark face often shows a small pale spot beside the short bill.",
+     "Blackish brown upperparts contrast with a white belly and boldly patterned wings in flight.",
+     "It wedges its bill under loose objects and flips them over among the rocks.",
+     "Ruddy Turnstones in winter can be dull, but usually retain brighter orange legs."
+    ]
+   }
+  ]
+ },
+ "genus:Calidris": {
+  "groups": [
+   {
+    "title": "Tiny, with a thin bill",
+    "clue": "Check the legs. Yellowish favors Least Sandpiper. Black legs and a longer bill drooping at the tip favor Western.",
+    "members": [
+     "Least Sandpiper",
+     "Western Sandpiper"
+    ]
+   },
+   {
+    "title": "Long bill curving downward",
+    "clue": "Look for a plump, gray Dunlin with a distinct droop in the outer half of its long black bill.",
+    "members": [
+     "Dunlin"
+    ]
+   },
+   {
+    "title": "Pale bird chasing the waves",
+    "clue": "Sanderlings often run in and out with retreating waves. Look for a short straight bill and very pale winter plumage.",
+    "members": [
+     "Sanderling"
+    ]
+   },
+   {
+    "title": "Chunky bird on rocks",
+    "clue": "A Surfbird often picks at mussels on wave-washed rocks. Look for a short stout bill and dull yellow legs.",
+    "members": [
+     "Surfbird"
+    ]
+   },
+   {
+    "title": "Broad chest and straight bill",
+    "clue": "A winter Red Knot looks substantial beside smaller sandpipers. Check the fairly straight bill and muted greenish legs.",
+    "members": [
+     "Red Knot"
+    ]
+   }
+  ],
+  "title": "Where to start",
+  "tip": "Compare bill length to the bird’s own head. Check leg color in good light, then watch whether it picks, probes or sweeps.",
+  "items": [
+   {
+    "name": "Red Knot",
+    "caption": "Calidris canutus",
+    "notes": [
+     "A stocky sandpiper with a straight, medium bill",
+     "A smallish head and subdued eyebrow sit above a thick neck.",
+     "Breeding birds show brick-red underparts, while winter birds look plain gray and broad-chested.",
+     "Flocks often walk methodically over wet sand, probing for buried shellfish.",
+     "Sanderlings look paler and smaller, and tend to race more actively with the waves."
+    ]
+   },
+   {
+    "name": "Surfbird",
+    "caption": "Calidris virgata",
+    "notes": [
+     "Yellow legs and a short, thick bill",
+     "The blunt, slightly drooping bill often shows yellow near its base.",
+     "A chunky gray body flashes white wing stripes and a white tail base in flight.",
+     "Watch it clamber over wave-washed rocks and pry prey from mussel beds.",
+     "Rock Sandpiper also uses rocky shores but has a longer, slimmer bill."
+    ]
+   },
+   {
+    "name": "Sanderling",
+    "caption": "Calidris alba",
+    "notes": [
+     "Watch the pale flock racing the surf",
+     "The short, stout black bill contrasts with a very pale face in winter.",
+     "A plump body, black legs and broad white wing stripe are especially useful.",
+     "It sprints down wet sand after a receding wave and retreats before the next.",
+     "Breeding birds acquire rusty heads and breasts. Check for the missing hind toe up close."
+    ]
+   },
+   {
+    "name": "Dunlin",
+    "caption": "Calidris alpina",
+    "notes": [
+     "Look for the bill bending near its tip",
+     "The long dark bill often droops noticeably on the outer third.",
+     "Breeding birds combine a rusty back and black belly patch, turning plain brown-gray in winter.",
+     "Dense flocks often wheel in unison, flashing pale undersides above tidal flats.",
+     "Western Sandpipers can have curved bills too. Dunlin usually looks larger and heavier."
+    ]
+   },
+   {
+    "name": "Least Sandpiper",
+    "caption": "Calidris minutilla",
+    "notes": [
+     "Tiny, crouching sandpiper with yellow-green legs",
+     "A fine-tipped, slightly downcurved bill projects from a small, brownish head.",
+     "The compact body often looks warmer and browner than nearby black-legged sandpipers.",
+     "It creeps along muddy edges, often close to vegetation and above the waterline.",
+     "Mud can hide leg color. Check the fine bill and low feeding posture."
+    ]
+   },
+   {
+    "name": "Western Sandpiper",
+    "caption": "Calidris mauri",
+    "notes": [
+     "A fine drooping bill and rusty breeding shoulders",
+     "The bill often tapers to a noticeably downturned tip, especially in females.",
+     "Breeding adults show rusty ear patches and shoulder feathers, with dark chevrons below.",
+     "It mixes rapid pecking with deeper probes and often gives a sharp, high call.",
+     "Short-billed males in winter can be very hard to separate from Semipalmated Sandpipers."
+    ]
+   }
+  ]
+ },
+ "genus:Limnodromus": {
+  "title": "Listen before estimating bill length",
+  "tip": "Long-billed often gives a sharp single keek. Short-billed often gives a quick series of softer notes. Bill lengths overlap, especially across sexes.",
+  "items": [
+   {
+    "name": "Short-billed Dowitcher",
+    "caption": "Limnodromus griseus",
+    "notes": [
+     "Listen for a mellow three-note flight call",
+     "A pale eyebrow arches above the eye, and the long bill may sag slightly.",
+     "Juveniles show distinct orange internal markings on the folded inner wing feathers.",
+     "Watch for rapid, piston-like probing, especially on coastal flats, and listen for tu-tu-tu.",
+     "Bill lengths overlap widely with Long-billed Dowitcher. Calls carry more weight than size."
+    ]
+   },
+   {
+    "name": "Long-billed Dowitcher",
+    "caption": "Limnodromus scolopaceus",
+    "notes": [
+     "Listen for a high, sharp keek",
+     "The very long straight bill extends from a rounded head with a pale eyebrow.",
+     "The back often arches prominently while feeding, and juveniles show plain-centered inner wing feathers.",
+     "It probes rapidly, often in freshwater, and frequently calls even while feeding.",
+     "Feeding posture changes with water depth, so confirm with voice or plumage."
+    ]
+   }
+  ]
+ },
+ "genus:Actitis": {
+  "items": [
+   {
+    "name": "Spotted Sandpiper",
+    "caption": "Actitis macularius",
+    "notes": [
+     "Watch for constant teetering at the water’s edge",
+     "The fairly straight bill changes from orange in breeding plumage to duller tones in winter.",
+     "A white wedge extends up in front of the folded wing in all seasons.",
+     "It bobs its rear repeatedly and flies low with quick, shallow wingbeats.",
+     "Winter and juvenile birds lack belly spots. Look for the white shoulder wedge."
+    ]
+   }
+  ]
+ },
+ "genus:Tringa": {
+  "title": "Where to start",
+  "tip": "Compare bill length to the bird’s own head. Check leg color in good light, then watch whether it picks, probes or sweeps.",
+  "items": [
+   {
+    "name": "Prairie Willet",
+    "caption": "Tringa inornata",
+    "notes": [
+     "Broad black and white wings open suddenly",
+     "A stout, fairly straight gray-based bill projects from a rather plain face.",
+     "Long blue-gray legs support a large gray-brown body, often lightly patterned in winter.",
+     "Watch for its bold wing pattern as birds move between beaches and tidal flats.",
+     "Eastern Willet shares that wing pattern. Prairie generally looks longer-legged and more slender-billed."
+    ]
+   },
+   {
+    "name": "Greater Yellowlegs",
+    "caption": "Tringa melanoleuca",
+    "notes": [
+     "A long, slightly upturned bill on yellow legs",
+     "The bill extends noticeably beyond head length and often has a paler base.",
+     "A sturdy chest and long yellow legs give a taller, heavier look than Lesser Yellowlegs.",
+     "It often runs after fish and gives loud, ringing calls in groups of three or more.",
+     "Some have straight bills. Compare thickness and relative length as well as voice."
+    ]
+   }
+  ]
+ },
+ "genus:Sterna": {
+  "items": [
+   {
+    "name": "Forster's Tern",
+    "caption": "Sterna forsteri",
+    "notes": [
+     "Black winter eye mask and frosty wings",
+     "Outside breeding plumage, a bold black mask stands isolated on the white head.",
+     "Long tail streamers and pale silvery outer wings stand out on breeding adults.",
+     "It often hovers over shallow marshes and rests on posts above water.",
+     "Summer Common Tern looks similar. Compare darker outer wings and shorter streamers there."
+    ]
+   }
+  ]
+ },
+ "genus:Rynchops": {
+  "items": [
+   {
+    "name": "Black Skimmer",
+    "caption": "Rynchops niger",
+    "notes": [
+     "The lower bill projects beyond the upper",
+     "Adults have a flattened red-based, black-tipped bill with an exceptionally long lower blade.",
+     "Very long angled wings carry a black back over crisp white underparts.",
+     "Watch for low passes with the lower blade slicing through still water.",
+     "Young birds have mottled backs and initially less unequal bill lengths."
+    ]
+   }
+  ]
+ },
+ "genus:Larus": {
+  "groups": [
+   {
+    "title": "Small, round-headed gull",
+    "clue": "Compare the adult bills. Short-billed is slim with a small bill. Ring-billed has a thicker yellow bill with a crisp black band.",
+    "members": [
+     "Short-billed Gull",
+     "Ring-billed Gull"
+    ]
+   },
+   {
+    "title": "Dark back and pink legs",
+    "clue": "A bulky adult with a thick yellow bill, dark slate back and black wingtips suggests Western Gull.",
+    "members": [
+     "Western Gull"
+    ]
+   },
+   {
+    "title": "Darker back and yellowish legs",
+    "clue": "On adults, look for a very dark back and bright yellow legs on Lesser Black-backed. California often has both red and black on the bill.",
+    "members": [
+     "Lesser Black-backed Gull",
+     "California Gull"
+    ]
+   },
+   {
+    "title": "Pale back with black wingtips",
+    "clue": "A large gull with pink legs, a strong bill and pale eyes suggests adult American Herring Gull. Compare the back with darker gulls nearby.",
+    "members": [
+     "American Herring Gull"
+    ]
+   },
+   {
+    "title": "Soft gray or faded wingtips",
+    "clue": "Glaucous-winged often has tips close to the back color. Iceland tends to look smaller and finer-billed. Its wingtips can also be dark.",
+    "members": [
+     "Glaucous-winged Gull",
+     "Iceland Gull"
+    ]
+   }
+  ],
+  "title": "Where to start",
+  "tip": "Compare birds of similar ages. Look at bill proportions, wingtips and leg color together. Immatures can take several years to acquire adult markings.",
+  "items": [
+   {
+    "name": "Short-billed Gull",
+    "caption": "Larus brachyrhynchus",
+    "notes": [
+     "Small round head and delicate, plain bill",
+     "A dark eye and short yellowish adult bill give a gentle expression.",
+     "This compact adult has greenish legs and large white spots in black wingtips.",
+     "It often dips daintily onto the water or picks prey from tidal flats.",
+     "Winter bills can have a faint band. Ring-billed Gull has a heavier bill and paler eye."
+    ]
+   },
+   {
+    "name": "Ring-billed Gull",
+    "caption": "Larus delawarensis",
+    "notes": [
+     "Bold black ring on a yellow bill",
+     "Most adults show a pale eye and a sharply marked black bill band.",
+     "Pale gray upperparts, black wingtips and yellow legs frame a medium-sized gull.",
+     "It readily follows plows or feeds in noisy groups around inland lakes.",
+     "Adult California Gull usually has a dark eye and both red and black bill marks."
+    ]
+   },
+   {
+    "name": "Western Gull",
+    "caption": "Larus occidentalis",
+    "notes": [
+     "Deep bill, pink legs and dark back",
+     "The bulky adult head carries a thick yellow bill with a pronounced red-spotted angle below.",
+     "Dark slate upperparts contrast with black wingtips, white underparts and stout pink legs.",
+     "Watch for heavy wingbeats and assertive scavenging at harbors, beaches and offshore rocks.",
+     "Hybrids with Glaucous-winged Gull can have paler backs and grayish outer flight feathers."
+    ]
+   },
+   {
+    "name": "California Gull",
+    "caption": "Larus californicus",
+    "notes": [
+     "Dark eye plus red and black bill marks",
+     "Adult bills usually show a black mark beside the red spot near the tip.",
+     "Medium gray wings extend well past the tail. Legs often look greenish yellow.",
+     "Flocks frequently circle after flying insects or gather around inland saline lakes.",
+     "Watch for a pale eye and clean black bill ring on adult Ring-billed Gull."
+    ]
+   },
+   {
+    "name": "American Herring Gull",
+    "caption": "Larus smithsonianus",
+    "notes": [
+     "Broad pale gray wings with black tips",
+     "Adults typically show a pale eye and heavy yellow bill with a red spot below.",
+     "Look for pink legs and a pale panel on the spread inner wing of juveniles.",
+     "A strong, steady flier, it often scavenges in mixed winter gull flocks.",
+     "Young Western Gulls usually have darker inner flight feathers. Compare spread wings in similar light."
+    ]
+   },
+   {
+    "name": "Iceland Gull",
+    "caption": "Larus glaucoides",
+    "notes": [
+     "Look for a rounded head and gentle profile",
+     "The bill usually looks slimmer and shorter than on nearby American Herring Gulls.",
+     "Pale gray adults have pink legs and highly variable gray to black wingtip markings.",
+     "Look among wintering gulls where they gather at river mouths and fishing harbors.",
+     "Western birds called Thayer’s can show dark wingtips above. Check for paler outer feathers below."
+    ]
+   },
+   {
+    "name": "Lesser Black-backed Gull",
+    "caption": "Larus fuscus",
+    "notes": [
+     "Slender, long-winged gull with yellow adult legs",
+     "The adult’s pale eye often sits within dense dark winter streaking.",
+     "A dark gray back and long black wingtips give a distinctly tapered profile.",
+     "Watch mixed flocks at reservoirs and beaches for its long, narrow wings in flight.",
+     "Yellow-footed Gull is generally more massive with a deeper bill. Young birds lack yellow legs."
+    ]
+   },
+   {
+    "name": "Glaucous-winged Gull",
+    "caption": "Larus glaucescens",
+    "notes": [
+     "Wingtips nearly match the gray back",
+     "Adults have a thick yellow bill and often a dark-looking eye in a bulky head.",
+     "The folded gray wingtips have white spots. The legs are sturdy and pink.",
+     "It often drops hard-shelled prey onto rocks and scavenges along northern beaches.",
+     "Hybrids with Western Gull frequently have darker tips. Check several feathers in even light."
+    ]
+   }
+  ]
+ },
+ "genus:Gavia": {
+  "title": "Compare proportions",
+  "tip": "Average bill depth ranges from 12.2 mm in Red-throated Loon to 23 mm in Common Loon. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "Red-throated Loon",
+    "caption": "Gavia stellata",
+    "notes": [
+     "Thin bill usually tilts above horizontal",
+     "The fine bill often points upward beside a sloping forehead and slender neck.",
+     "Winter birds show extensive white on the face and fine white spotting above.",
+     "It often holds its head high while fishing in shallow coastal water.",
+     "Yellow-billed Loon also raises its bill, but has a much heavier head and bill."
+    ]
+   },
+   {
+    "name": "Pacific Loon",
+    "caption": "Gavia pacifica",
+    "notes": [
+     "Check for a fine winter chin strap",
+     "The small, rounded head carries a slim straight bill, usually held level.",
+     "A crisp dark neck border and mostly dark rear flanks characterize winter plumage.",
+     "Long files of migrants often pass coastal points with fast, steady wingbeats.",
+     "The chin line can be absent. Arctic Loon usually shows a larger white rear flank."
+    ]
+   },
+   {
+    "name": "Common Loon",
+    "caption": "Gavia immer",
+    "notes": [
+     "Heavy straight bill and angular forehead",
+     "The deep, dagger-like bill usually projects level from a broad, steep-fronted head.",
+     "Winter birds show a jagged neck border. Breeding birds have bold white back checks.",
+     "It dives smoothly, often resurfacing well away from its starting point.",
+     "Yellow-billed Loon’s paler bill usually has a more noticeably upturned lower edge."
+    ]
+   }
+  ]
+ },
+ "genus:Urile": {
+  "title": "Compare head width to neck width",
+  "tip": "Pelagic has a tiny head and fine bill above a narrow neck. Brandt’s looks heavier through the head and neck. A white flank patch is especially useful for breeding Pelagic.",
+  "items": [
+   {
+    "name": "Brandt's Cormorant",
+    "caption": "Urile penicillatus",
+    "notes": [
+     "Look for a buff patch under the bill",
+     "A pale border surrounds the throat pouch, vivid blue in breeding adults.",
+     "Heavy neck, dark body, fairly short tail and fine white breeding plumes.",
+     "Often dives in coordinated groups offshore and roosts on exposed sea rocks.",
+     "The blue fades. Check the pale chin patch and larger bill beside Pelagic."
+    ]
+   },
+   {
+    "name": "Pelagic Cormorant",
+    "caption": "Urile pelagicus",
+    "notes": [
+     "Thin bill and pencil-slim neck",
+     "The narrow head slopes into a delicate dark bill. Breeders show red facial skin.",
+     "Adults in breeding plumage flash a white patch on each flank.",
+     "Often feeds alone just beyond rocky surf and nests on narrow cliff ledges.",
+     "White flanks disappear after breeding. Check head size against the neck."
+    ]
+   }
+  ]
+ },
+ "genus:Nannopterum": {
+  "items": [
+   {
+    "name": "Double-crested Cormorant",
+    "caption": "Nannopterum auritum",
+    "notes": [
+     "Orange skin in front of the eye",
+     "Orange-yellow facial skin extends above the base of a fairly heavy hooked bill.",
+     "Broad wings and a thick, often kinked neck give a heavy silhouette.",
+     "Flocks fly in lines over reservoirs, bays and coastlines, often well above water.",
+     "The paired crests are seasonal. Young birds may have a very pale breast."
+    ]
+   }
+  ]
+ },
+ "genus:Pelecanus": {
+  "title": "Compare proportions",
+  "tip": "Average body mass ranges from 3427.8 g in Brown Pelican to 5608.5 g in American White Pelican. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "American White Pelican",
+    "caption": "Pelecanus erythrorhynchos",
+    "notes": [
+     "Look for white wings with black flight feathers",
+     "The huge yellow-orange bill develops a raised plate during the breeding season.",
+     "Broad white wings show a bold black trailing edge and black outer feathers.",
+     "Often swims in groups herding fish, dipping the bill from the surface.",
+     "Snow Geese have much shorter bills and black confined to the outer wing."
+    ]
+   },
+   {
+    "name": "Brown Pelican",
+    "caption": "Pelecanus occidentalis",
+    "notes": [
+     "Watch for a headlong plunge into water",
+     "The long, straight bill carries a deep pouch below a relatively small head.",
+     "Adults have a silvery brown back and pale head. Juveniles have brown heads.",
+     "Often glides low in lines over breaking waves and plunges after fish.",
+     "Young birds can look quite pale below. Check the dark upperwings."
+    ]
+   }
+  ]
+ },
+ "genus:Egretta": {
+  "items": [
+   {
+    "name": "Snowy Egret",
+    "caption": "Egretta thula",
+    "notes": [
+     "Look for yellow feet below black legs",
+     "A slender black bill meets bright yellow skin between the bill and eye.",
+     "Adults are entirely white with black legs and conspicuously yellow feet.",
+     "Often stirs the bottom with one foot or runs after small fish.",
+     "Young birds may have greenish legs. Mud can hide the yellow toes."
+    ]
+   }
+  ]
+ },
+ "genus:Nycticorax": {
+  "items": [
+   {
+    "name": "Black-crowned Night Heron",
+    "caption": "Nycticorax nycticorax",
+    "notes": [
+     "Look for a squat build and black saddle",
+     "Adults have a black crown, red eye, white cheek and stout dark bill.",
+     "A black back contrasts with gray wings and a short, thick neck.",
+     "Often roosts communally by day and leaves at dusk with a hoarse quawk.",
+     "Brown juveniles have large pale wing spots. Check for a yellowish lower bill."
+    ]
+   }
+  ]
+ },
+ "genus:Ardea": {
+  "title": "Where to start",
+  "tip": "Check the legs and feet as well as bill color. Watch whether the bird waits, stalks or actively stirs prey.",
+  "items": [
+   {
+    "name": "American Egret",
+    "caption": "Ardea egretta",
+    "notes": [
+     "Check the golden bill and all-black feet",
+     "Most have a long yellow bill. Breeding birds can show striking green facial skin.",
+     "Very tall and white, with a slim curved neck and entirely black legs and feet.",
+     "Often stands motionless or walks slowly before spearing prey with a rapid neck thrust.",
+     "Snowy Egrets have finer dark bills and typically show yellow feet."
+    ]
+   },
+   {
+    "name": "Great Blue Heron",
+    "caption": "Ardea herodias",
+    "notes": [
+     "Look for a tall, heavy heron with a shaggy neck",
+     "Adults show a black stripe sweeping back from the eye over a pale face.",
+     "Blue-gray wings, dark shoulder patches and rusty thighs frame a massive body.",
+     "Stalks fish or field rodents very slowly and flies with the neck folded.",
+     "Young birds have dark crowns and less contrast on the head."
+    ]
+   }
+  ]
+ },
+ "genus:Cathartes": {
+  "items": [
+   {
+    "name": "Turkey Vulture",
+    "caption": "Cathartes aura",
+    "notes": [
+     "Watch the rocking glide on raised wings",
+     "A tiny bare head looks red in adults and dusky in young birds.",
+     "Long dark wings show silvery flight feathers all along the trailing edge below.",
+     "Often teeters from side to side while holding its wings in a shallow V.",
+     "Zone-tailed Hawks can mimic this flight. Check for a white tail band."
+    ]
+   }
+  ]
+ },
+ "genus:Pandion": {
+  "items": [
+   {
+    "name": "Osprey",
+    "caption": "Pandion haliaetus",
+    "notes": [
+     "Follow bent wings to dark wrist patches",
+     "A dark stripe crosses the eye and extends behind a mostly white head.",
+     "Long angled wings show dark wrist patches against largely white underparts.",
+     "Hovers over water before diving feet first, often carrying fish headfirst afterward.",
+     "A streaky breast band varies considerably. The dark eye stripe is more consistent."
+    ]
+   }
+  ]
+ },
+ "genus:Elanus": {
+  "items": [
+   {
+    "name": "White-tailed Kite",
+    "caption": "Elanus leucurus",
+    "notes": [
+     "Look for a hovering white bird with black shoulders",
+     "Adults have a dark eye patch, red eyes and a short black bill.",
+     "Black shoulder patches contrast with pale gray upperwings, white underparts and a long white tail.",
+     "Frequently hovers facing the wind over open grass before dropping onto small mammals.",
+     "Young birds have rusty breast streaks and darker markings on the tail."
+    ]
+   }
+  ]
+ },
+ "genus:Haliaeetus": {
+  "items": [
+   {
+    "name": "Bald Eagle",
+    "caption": "Haliaeetus leucocephalus",
+    "notes": [
+     "Compare the large projecting head and broad wings",
+     "Adults show an enormous yellow bill and white head. Young birds have darker bills.",
+     "Plank-like wings carry a relatively short tail, white in full adults.",
+     "Often perches near open water and soars with wings stretched level.",
+     "Immatures often have irregular white underwing mottling, especially near the body."
+    ]
+   }
+  ]
+ },
+ "genus:Buteo": {
+  "title": "Watch the outer wings as the bird soars",
+  "tip": "Red-shouldered often has translucent crescents near the wingtips. Look for a dark patagial bar on the leading edge of a Red-tailed Hawk’s inner wing.",
+  "items": [
+   {
+    "name": "Red-shouldered Hawk",
+    "caption": "Buteo lineatus",
+    "notes": [
+     "Look for pale crescents near the wingtips",
+     "Adults often have warm brown heads and pale markings around the bill.",
+     "Rufous-barred underparts contrast with black-and-white checkered wings and narrow white tail bands.",
+     "Often calls a ringing, repeated kee-ah from wooded neighborhoods or stream corridors.",
+     "On streaked juveniles, look through the spread wing for translucent outer crescents."
+    ]
+   },
+   {
+    "name": "Red-tailed Hawk",
+    "caption": "Buteo jamaicensis",
+    "notes": [
+     "Look for dark bars on the wing fronts",
+     "A pale throat often contrasts with a brown face and dark cheek marks.",
+     "Broad rounded wings often show dark leading edges near the body and a streaked belly band.",
+     "Frequently watches roadsides from poles or circles high while giving a descending raspy scream.",
+     "Juveniles have finely barred brown tails, and some dark birds obscure the belly band."
+    ]
+   }
+  ]
+ },
+ "genus:Megaceryle": {
+  "items": [
+   {
+    "name": "Belted Kingfisher",
+    "caption": "Megaceryle alcyon",
+    "notes": [
+     "Look for a ragged crest above a spear bill",
+     "A shaggy blue-gray head carries a long straight bill and small white facial spot.",
+     "White collar and broad blue chest band mark both sexes. Females add rusty bands below.",
+     "Often rattles loudly while flying along water, then hovers before plunging for fish.",
+     "Young birds of both sexes can have rusty feathers mixed into the upper chest band."
+    ]
+   }
+  ]
+ },
+ "genus:Falco": {
+  "title": "Compare proportions",
+  "tip": "Average body mass ranges from 114.6 g in American Kestrel to 760 g in Peregrine Falcon. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "American Kestrel",
+    "caption": "Falco sparverius",
+    "notes": [
+     "Count the two dark stripes on each cheek",
+     "A dark mustache and separate rear stripe frame a pale cheek under a gray crown.",
+     "Males have blue-gray wings and rusty backs. Females have barred rusty wings and tails.",
+     "Often pumps its tail on wires or hovers above grass watching for insects.",
+     "Merlins are stockier and generally have a less sharply divided facial pattern."
+    ]
+   },
+   {
+    "name": "Merlin",
+    "caption": "Falco columbarius",
+    "notes": [
+     "Check the dark tail with narrow pale bands",
+     "A weak mustache and variable pale eyebrow give the face a relatively open look.",
+     "A stocky body carries pointed wings, streaked underparts and a dark, pale-banded tail.",
+     "Chases small birds in fast, low, direct flights with rapid, powerful wingbeats.",
+     "Dark coastal birds can obscure the bands. American Kestrels have much rustier upperparts."
+    ]
+   },
+   {
+    "name": "Peregrine Falcon",
+    "caption": "Falco peregrinus",
+    "notes": [
+     "Look for a dark hood and broad mustache",
+     "A dark crown and thick cheek stripe usually surround a pale throat.",
+     "Strong pointed wings and a relatively short tail frame a muscular, broad-chested body.",
+     "Often hunts flying birds from above, folding its wings into a steep dive.",
+     "Young birds are brown and streaked. Check for the Prairie Falcon’s dark wingpits."
+    ]
+   }
+  ]
+ },
+ "genus:Sayornis": {
+  "title": "Where to start",
+  "tip": "Watch tail motion when the bird lands, then listen. Calls can be more reliable than plumage for nearly identical flycatchers. These birds are close in overall measurements. Prioritize plumage and behavior over apparent size.",
+  "items": [
+   {
+    "name": "Black Phoebe",
+    "caption": "Sayornis nigricans",
+    "notes": [
+     "Look for a sharp black bib above white",
+     "The dark head and short black bill blend into a sooty chest.",
+     "Blackish upperparts contrast with a white belly rising to a point on the lower breast.",
+     "Often dips its tail repeatedly from low perches beside ponds, streams or shorelines.",
+     "Young birds can show cinnamon wing edging. Eastern Phoebes have a pale throat."
+    ]
+   },
+   {
+    "name": "Say's Phoebe",
+    "caption": "Sayornis saya",
+    "notes": [
+     "Find a cinnamon belly below a gray chest",
+     "A dusky face blends into a plain gray-brown head around a small black bill.",
+     "Warm peach underparts contrast with plain wings and an abruptly darker, blackish tail.",
+     "Often dips its tail on low fences or hovers briefly over open, dry ground.",
+     "Female Vermilion Flycatchers often show fine breast streaks and paler wing edging."
+    ]
+   }
+  ]
+ },
+ "genus:Vireo": {
+  "items": [
+   {
+    "name": "Hutton's Vireo",
+    "caption": "Vireo huttoni",
+    "notes": [
+     "Check for a thick, slightly hooked bill",
+     "The pale eye ring usually breaks above the eye and connects to pale lores.",
+     "Olive-gray above, with two whitish wing bars and a short primary projection.",
+     "Slowly searches oak foliage, often repeating one nasal note for long stretches.",
+     "Ruby-crowned Kinglet flicks its wings more and shows black just below the lower wing bar."
+    ]
+   }
+  ]
+ },
+ "genus:Aphelocoma": {
+  "items": [
+   {
+    "name": "California Scrub-Jay",
+    "caption": "Aphelocoma californica",
+    "notes": [
+     "Bold blue necklace and white throat",
+     "A clear white eyebrow and dark cheek frame a stout, slightly hooked bill.",
+     "Rich blue wings and tail contrast with a brown back and whitish belly.",
+     "It calls harshly from oaks, buries acorns and readily visits suburban yards.",
+     "Woodhouse’s typically shows a less complete necklace and grayer underparts. Some populations intergrade."
+    ]
+   }
+  ]
+ },
+ "genus:Corvus": {
+  "title": "Where to start",
+  "tip": "Start with the silhouette, crest and bill shape. Listen to repeated calls and look at the tail when it fans. Average bill depth ranges from 16.6 mm in American Crow to 27.9 mm in Common Raven. Use the proportions as a guide. Photos are shown at different scales.",
+  "items": [
+   {
+    "name": "American Crow",
+    "caption": "Corvus brachyrhynchos",
+    "notes": [
+     "Fan-shaped tail and a clear caw",
+     "The bill is substantial but slimmer than a raven’s, with smoother throat feathers.",
+     "Black wings have rounded tips, and the spread tail usually forms a gentle fan.",
+     "It rows steadily through the air and joins noisy groups at communal roosts.",
+     "A partly folded tail can look pointed. Check the voice and bill too."
+    ]
+   },
+   {
+    "name": "Common Raven",
+    "caption": "Corvus corax",
+    "notes": [
+     "Wedge-shaped tail and deep croaking voice",
+     "The massive arched bill and shaggy throat give the head a heavy profile.",
+     "Long wings with deeply fingered tips accompany a long, wedge-shaped tail in flight.",
+     "It often soars, rolls in midair and gives a resonant, throaty croak.",
+     "Ravens also mimic other sounds. Look for the tail shape during a glide."
+    ]
+   }
+  ]
+ },
+ "genus:Poecile": {
+  "items": [
+   {
+    "name": "Chestnut-backed Chickadee",
+    "caption": "Poecile rufescens",
+    "notes": [
+     "Rich chestnut back beneath a dark cap",
+     "Broad white cheeks separate a sooty brown cap from the dark throat.",
+     "The warm reddish brown mantle contrasts with gray wings and a white belly.",
+     "It often hangs upside down in dense evergreen foliage, giving quick, squeaky calls.",
+     "Some California populations have gray flanks. Check the back for chestnut."
+    ]
+   }
+  ]
+ },
+ "genus:Baeolophus": {
+  "items": [
+   {
+    "name": "Oak Titmouse",
+    "caption": "Baeolophus inornatus",
+    "notes": [
+     "Plain gray titmouse of oak woodland",
+     "A short pointed crest, dark eye and stubby black bill mark the plain face.",
+     "The warm gray back fades to a pale breast, with little contrasting wing pattern.",
+     "Pairs work through oaks and give repeated, whistled phrases that change pitch.",
+     "Juniper Titmouse looks extremely similar. Habitat, location and a recorded song help most."
+    ]
+   }
+  ]
+ },
+ "genus:Psaltriparus": {
+  "items": [
+   {
+    "name": "Bushtit",
+    "caption": "Psaltriparus minimus",
+    "notes": [
+     "Tiny round body with a long narrow tail",
+     "The bill is stubby, and adult females have pale eyes while males have dark eyes.",
+     "Soft gray-brown plumage lacks strong wing bars, and the tail looks disproportionately long.",
+     "Chattering flocks pour through shrubs, often dangling upside down to inspect leaves.",
+     "Blue-gray Gnatcatcher has a longer bill, white eye ring and white outer tail feathers."
+    ]
+   }
+  ]
+ },
+ "genus:Corthylio": {
+  "items": [
+   {
+    "name": "Ruby-crowned Kinglet",
+    "caption": "Corthylio calendula",
+    "notes": [
+     "Look below the lower wing bar",
+     "A broken white eye ring surrounds a large-looking eye beside a needle-fine bill.",
+     "A black band borders the lower white wing bar. Males often hide the ruby crown.",
+     "Constantly flicks the wings and sometimes hovers briefly while picking insects from leaves.",
+     "Hutton’s Vireo has a heavier bill and a paler area immediately below the wing bars."
+    ]
+   }
+  ]
+ },
+ "genus:Bombycilla": {
+  "items": [
+   {
+    "name": "Cedar Waxwing",
+    "caption": "Bombycilla cedrorum",
+    "notes": [
+     "Pale yellow belly and white undertail coverts",
+     "A smooth brown crest sweeps back from a black mask edged in white.",
+     "Warm brown grades into soft yellow below, with relatively plain gray wings.",
+     "Sociable flocks pass berries between birds and give very high, thin whistles.",
+     "Young birds are streaked. Both waxwings usually have yellow tips to their tails."
+    ]
+   }
+  ]
+ },
+ "genus:Sitta": {
+  "items": [
+   {
+    "name": "Red-breasted Nuthatch",
+    "caption": "Sitta canadensis",
+    "notes": [
+     "Black eye stripe beneath a white eyebrow",
+     "A bold white eyebrow and white cheek frame a dark stripe through the eye.",
+     "Short tail and blue-gray upperparts contrast with rusty orange or buff underparts.",
+     "It works down conifer trunks and gives a high, nasal, toy-horn call.",
+     "Females can look very pale below. The striped face is a better guide."
+    ]
+   }
+  ]
+ },
+ "genus:Certhia": {
+  "items": [
+   {
+    "name": "Brown Creeper",
+    "caption": "Certhia americana",
+    "notes": [
+     "Slender curved bill and bark-patterned back",
+     "A pale eyebrow follows the curve of a long, thin, downturned bill.",
+     "Streaky brown upperparts blend into bark, while white underparts and stiff tail tips stand out.",
+     "It spirals up trunks, braces against its tail and flies down to another tree’s base.",
+     "Nuthatches often climb downward and have shorter tails and straighter bills."
+    ]
+   }
+  ]
+ },
+ "genus:Thryomanes": {
+  "items": [
+   {
+    "name": "Bewick's Wren",
+    "caption": "Thryomanes bewickii",
+    "notes": [
+     "Long white eyebrow and white tail corners",
+     "A strong white eyebrow extends behind the eye above a long, gently curved bill.",
+     "The plain grayish breast contrasts with brown upperparts and a long barred tail.",
+     "It twitches the raised tail sideways and sings varied whistles and trills from shrubs.",
+     "Northern House Wren usually lacks the bold eyebrow and conspicuous white tail corners."
+    ]
+   }
+  ]
+ },
+ "genus:Sturnus": {
+  "items": [
+   {
+    "name": "European Starling",
+    "caption": "Sturnus vulgaris",
+    "notes": [
+     "Short tail and sharply triangular wings",
+     "The straight pointed bill changes from dark in winter to yellow during breeding.",
+     "Adults gleam purple and green, with pale spots most obvious in fresh fall plumage.",
+     "It walks across lawns probing soil and gathers into dense, rapidly turning flocks.",
+     "Juveniles are plain gray-brown. The short tail and pointed bill help distinguish blackbirds."
+    ]
+   }
+  ]
+ },
+ "genus:Catharus": {
+  "items": [
+   {
+    "name": "Hermit Thrush",
+    "caption": "Catharus guttatus",
+    "notes": [
+     "Rusty tail contrasting with a browner back",
+     "A narrow pale eye ring stands apart from fairly plain brown lores.",
+     "Distinct dark spots cover a pale breast, and the reddish tail contrasts with the upperparts.",
+     "It often lifts its tail quickly, then lowers it slowly while flicking its wings.",
+     "Tail contrast varies by population. Check the face for Swainson’s stronger buff spectacles."
+    ]
+   }
+  ]
+ },
+ "genus:Turdus": {
+  "items": [
+   {
+    "name": "American Robin",
+    "caption": "Turdus migratorius",
+    "notes": [
+     "Orange breast and broken white eye ring",
+     "White arcs frame the eye, with a yellow bill and streaky white throat below.",
+     "A dark or grayish back contrasts with orange underparts and a white lower belly.",
+     "It runs, stops and tilts its head on lawns, then gathers at fruiting trees.",
+     "Young robins have dark breast spots. Varied Thrush shows a bold orange eyebrow."
+    ]
+   }
+  ]
+ },
+ "genus:Passer": {
+  "items": [
+   {
+    "name": "House Sparrow",
+    "caption": "Passer domesticus",
+    "notes": [
+     "Stout bill and a pale wing bar",
+     "Males show a gray crown and black bib. Females have a broad buff eyebrow.",
+     "The chunky body has a streaked brown back, short legs and relatively plain underparts.",
+     "Noisy groups hop around buildings and give repeated chirps from roof edges.",
+     "The male’s bib is partly hidden by pale feather tips in fresh fall plumage."
+    ]
+   }
+  ]
+ },
+ "genus:Anthus": {
+  "items": [
+   {
+    "name": "American Pipit",
+    "caption": "Anthus rubescens",
+    "notes": [
+     "Frequent tail pumping and a thin pip-it call",
+     "A pale eye ring and eyebrow frame a fine bill and rather plain cheek.",
+     "Nonbreeding birds are usually brownish above with buff, streaked underparts and white outer tail feathers.",
+     "Loose flocks walk across fields and shorelines, dipping their tails repeatedly as they forage.",
+     "Siberian Pipit often looks whiter and more heavily marked. Leg color alone is unreliable."
+    ]
+   }
+  ]
+ },
+ "genus:Haemorhous": {
+  "items": [
+   {
+    "name": "House Finch",
+    "caption": "Haemorhous mexicanus",
+    "notes": [
+     "Heavy flank streaks beneath a plain face",
+     "The stout bill has a curved upper edge. Females show a weak facial pattern.",
+     "Males usually show red on forehead, breast and rump with brown-streaked sides.",
+     "Often sings a busy warble ending in a buzzy note from rooftops or wires.",
+     "Males may be yellow or orange. Brown flank streaks matter more than red intensity."
+    ]
+   }
+  ]
+ },
+ "genus:Spinus": {
+  "items": [
+   {
+    "name": "Lesser Goldfinch",
+    "caption": "Spinus psaltria",
+    "notes": [
+     "Look for a white patch at the primaries",
+     "Adult males have a black cap with yellow extending to the chin.",
+     "Compact and short-tailed, often showing yellow undertail coverts and white at the bases of the primaries.",
+     "Often gives plaintive, descending whistles and mimics other species from exposed perches.",
+     "Females can be dull olive. American Goldfinches generally have white under the tail."
+    ]
+   }
+  ]
+ },
+ "genus:Passerella": {
+  "items": [
+   {
+    "name": "Fox Sparrow",
+    "caption": "Passerella iliaca",
+    "notes": [
+     "Big sparrow with triangular marks on white",
+     "The bill looks substantial, exceptionally deep in some mountain populations, with a fairly plain face.",
+     "Bold arrowhead spots often merge into a central blotch on a clean white breast.",
+     "Listen for vigorous two-footed scratching under dense shrubs, sometimes louder than the bird seems capable of.",
+     "California birds range from sooty brown to gray and rusty. Color alone is unreliable."
+    ]
+   }
+  ]
+ },
+ "genus:Junco": {
+  "items": [
+   {
+    "name": "Dark-eyed Junco",
+    "caption": "Junco hyemalis",
+    "notes": [
+     "Look for white flashing down both tail edges",
+     "Most have a short pale pink bill against a hood darker than the belly.",
+     "Oregon birds have a dark hood, brown back and warm sides above a white belly.",
+     "Flocks shuffle under feeders or along woodland edges, flashing white as they fly up.",
+     "Hood and back colors vary widely across populations. Check the outer tail feathers in flight."
+    ]
+   }
+  ]
+ },
+ "genus:Zonotrichia": {
+  "title": "Where to start",
+  "tip": "Follow the lines above and below the eye, then check the breast and flanks separately for streaking. These birds are close in overall measurements. Prioritize plumage and behavior over apparent size.",
+  "items": [
+   {
+    "name": "White-crowned Sparrow",
+    "caption": "Zonotrichia leucophrys",
+    "notes": [
+     "Striped crown above a smooth gray breast",
+     "Adults have bold black and white crown stripes and a plain pinkish to yellow bill.",
+     "A long tail and streaky brown back contrast with the unstreaked gray chest.",
+     "Loose flocks scratch near shrubs. Songs often open with a clear, sustained whistle.",
+     "Young birds replace black and white with brown and tan. Check for Golden-crowned’s yellow forecrown."
+    ]
+   },
+   {
+    "name": "Golden-crowned Sparrow",
+    "caption": "Zonotrichia atricapilla",
+    "notes": [
+     "Check the middle of the forehead for yellow",
+     "Breeding adults show a gold crown between broad black sides and a fairly plain gray face.",
+     "This large, long-tailed sparrow has a gray breast and brown, dark-streaked back.",
+     "Winter birds feed beneath brush in mixed flocks, sometimes singing three wistful descending whistles.",
+     "In winter the yellow can shrink to a dull smudge. Check the dark upper bill."
+    ]
+   },
+   {
+    "name": "White-throated Sparrow",
+    "caption": "Zonotrichia albicollis",
+    "notes": [
+     "Bright white throat with yellow by the bill",
+     "Yellow above the lores sits below the front of a white or tan eyebrow.",
+     "The white throat patch contrasts sharply with gray cheeks and a grayish breast.",
+     "Often scratches in dense cover and whistles long clear notes ending in repeated groups.",
+     "White-crowned lacks this crisp throat patch. Tan-striped birds can have subdued yellow lores."
+    ]
+   }
+  ]
+ },
+ "genus:Passerculus": {
+  "items": [
+   {
+    "name": "Savannah Sparrow",
+    "caption": "Passerculus sandwichensis",
+    "notes": [
+     "Short notched tail and fine breast streaks",
+     "Many birds show yellow in the eyebrow just above the bill and a pale crown stripe.",
+     "The tail is short relative to the body, with dark streaking across the breast and sides.",
+     "It often flushes from open grass and flies low before dropping into cover.",
+     "Yellow can be absent, especially in coastal birds. Song Sparrow has a longer, rounder tail."
+    ]
+   }
+  ]
+ },
+ "genus:Melospiza": {
+  "items": [
+   {
+    "name": "Song Sparrow",
+    "caption": "Melospiza melodia",
+    "notes": [
+     "Long rounded tail and heavy facial stripes",
+     "Dark broad whiskers flank a pale throat below a conspicuously striped gray and brown face.",
+     "Coarse breast streaks often converge at a dark spot. The tail looks long and rounded.",
+     "It pumps its tail in flight and often sings from a prominent low perch.",
+     "A breast spot occurs on several sparrows. Compare tail shape and streak thickness with Savannah."
+    ]
+   }
+  ]
+ },
+ "genus:Melozone": {
+  "items": [
+   {
+    "name": "California Towhee",
+    "caption": "Melozone crissalis",
+    "notes": [
+     "Plain brown towhee with rusty undertail feathers",
+     "A thick bill sits above a rusty throat often edged by small darker marks.",
+     "The rest of the plumage looks almost uniformly gray-brown across a stout body and long tail.",
+     "Listen for a sharp metallic chip from paths or a loud double kick in dry leaves.",
+     "Abert’s is usually sandier, with conspicuous dark feathers surrounding the bill."
+    ]
+   }
+  ]
+ },
+ "genus:Sturnella": {
+  "items": [
+   {
+    "name": "Western Meadowlark",
+    "caption": "Sturnella neglecta",
+    "notes": [
+     "Listen for a cascading, flutelike song",
+     "In breeding plumage, yellow usually extends sideways from the throat into the lower cheek.",
+     "A black V crosses the yellow chest. White outer tail feathers flash in low, gliding flight.",
+     "Listen for a liquid, tumbling whistle or a low hollow chuck from open grassland.",
+     "Winter feather tips can obscure cheek color and chest markings. Voice usually beats plumage."
+    ]
+   }
+  ]
+ },
+ "genus:Agelaius": {
+  "items": [
+   {
+    "name": "Red-winged Blackbird",
+    "caption": "Agelaius phoeniceus",
+    "notes": [
+     "Check the narrow band below the red shoulder",
+     "Males have a pointed dark bill. Females show a conspicuous pale eyebrow and dark eye stripe.",
+     "Males usually have yellow edging below red shoulders. Females are brown with heavy streaks on pale underparts.",
+     "Displaying males spread their shoulders and give a rising, buzzy conk-la-ree from reeds or wires.",
+     "Some California males lack yellow edging. Tricolored males typically have a distinctly white lower band."
+    ]
+   }
+  ]
+ },
+ "genus:Euphagus": {
+  "items": [
+   {
+    "name": "Brewer's Blackbird",
+    "caption": "Euphagus cyanocephalus",
+    "notes": [
+     "Glossy male with a pale staring eye",
+     "Males show a purple head and pale yellow eye. Most females have dark eyes and gray-brown faces.",
+     "Green gloss covers the male’s body. Females are largely plain brown with an elongated silhouette.",
+     "Often walks briskly across lawns or parking lots, stopping to pick food from the ground.",
+     "Rusty Blackbirds often show pale eyebrows in winter. Cowbirds have shorter, stouter bills."
+    ]
+   }
+  ]
+ },
+ "genus:Geothlypis": {
+  "items": [
+   {
+    "name": "Common Yellowthroat",
+    "caption": "Geothlypis trichas",
+    "notes": [
+     "Olive back and a bright yellow throat",
+     "Males show a broad black mask with a pale upper border. Females have a subtle pale eye ring.",
+     "The throat and undertail are yellow, often separated by a much paler belly and brownish sides.",
+     "It works low through reeds, cocking its tail and giving a loud, dry chatter or repeated witchity song.",
+     "Females can resemble Orange-crowned. Check for an unstreaked breast and more sharply contrasting yellow throat."
+    ]
+   }
+  ]
+ },
+ "genus:Setophaga": {
+  "title": "Where to start",
+  "tip": "Trace the eyebrow and eye ring, then check where the yellow stops. Look under the tail when the bird moves overhead. These birds are close in overall measurements. Prioritize plumage and behavior over apparent size.",
+  "items": [
+   {
+    "name": "Yellow-rumped Warbler",
+    "caption": "Setophaga coronata",
+    "notes": [
+     "Bright yellow rump visible as the bird turns",
+     "Western Audubon’s usually shows a yellow throat. Myrtle usually has a white throat and clearer eyebrow.",
+     "Look for yellow patches at the sides of the breast, two wing bars and a yellow rump.",
+     "It frequently sallies from exposed perches after insects and joins loose winter flocks around fruiting shrubs.",
+     "Young birds can hide the side patches. Confirm rump color from above as they fly away."
+    ]
+   },
+   {
+    "name": "Townsend's Warbler",
+    "caption": "Setophaga townsendi",
+    "notes": [
+     "Dark cheek framed in yellow and streaked sides",
+     "Bright males have a black crown and cheek patch outlined by a sweeping yellow eyebrow and cheek border.",
+     "An olive, dark-streaked back sits above yellow breast sides, streaked flanks and two white wing bars.",
+     "It searches high conifer branches and often joins mixed winter feeding flocks in coastal trees.",
+     "Females show an olive cheek patch. Hybrids with Hermit can show intermediate faces and flank markings."
+    ]
+   }
+  ]
+ }
+}
