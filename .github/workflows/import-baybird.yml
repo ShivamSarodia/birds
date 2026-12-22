@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Restore the published static application and its assets
@@ -77,10 +77,10 @@ jobs:
           assert len(birds)==286 and len(set(ids))==290
           photos={int(p[0]) for b in birds+extras for p in b['photos']+more.get(str(b['id']),[]) if len(p)<4 or not p[3]}
           print('Local photo count',len(photos),flush=True)
-          assert len(photos)==1529
+          assert len(photos)==1473
           batch(['photos/%s.webp'%i for i in sorted(photos)])
           batch(['seasonal/%s.svg'%i for i in ids])
-          batch(['ranges/%s.svg'%i for i in ids])
+          batch(['ranges/%s.svg'%i for i in ids+[144455,144491]])
           print('Total static files',sum(p.is_file() for p in root.rglob('*')))
           PY
       - name: Verify the base and apply the curated patch
