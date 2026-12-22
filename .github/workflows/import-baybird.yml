@@ -1,27 +1,30 @@
-name: Check Baybird source for migration
+name: Prepare Baybird migration
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/import-baybird.yml']
 permissions:
   contents: read
-  pages: read
+  pages: write
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - name: Check Pages configuration
+      - name: Identify hosting additions to the HTML
+        run: |
+          base=https://baybird-sf.ssarodia.chatgpt.site
+          for file in index.html licenses.html; do
+            curl -fsSL --retry 3 "$base/$file" > "$file"
+            wc -c "$file"
+            grep -nE '<(html|head|body|/body|/head|/html|script|/script|meta|link)|openai|chatgpt|<iframe|<!--' "$file" | cut -c1-240
+            tail -10 "$file" | cut -c1-160
+          done
+          for file in ranges/558426.svg seasonal/558426.svg scripts/build-fieldmark.cjs fonts/dmsans-LICENSE.txt; do
+            curl -sSL --retry 2 -o /dev/null -w "$file %{http_code} %{content_type} %{size_download}\n" "$base/$file"
+          done
+      - name: Enable GitHub Pages for Actions if available
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status, html_url, build_type}' || true
-      - name: Confirm the public source version and asset paths
         run: |
-          for file in index.html game.js style.css birds.js emeryville.js photo-bank.js worldwide.js; do
-            curl --max-time 20 -sS -L --retry 2 -o "$file" -w "$file %{http_code} %{content_type} %{size_download}\n" "https://baybird-sf.ssarodia.chatgpt.site/$file"
-          done
-          grep -E 'title>|script defer' index.html | cut -c1-200
-          grep -En 'seasonal|ranges/|\.svg|\.webp|\.png|\.json|\.jpg|\.avif|\.woff|url\(' game.js style.css worldwide.js | cut -c1-240
-          git hash-object game.js
-          grep -q 'game.js?v=21' index.html
-          test "$(git hash-object game.js | cut -c1-7)" = fb065a3
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url' || gh api --method POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq '.html_url'
