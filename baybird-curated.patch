@@ -1,0 +1,517 @@
+diff --git a/dist/game.js b/dist/game.js
+--- a/dist/game.js
++++ b/dist/game.js
+@@ -80,46 +80,65 @@
+   return birds[((index%birds.length)+birds.length)%birds.length];
+ }
+-// The original four remain the reference photos for guesses and older rounds.
+-const clueCount=4;
+-const photoPool=b=>b.photos.concat(typeof extraPhotos==='undefined'?[]:extraPhotos[b.id]||[]);
+-function shufflePhotos(ids,random){
+-  for(let i=ids.length-1;i>0;i--){
+-    const j=Math.floor(random()*(i+1));
+-    [ids[i],ids[j]]=[ids[j],ids[i]];
+-  }
+-  return ids;
+-}
+-function dailyPhotos(b,day){
+-  // Keep the puzzle in progress at publication unchanged. All devices deal
+-  // the same four photos, advancing a set each time this species returns.
+-  const start=Date.UTC(2026,11,21)/86400000;
+-  if(day<start)return b.photos.map(p=>p[0]);
+-  const ids=photoPool(b).map(p=>p[0]);
+-  const visit=Math.floor((day-start)/birds.length);
+-  const sets=Math.floor(ids.length/clueCount);
+-  const offset=(visit%sets)*clueCount;
+-  let seed=b.id+Math.floor(visit/sets)*1000003;
+-  shufflePhotos(ids,()=>{
+-    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+-    return seed/4294967296;
+-  });
+-  return ids.slice(offset,offset+clueCount);
+-}
+-function practicePhotos(b){
+-  // Share the unused photos across collections, keeping the two rounds separate.
+-  const bags=state.photoBags??={};
+-  const bag=bags[b.id]??={left:[],last:[]};
+-  const ids=photoPool(b).map(p=>p[0]);
+-  bag.left=bag.left.filter(id=>ids.includes(id));
+-  if(bag.left.length<clueCount){
+-    // Deal the previous four later in the next cycle to avoid immediate repeats.
+-    const last=ids.filter(id=>bag.last.includes(id));
+-    const fresh=ids.filter(id=>!bag.last.includes(id));
+-    bag.left=shufflePhotos(fresh,Math.random).concat(last);
+-  }
+-  bag.last=bag.left.splice(0,clueCount);
+-  shufflePhotos(bag.left,Math.random);
+-  return bag.last;
+-}
++const clueCount=4;
++const reviewFor=b=>typeof photoReview==='undefined'?undefined:photoReview[b.id];
++function photoPool(b){
++  const all=b.photos.concat(typeof extraPhotos==='undefined'?[]:extraPhotos[b.id]||[]);
++  const keep=all.filter(p=>!reviewFor(b)?.exclude.includes(p[0]));
++  return keep.length>=clueCount?keep:b.photos;
++}
++function shuffle(ids,random){
++  for(let i=ids.length-1;i>0;i--){
++    const j=Math.floor(random()*(i+1));
++    [ids[i],ids[j]]=[ids[j],ids[i]];
++  }
++  return ids;
++}
++// Draw from separate groups so a single contrasting view can make the set
++// even if most available photos show the same conspicuous adult plumage.
++function dealPhotos(b,draw,random){
++  const variation=reviewFor(b)?.variation||[];
++  const usual=[],other=[];
++  for(const [id] of photoPool(b))(variation.includes(id)?other:usual).push(id);
++  const n=Math.max(clueCount-usual.length,Math.min(2,other.length));
++  const picks=draw(usual,clueCount-n,'usual').concat(draw(other,n,'other'));
++  return random?shuffle(picks,random):picks;
++}
++function referencePhotos(b){
++  const pool=photoPool(b);
++  return dealPhotos(b,(ids,n)=>ids.slice(0,n)).map(id=>pool.find(p=>p[0]===id));
++}
++function dailyPhotos(b,day){
++  // Stable per-species shuffles. Rotate through each group independently on
++  // return visits, including groups whose size does not divide evenly.
++  const visit=Math.floor((day-launchDay)/birds.length);
++  let seed=b.id;
++  const random=()=>{
++    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
++    return seed/4294967296;
++  };
++  const picks=dealPhotos(b,(ids,n)=>{
++    shuffle(ids,random);
++    return Array.from({length:n},(_,i)=>ids[((visit*n+i)%ids.length+ids.length)%ids.length]);
++  });
++  seed+=visit*1000003;
++  return shuffle(picks,random);
++}
++function practicePhotos(b){
++  // Keep an independent queue for each plumage group across both collections.
++  const bags=state.photoBags??={};
++  const previous=bags[b.id]||{};
++  const next={};
++  const picks=dealPhotos(b,(ids,n,group)=>{
++    const pending=(previous[group]||previous.left||[]).filter(id=>ids.includes(id));
++    const fresh=ids.filter(id=>!pending.includes(id)&&!previous.last?.includes(id));
++    const last=ids.filter(id=>!pending.includes(id)&&previous.last?.includes(id));
++    const queue=pending.concat(shuffle(fresh,Math.random),shuffle(last,Math.random));
++    const chosen=queue.splice(0,n);
++    next[group]=queue.concat(shuffle(chosen.slice(),Math.random));
++    return chosen;
++  },Math.random);
++  bags[b.id]=next;
++  return picks;
++}
+ function newGame(id,day){
+   const b=(day===undefined?selectedCollection().catalog:byId).get(id);
+@@ -129,6 +148,12 @@
+ function roundPhotos(b,round){
+   const pool=photoPool(b);
+-  const picks=round.photoIds?.map(id=>pool.find(p=>p[0]===id));
+-  return picks?.length===clueCount&&picks.every(Boolean)?picks:b.photos;
++  // Repair only withdrawn slots in a saved round. Leave its guesses, current
++  // photo position and every surviving clue in place.
++  const ids=round.photoIds||b.photos.map(p=>p[0]);
++  const spares=pool.filter(p=>!ids.includes(p[0]));
++  const picks=ids.map(id=>pool.find(p=>p[0]===id)||spares.shift());
++  if(picks.length!==clueCount||!picks.every(Boolean))return referencePhotos(b);
++  round.photoIds=picks.map(p=>p[0]);
++  return picks;
+ }
+ function daily(){
+@@ -144,7 +169,18 @@
+ function nextPractice(){
+   const today=daily().id;
+   const {slot,pool}=selectedCollection();
+-  const eligible=pool.filter(b=>b.id!==today && b.id!==state[slot]?.id);
+-  state[slot]=newGame(eligible[Math.floor(Math.random()*eligible.length)].id);
++  const history=state.practiceSeen??={};
++  const seen=new Set(history[slot]);
++  const current=state[slot]?.id;
++  if(current)seen.add(current);
++  const eligible=pool.filter(b=>b.id!==today && b.id!==current);
++  let remaining=eligible.filter(b=>!seen.has(b.id));
++  if(!remaining.length){
++    seen.clear();
++    remaining=eligible;
++  }
++  const pick=remaining[Math.floor(Math.random()*remaining.length)];
++  history[slot]=[...seen,pick.id];
++  state[slot]=newGame(pick.id);
+   changeMode('practice');
+ }
+@@ -729,4 +765,5 @@
+ const fieldmarkUrl=id=>'https://fieldmark-ca.ssarodia.chatgpt.site/#bird/'+id;
+ async function openGuess(g){
++  const photos=referencePhotos(g);
+   modal(g.name,`
+     <div class="guessProfile">
+@@ -745,8 +782,8 @@
+   let index=0;
+   viewer.changePhoto=step=>{
+-    index=(index+step+g.photos.length)%g.photos.length;
+-    image.alt=g.name+', view '+(index+1);
+-    image.src=photoPath(g.photos[index]);
+-    viewer.querySelector('.counter').textContent=(index+1)+' / '+g.photos.length;
++    index=(index+step+photos.length)%photos.length;
++    image.alt=g.name+', view '+(index+1);
++    image.src=photoPath(photos[index]);
++    viewer.querySelector('.counter').textContent=(index+1)+' / '+photos.length;
+   };
+   viewer.changePhoto(0);
+@@ -932,3 +969,3 @@
+             aria-label="${escapeText(g.name)}, incorrect. View photos and field marks">
+-            <img src="${escapeText(photoPath(g.photos[0]))}" alt="">${escapeText(g.name)}</button></span>`;
++            <img src="${escapeText(photoPath(referencePhotos(g)[0]))}" alt="">${escapeText(g.name)}</button></span>`;
+         }
+@@ -1063,3 +1100,3 @@
+   <p>Everyone gets the same daily bird at 4 a.m. Pacific time. Progress and scores stay in this browser.</p>
+-  <p>In Practice, tap the bird count below the heading to choose a collection. Each collection saves your round separately, so you can switch back and pick up where you left off.</p>
++  <p>In Practice, tap the bird count below the heading to choose a collection. Each collection remembers your round and works through the available birds in random order before repeating. Today’s Daily bird is set aside.</p>
+   <small><a href="licenses.html" target="_blank" rel="noopener">Licenses</a></small>
+diff --git a/dist/style.css b/dist/style.css
+--- a/dist/style.css
++++ b/dist/style.css
+@@ -50,3 +50,3 @@
+-.viewer{position:relative;border-radius:15px;overflow:hidden;background:#e2e5d6;aspect-ratio:16/9;isolation:isolate;touch-action:pan-y pinch-zoom}
+-.viewer>img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
++.viewer{position:relative;border-radius:15px;overflow:hidden;background:#132d26;aspect-ratio:16/9;isolation:isolate;touch-action:pan-y pinch-zoom}
++.viewer>img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+ .viewer button,.counter{position:absolute;border-radius:50%;width:40px;height:40px;z-index:1;box-shadow:0 2px 8px #12242120}
+diff --git a/dist/index.html b/dist/index.html
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -12,6 +12,7 @@
+-<link rel="stylesheet" href="style.css?v=20">
+-<script defer src="birds.js"></script>
+-<script defer src="emeryville.js?v=2"></script>
+-<script defer src="photo-bank.js?v=1"></script>
+-<script defer src="worldwide.js?v=14"></script>
+-<script defer src="game.js?v=21"></script>
++<link rel="stylesheet" href="style.css?v=22">
++<script defer src="birds.js"></script>
++<script defer src="emeryville.js?v=2"></script>
++<script defer src="photo-bank.js?v=1"></script>
++<script defer src="photo-review.js?v=1"></script>
++<script defer src="worldwide.js?v=14"></script>
++<script defer src="game.js?v=22"></script>
+diff --git a/dist/photo-review.js b/dist/photo-review.js
+new file mode 100644
+--- /dev/null
++++ b/dist/photo-review.js
+@@ -0,0 +1,310 @@
++// December 2026 review of the v21 roster. Each row holds the checklist index,
++// rejected views, withheld views and contrasting plumage. A-D are the original
++// four, E-L are additions. Appearance does not verify sex or age.
++const photoReview=(()=>{
++  if(typeof extraPhotos==='undefined'||typeof emeryvilleExtras==='undefined')return {};
++  const roster=birds.concat(emeryvilleExtras);
++  const rows=[
++    [0,'BFHIJK','',''],
++    [1,'BFIJ','',''],
++    [2,'AEIJ','',''],
++    [3,'GIK','',''],
++    [4,'HIJ','',''],
++    [5,'DFGHJKL','',''],
++    [6,'FGHJL','',''],
++    [7,'F','','ABE'],
++    [8,'EJK','','BCD'],
++    [9,'EHK','','G'],
++    [10,'EFJ','','ADGH'],
++    [11,'EF','','BDK'],
++    [12,'EHJ','','A'],
++    [13,'EG','','C'],
++    [14,'AEHKL','','B'],
++    [15,'EI','','CF'],
++    [16,'AEH','','DG'],
++    [17,'AGHJL','','C'],
++    [18,'AEFGH','','BCK'],
++    [19,'AFIJ','','BGL'],
++    [20,'EFHL','','DI'],
++    [21,'FGJL','','I'],
++    [22,'GJ','',''],
++    [23,'HJ','','EK'],
++    [24,'FGIJK','','L'],
++    [25,'F','','GK'],
++    [26,'EFHJ','','DGL'],
++    [27,'EJL','','BK'],
++    [28,'AEFJ','','B'],
++    [29,'AGHK','',''],
++    [30,'FI','','AH'],
++    [31,'CDHIJ','','L'],
++    [32,'EGIJ','','AH'],
++    [33,'EF','','CIJ'],
++    [34,'FG','','C'],
++    [35,'AEGHL','',''],
++    [36,'K','','DEF'],
++    [37,'EJL','','A'],
++    [38,'EFGL','',''],
++    [39,'GHK','',''],
++    [40,'FH','',''],
++    [41,'BEHK','',''],
++    [42,'EKL','',''],
++    [43,'GI','',''],
++    [44,'GIK','',''],
++    [45,'ACDGIJK','',''],
++    [46,'FHK','',''],
++    [47,'CHL','',''],
++    [48,'HI','',''],
++    [49,'BEGIK','','CDL'],
++    [50,'IJL','','BD'],
++    [51,'JL','','GH'],
++    [52,'FGHK','','AL'],
++    [53,'HIK','','BD'],
++    [54,'EGH','',''],
++    [55,'CEFGHK','',''],
++    [56,'FGJK','',''],
++    [57,'CJ','',''],
++    [58,'CEFHJL','',''],
++    [59,'AGJKL','',''],
++    [60,'CEGH','',''],
++    [61,'BGK','','EHJ'],
++    [62,'HK','',''],
++    [63,'AFGHK','','BCEJL'],
++    [64,'HJ','',''],
++    [65,'FG','','EK'],
++    [66,'DFHK','',''],
++    [67,'H','',''],
++    [68,'EHJK','',''],
++    [69,'EFJ','',''],
++    [70,'G','','CEJK'],
++    [71,'FGIJK','',''],
++    [72,'EH','',''],
++    [73,'BFHJK','','AIL'],
++    [74,'EFH','','BCG'],
++    [75,'EFIJ','','B'],
++    [76,'AFHIL','','D'],
++    [77,'EJKL','',''],
++    [78,'FGJL','',''],
++    [79,'CDGH','',''],
++    [80,'','','GH'],
++    [81,'EFIK','',''],
++    [82,'FHKL','',''],
++    [83,'L','','G'],
++    [84,'K','',''],
++    [85,'J','','DH'],
++    [86,'GJK','','H'],
++    [87,'EFIJ','','G'],
++    [88,'CEGKL','',''],
++    [89,'EK','',''],
++    [90,'GI','',''],
++    [91,'EJ','',''],
++    [92,'','',''],
++    [93,'EI','',''],
++    [94,'BEFHL','',''],
++    [95,'AFJ','','D'],
++    [96,'EIK','',''],
++    [97,'K','',''],
++    [98,'G','',''],
++    [99,'EFIJL','',''],
++    [100,'HK','',''],
++    [101,'GJKL','',''],
++    [102,'EF','',''],
++    [103,'KL','',''],
++    [104,'BIL','','F'],
++    [105,'J','','C'],
++    [106,'I','','A'],
++    [107,'GHIL','',''],
++    [108,'EFIJK','',''],
++    [109,'BCG','',''],
++    [110,'IJ','',''],
++    [111,'GL','',''],
++    [112,'FHIJ','',''],
++    [113,'HK','',''],
++    [114,'CEIK','','B'],
++    [115,'FG','',''],
++    [116,'E','','FH'],
++    [117,'GI','',''],
++    [118,'JK','',''],
++    [119,'HJ','',''],
++    [120,'ACDFK','',''],
++    [121,'EGIK','',''],
++    [122,'EHIK','',''],
++    [123,'GI','',''],
++    [124,'GH','',''],
++    [125,'DGHJK','','BC'],
++    [126,'I','',''],
++    [127,'EGHKL','',''],
++    [128,'GIJ','',''],
++    [129,'EFHKL','',''],
++    [130,'E','',''],
++    [131,'FK','',''],
++    [132,'FGJ','',''],
++    [133,'EFI','',''],
++    [134,'','','EFHK'],
++    [135,'DE','',''],
++    [136,'H','',''],
++    [137,'DEFGHIL','',''],
++    [138,'EGIK','',''],
++    [139,'K','',''],
++    [140,'HJ','',''],
++    [141,'EFGK','',''],
++    [142,'ACEFHL','',''],
++    [143,'EIK','',''],
++    [144,'EIK','','DJ'],
++    [145,'DGH','',''],
++    [146,'K','',''],
++    [147,'EHIJK','','F'],
++    [148,'EIKL','',''],
++    [149,'EFHI','',''],
++    [150,'GIL','',''],
++    [151,'EHI','','BG'],
++    [152,'EL','',''],
++    [153,'EK','',''],
++    [154,'J','','A'],
++    [155,'K','',''],
++    [156,'EF','','DJ'],
++    [157,'GI','',''],
++    [158,'FIJ','',''],
++    [159,'EHJ','',''],
++    [160,'FGJK','',''],
++    [161,'EFHIK','',''],
++    [162,'EFGIK','',''],
++    [163,'EHIJK','',''],
++    [164,'CFH','',''],
++    [165,'GH','',''],
++    [166,'DEI','',''],
++    [167,'CGJ','',''],
++    [168,'FHJKL','',''],
++    [169,'EHIKL','',''],
++    [170,'ABEFGL','',''],
++    [171,'DJKL','',''],
++    [172,'CEJK','',''],
++    [173,'EH','',''],
++    [174,'GK','','BFL'],
++    [175,'EIL','',''],
++    [176,'EGIL','',''],
++    [177,'HIK','',''],
++    [178,'CEFL','',''],
++    [179,'FI','',''],
++    [180,'IJ','',''],
++    [181,'BDI','',''],
++    [182,'FIJ','',''],
++    [183,'EL','',''],
++    [184,'DHK','',''],
++    [185,'EH','',''],
++    [186,'FGIK','',''],
++    [187,'EGJK','',''],
++    [188,'EFGK','',''],
++    [189,'CGL','',''],
++    [190,'FIJ','',''],
++    [191,'BEL','',''],
++    [192,'EGH','','F'],
++    [193,'IJK','','FG'],
++    [194,'CFIJ','',''],
++    [195,'F','',''],
++    [196,'BFGHJK','',''],
++    [197,'GJ','',''],
++    [198,'J','',''],
++    [199,'IJ','',''],
++    [200,'FGH','',''],
++    [201,'CFKL','',''],
++    [202,'EFH','',''],
++    [203,'EG','','A'],
++    [204,'I','',''],
++    [205,'EK','',''],
++    [206,'L','',''],
++    [207,'FJK','',''],
++    [208,'DEFH','',''],
++    [209,'FG','',''],
++    [210,'ADH','',''],
++    [211,'DEIL','',''],
++    [212,'EHJ','',''],
++    [213,'GIK','',''],
++    [214,'EHK','',''],
++    [215,'GJ','',''],
++    [216,'EIL','',''],
++    [217,'EGJ','',''],
++    [218,'EFJ','',''],
++    [219,'GHJK','',''],
++    [220,'H','',''],
++    [221,'AFK','',''],
++    [222,'FJ','',''],
++    [223,'AL','','CH'],
++    [224,'','','J'],
++    [225,'IL','',''],
++    [226,'EFG','',''],
++    [227,'EGJ','',''],
++    [228,'EFGHI','',''],
++    [229,'GJL','','B'],
++    [230,'IJ','','BCFL'],
++    [231,'J','',''],
++    [232,'AEFL','','C'],
++    [233,'E','',''],
++    [234,'EGHKL','','AC'],
++    [235,'K','','AH'],
++    [236,'FGIK','','EH'],
++    [237,'G','','CF'],
++    [238,'H','',''],
++    [239,'EGK','','B'],
++    [240,'DEFHIJ','','AL'],
++    [241,'EFJKL','','C'],
++    [242,'FGI','',''],
++    [243,'BEFGH','',''],
++    [244,'','',''],
++    [245,'EFK','',''],
++    [246,'CFGHIJKL','',''],
++    [247,'HIK','',''],
++    [248,'HI','',''],
++    [249,'FG','','AD'],
++    [250,'FG','IJKL','D'],
++    [251,'','EFGHIJKL',''],
++    [252,'AKL','',''],
++    [253,'','EFGHIJK',''],
++    [254,'FL','',''],
++    [255,'DG','',''],
++    [256,'DFGHKL','',''],
++    [257,'','EFGHIJKL',''],
++    [258,'IJ','',''],
++    [259,'EGJKL','','C'],
++    [260,'','EGIJK','D'],
++    [261,'','EFGHIJKL',''],
++    [262,'BD','EFGHIJ',''],
++    [263,'ABCDEIK','',''],
++    [264,'CFHI','','DJ'],
++    [265,'','EFGHIJKL',''],
++    [266,'','EFGHIJKL','BC'],
++    [267,'EHK','','D'],
++    [268,'D','EFGHIJK',''],
++    [269,'','EFGHIJKL',''],
++    [270,'AGHIK','','DE'],
++    [271,'','EFGHKL',''],
++    [272,'EGHIJL','','C'],
++    [273,'','EFGHIJKL',''],
++    [274,'','EFGHIJKL',''],
++    [275,'','EFGHIJK','A'],
++    [276,'','EFGHIJK','C'],
++    [277,'EGJK','',''],
++    [278,'','EFGHIJKL','C'],
++    [279,'ABEFGHIL','',''],
++    [280,'EFG','','CD'],
++    [281,'','EFGHJKL',''],
++    [282,'','EHIJKL','BC'],
++    [283,'','EGHIKL','CD'],
++    [284,'IJ','','E'],
++    [285,'','EFGHIJKL','A'],
++    [286,'ADF','','B'],
++    [287,'','EFGHIJKL',''],
++    [288,'','EFGHIJK',''],
++    [289,'','EFHIJL',''],
++  ];
++  // Refuse to apply positional marks to a differently ordered checklist.
++  if(roster.length!==rows.length||roster[7].name!=='Wood Duck'||
++     roster[160].name!=='Nanday Parakeet'||roster[282].name!=='Western Tanager'||
++     roster[286].name!=="Barrow's Goldeneye"||roster[289].name!=='Lesser Black-backed Gull')return {};
++  const review={};
++  for(const [index,reject,hold,variation] of rows){
++    const b=roster[index],pool=b.photos.concat(extraPhotos[b.id]||[]);
++    const ids=letters=>[...letters].map(c=>pool[c.charCodeAt(0)-65]?.[0]).filter(id=>id!=null);
++    if(reject||hold||variation)review[b.id]={exclude:ids(reject+hold),variation:ids(variation)};
++  }
++  return review;
++})();
