@@ -2,9 +2,13 @@
 
 Identify a California bird in six guesses from four photos. The Daily bird changes at 4 a.m. Pacific time. Practice keeps separate shuffled cycles for 286 California birds and 117 birds from Emeryville at low tide.
 
+## Development
+
+See [Maintaining Baybird](MAINTENANCE.md) for the generators, editable source data, offline map rebuild, photo review process and UI tests. [AGENTS.md](AGENTS.md) gives the next coding agent a starting point.
+
 ## Run the game
 
-The complete static application lives in [dist](dist). Edit those files directly. There is no build step.
+The complete static application lives in [dist](dist). No build step is required to play. For data changes, edit the generator inputs and review the staged outputs before updating the site.
 
 ```sh
 python3 -m http.server 3000 --directory dist

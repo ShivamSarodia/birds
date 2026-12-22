@@ -1,0 +1,964 @@
+{
+ "source": "Cornell Lab of Ornithology, eBird via GBIF, DOI 10.15468/aomfnb (CC BY 4.0). December 2020–25. NOAA Berkeley 9414816 predicted low tides, local time.",
+ "area": "37.814 to 37.850 N, 122.300 to 122.336 W. Emeryville Crescent, marina, and nearby shoreline.",
+ "method": "One detection per species per eBird eventID starting 06:00–17:59 local time. Include species reported on at least 1% of all lists, lists within two hours of predicted low, or lists near lows of 1.5 ft MLLW or less. Also include those at 1% or more at a site with at least 40 lists and two reports there.",
+ "totals": {
+  "nearLow": 116,
+  "all": 431,
+  "nearLowerLow": 50,
+  "sites": [
+   75,
+   58,
+   130,
+   58,
+   41,
+   42
+  ]
+ },
+ "columns": [
+  "iNaturalist ID",
+  "Baybird name",
+  "nearLow",
+  "all",
+  "nearLowerLow",
+  "most reports at one qualifying site"
+ ],
+ "species": [
+  [
+   6993,
+   "Bufflehead",
+   80,
+   312,
+   29,
+   114
+  ],
+  [
+   4345,
+   "Western Gull",
+   75,
+   271,
+   29,
+   100
+  ],
+  [
+   512290,
+   "Prairie Willet",
+   70,
+   243,
+   28,
+   75
+  ],
+  [
+   1454382,
+   "Double-crested Cormorant",
+   63,
+   243,
+   25,
+   95
+  ],
+  [
+   9176,
+   "White-crowned Sparrow",
+   64,
+   223,
+   26,
+   104
+  ],
+  [
+   3864,
+   "Least Sandpiper",
+   57,
+   221,
+   21,
+   85
+  ],
+  [
+   8021,
+   "American Crow",
+   60,
+   218,
+   27,
+   99
+  ],
+  [
+   4328,
+   "Brown Pelican",
+   57,
+   217,
+   21,
+   87
+  ],
+  [
+   473,
+   "American Coot",
+   60,
+   206,
+   22,
+   98
+  ],
+  [
+   485176,
+   "American Wigeon",
+   64,
+   198,
+   22,
+   53
+  ],
+  [
+   3954,
+   "Marbled Godwit",
+   45,
+   187,
+   23,
+   50
+  ],
+  [
+   4209,
+   "Horned Grebe",
+   46,
+   184,
+   14,
+   73
+  ],
+  [
+   7047,
+   "Greater Scaup",
+   52,
+   180,
+   19,
+   57
+  ],
+  [
+   4364,
+   "Ring-billed Gull",
+   50,
+   163,
+   20,
+   58
+  ],
+  [
+   4940,
+   "Snowy Egret",
+   54,
+   152,
+   23,
+   74
+  ],
+  [
+   4235,
+   "Western Grebe",
+   40,
+   151,
+   15,
+   47
+  ],
+  [
+   145245,
+   "Yellow-rumped Warbler",
+   41,
+   150,
+   15,
+   59
+  ],
+  [
+   73044,
+   "California Towhee",
+   43,
+   149,
+   15,
+   85
+  ],
+  [
+   14850,
+   "European Starling",
+   41,
+   146,
+   13,
+   70
+  ],
+  [
+   7054,
+   "Lesser Scaup",
+   38,
+   144,
+   19,
+   39
+  ],
+  [
+   3941,
+   "Black Turnstone",
+   31,
+   143,
+   13,
+   38
+  ],
+  [
+   17013,
+   "Black Phoebe",
+   37,
+   142,
+   16,
+   66
+  ],
+  [
+   3017,
+   "Rock Pigeon",
+   41,
+   134,
+   16,
+   62
+  ],
+  [
+   6317,
+   "Anna's Hummingbird",
+   38,
+   130,
+   12,
+   61
+  ],
+  [
+   1188213,
+   "Hudsonian Whimbrel",
+   30,
+   124,
+   10,
+   39
+  ],
+  [
+   4234,
+   "Clark's Grebe",
+   36,
+   123,
+   13,
+   52
+  ],
+  [
+   6990,
+   "Common Goldeneye",
+   30,
+   123,
+   11,
+   61
+  ],
+  [
+   9100,
+   "Song Sparrow",
+   36,
+   123,
+   12,
+   60
+  ],
+  [
+   9185,
+   "Golden-crowned Sparrow",
+   28,
+   118,
+   13,
+   77
+  ],
+  [
+   4385,
+   "California Gull",
+   33,
+   112,
+   14,
+   27
+  ],
+  [
+   3857,
+   "Dunlin",
+   22,
+   111,
+   11,
+   31
+  ],
+  [
+   850859,
+   "Ruddy Duck",
+   30,
+   110,
+   9,
+   42
+  ],
+  [
+   4956,
+   "Great Blue Heron",
+   31,
+   110,
+   16,
+   51
+  ],
+  [
+   4626,
+   "Common Loon",
+   27,
+   101,
+   3,
+   43
+  ],
+  [
+   3855,
+   "Western Sandpiper",
+   16,
+   100,
+   3,
+   28
+  ],
+  [
+   1289605,
+   "Pelagic Cormorant",
+   22,
+   100,
+   5,
+   47
+  ],
+  [
+   339592,
+   "Surfbird",
+   18,
+   100,
+   4,
+   35
+  ],
+  [
+   4205,
+   "Eared Grebe",
+   20,
+   99,
+   4,
+   49
+  ],
+  [
+   199840,
+   "House Finch",
+   31,
+   95,
+   9,
+   38
+  ],
+  [
+   7089,
+   "Canada Goose",
+   25,
+   93,
+   14,
+   29
+  ],
+  [
+   72458,
+   "Spotted Sandpiper",
+   21,
+   92,
+   10,
+   46
+  ],
+  [
+   7036,
+   "Surf Scoter",
+   17,
+   92,
+   6,
+   29
+  ],
+  [
+   4892,
+   "Black-bellied Plover",
+   18,
+   91,
+   9,
+   23
+  ],
+  [
+   4457,
+   "Forster's Tern",
+   21,
+   86,
+   11,
+   42
+  ],
+  [
+   4838,
+   "Black Oystercatcher",
+   27,
+   81,
+   17,
+   33
+  ],
+  [
+   236942,
+   "American Egret",
+   22,
+   73,
+   10,
+   35
+  ],
+  [
+   4399,
+   "Glaucous-winged Gull",
+   21,
+   71,
+   14,
+   18
+  ],
+  [
+   6930,
+   "Mallard",
+   18,
+   71,
+   8,
+   42
+  ],
+  [
+   4981,
+   "Black-crowned Night Heron",
+   27,
+   68,
+   11,
+   51
+  ],
+  [
+   3849,
+   "Sanderling",
+   11,
+   65,
+   3,
+   28
+  ],
+  [
+   558438,
+   "Northern Shoveler",
+   16,
+   64,
+   10,
+   21
+  ],
+  [
+   4885,
+   "American Avocet",
+   23,
+   62,
+   15,
+   19
+  ],
+  [
+   5212,
+   "Red-tailed Hawk",
+   12,
+   61,
+   2,
+   15
+  ],
+  [
+   3906,
+   "Long-billed Curlew",
+   18,
+   57,
+   10,
+   17
+  ],
+  [
+   4496,
+   "Black Skimmer",
+   14,
+   51,
+   8,
+   22
+  ],
+  [
+   1286964,
+   "Short-billed Gull",
+   9,
+   48,
+   4,
+   18
+  ],
+  [
+   4246,
+   "Pied-billed Grebe",
+   17,
+   46,
+   8,
+   35
+  ],
+  [
+   7266,
+   "Bushtit",
+   13,
+   43,
+   2,
+   23
+  ],
+  [
+   1289388,
+   "Ruby-crowned Kinglet",
+   10,
+   42,
+   4,
+   27
+  ],
+  [
+   4756,
+   "Turkey Vulture",
+   8,
+   37,
+   3,
+   14
+  ],
+  [
+   144820,
+   "Chestnut-backed Chickadee",
+   11,
+   34,
+   3,
+   20
+  ],
+  [
+   3869,
+   "Short-billed Dowitcher",
+   3,
+   28,
+   0,
+   15
+  ],
+  [
+   6937,
+   "Green-winged Teal",
+   1,
+   25,
+   0,
+   12
+  ],
+  [
+   4836,
+   "Black-necked Stilt",
+   7,
+   24,
+   3,
+   14
+  ],
+  [
+   2548,
+   "Belted Kingfisher",
+   6,
+   24,
+   2,
+   15
+  ],
+  [
+   4817,
+   "Semipalmated Plover",
+   7,
+   22,
+   0,
+   6
+  ],
+  [
+   9535,
+   "Western Meadowlark",
+   6,
+   21,
+   3,
+   18
+  ],
+  [
+   4627,
+   "Red-throated Loon",
+   5,
+   21,
+   0,
+   6
+  ],
+  [
+   3892,
+   "Greater Yellowlegs",
+   8,
+   20,
+   5,
+   8
+  ],
+  [
+   3454,
+   "Mourning Dove",
+   4,
+   19,
+   1,
+   9
+  ],
+  [
+   5277,
+   "White-tailed Kite",
+   2,
+   18,
+   1,
+   10
+  ],
+  [
+   3845,
+   "Red Knot",
+   2,
+   18,
+   0,
+   8
+  ],
+  [
+   13732,
+   "American Pipit",
+   7,
+   17,
+   2,
+   14
+  ],
+  [
+   4647,
+   "Peregrine Falcon",
+   1,
+   16,
+   1,
+   9
+  ],
+  [
+   1578489,
+   "American Herring Gull",
+   5,
+   16,
+   2,
+   4
+  ],
+  [
+   116999,
+   "Osprey",
+   2,
+   16,
+   1,
+   10
+  ],
+  [
+   5206,
+   "Red-shouldered Hawk",
+   5,
+   15,
+   2,
+   6
+  ],
+  [
+   4793,
+   "Killdeer",
+   4,
+   14,
+   3,
+   6
+  ],
+  [
+   145255,
+   "Townsend's Warbler",
+   3,
+   13,
+   1,
+   7
+  ],
+  [
+   6994,
+   "Barrow's Goldeneye",
+   6,
+   13,
+   0,
+   13
+  ],
+  [
+   17009,
+   "Say's Phoebe",
+   5,
+   12,
+   2,
+   4
+  ],
+  [
+   1289607,
+   "Brandt's Cormorant",
+   3,
+   12,
+   1,
+   3
+  ],
+  [
+   145308,
+   "Lesser Goldfinch",
+   0,
+   11,
+   0,
+   5
+  ],
+  [
+   9156,
+   "Fox Sparrow",
+   1,
+   11,
+   0,
+   6
+  ],
+  [
+   9721,
+   "Common Yellowthroat",
+   1,
+   11,
+   0,
+   5
+  ],
+  [
+   3938,
+   "Ruddy Turnstone",
+   1,
+   10,
+   1,
+   5
+  ],
+  [
+   3873,
+   "Long-billed Dowitcher",
+   1,
+   9,
+   0,
+   5
+  ],
+  [
+   7057,
+   "Canvasback",
+   1,
+   9,
+   0,
+   4
+  ],
+  [
+   4381,
+   "Lesser Black-backed Gull",
+   4,
+   9,
+   0,
+   9
+  ],
+  [
+   4665,
+   "American Kestrel",
+   1,
+   8,
+   0,
+   5
+  ],
+  [
+   9981,
+   "Savannah Sparrow",
+   2,
+   8,
+   1,
+   3
+  ],
+  [
+   8010,
+   "Common Raven",
+   1,
+   8,
+   0,
+   5
+  ],
+  [
+   12890,
+   "Hermit Thrush",
+   4,
+   8,
+   2,
+   4
+  ],
+  [
+   10325,
+   "Brewer's Blackbird",
+   3,
+   7,
+   2,
+   5
+  ],
+  [
+   6933,
+   "Northern Pintail",
+   0,
+   7,
+   0,
+   3
+  ],
+  [
+   13858,
+   "House Sparrow",
+   1,
+   6,
+   1,
+   4
+  ],
+  [
+   12727,
+   "American Robin",
+   1,
+   5,
+   1,
+   3
+  ],
+  [
+   4621,
+   "Pacific Loon",
+   1,
+   5,
+   0,
+   5
+  ],
+  [
+   7428,
+   "Cedar Waxwing",
+   2,
+   5,
+   2,
+   2
+  ],
+  [
+   7576,
+   "Bewick's Wren",
+   2,
+   5,
+   1,
+   2
+  ],
+  [
+   4361,
+   "Iceland Gull",
+   0,
+   4,
+   0,
+   2
+  ],
+  [
+   906,
+   "Wild Turkey",
+   1,
+   4,
+   1,
+   3
+  ],
+  [
+   558441,
+   "Eurasian Wigeon",
+   0,
+   4,
+   0,
+   4
+  ],
+  [
+   4672,
+   "Merlin",
+   3,
+   4,
+   2,
+   1
+  ],
+  [
+   13633,
+   "Oak Titmouse",
+   2,
+   4,
+   0,
+   3
+  ],
+  [
+   10094,
+   "Dark-eyed Junco",
+   0,
+   4,
+   0,
+   2
+  ],
+  [
+   4334,
+   "American White Pelican",
+   1,
+   4,
+   0,
+   3
+  ],
+  [
+   4224,
+   "Red-necked Grebe",
+   0,
+   4,
+   0,
+   3
+  ],
+  [
+   506118,
+   "California Scrub-Jay",
+   2,
+   3,
+   1,
+   3
+  ],
+  [
+   14823,
+   "Red-breasted Nuthatch",
+   1,
+   3,
+   0,
+   2
+  ],
+  [
+   7458,
+   "Brown Creeper",
+   0,
+   3,
+   0,
+   3
+  ],
+  [
+   5305,
+   "Bald Eagle",
+   1,
+   3,
+   1,
+   2
+  ],
+  [
+   7044,
+   "Ring-necked Duck",
+   1,
+   2,
+   1,
+   2
+  ],
+  [
+   9744,
+   "Red-winged Blackbird",
+   1,
+   2,
+   1,
+   1
+  ],
+  [
+   2969,
+   "Eurasian Collared-Dove",
+   0,
+   2,
+   0,
+   2
+  ],
+  [
+   17375,
+   "Hutton's Vireo",
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   9184,
+   "White-throated Sparrow",
+   1,
+   1,
+   1,
+   0
+  ]
+ ]
+}
