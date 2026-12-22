@@ -1,30 +1,142 @@
-name: Prepare Baybird migration
+name: Import Baybird v21 and apply the curated update
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/import-baybird.yml']
 permissions:
-  contents: read
-  pages: write
+  contents: write
 jobs:
-  check:
+  import:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 25
     steps:
-      - name: Identify hosting additions to the HTML
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore the published static application and its assets
         run: |
-          base=https://baybird-sf.ssarodia.chatgpt.site
-          for file in index.html licenses.html; do
-            curl -fsSL --retry 3 "$base/$file" > "$file"
-            wc -c "$file"
-            grep -nE '<(html|head|body|/body|/head|/html|script|/script|meta|link)|openai|chatgpt|<iframe|<!--' "$file" | cut -c1-240
-            tail -10 "$file" | cut -c1-160
-          done
-          for file in ranges/558426.svg seasonal/558426.svg scripts/build-fieldmark.cjs fonts/dmsans-LICENSE.txt; do
-            curl -sSL --retry 2 -o /dev/null -w "$file %{http_code} %{content_type} %{size_download}\n" "$base/$file"
-          done
-      - name: Enable GitHub Pages for Actions if available
+          test ! -e dist
+          python3 -u - <<'PY'
+          import concurrent.futures as futures, json, re, time, urllib.request, urllib.error
+          from pathlib import Path
+          root=Path('dist')
+          root.mkdir()
+          assets='index.html licenses.html style.css birds.js emeryville.js photo-bank.js worldwide.js game.js mark.svg bay.webp world.svg boundaries.svg fieldmark.json emeryville-guide.json fonts/dm-sans.woff2 fonts/fraunces.woff2 fonts/dmsans-LICENSE.txt fonts/fraunces-LICENSE.txt'.split()
+          def get(f):
+              p=root/f
+              p.parent.mkdir(parents=True,exist_ok=True)
+              for n in range(5):
+                  try:
+                      with urllib.request.urlopen('https://baybird-sf.ssarodia.chatgpt.site/'+f,timeout=25) as res:
+                          data=res.read()
+                      assert data, f
+                      if f.endswith('.html'):
+                          data=re.sub(rb'<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument[^\n]*?</script>(?=</body>)',b'',data)
+                          assert b'__CF$' not in data and b'</body>' in data, f
+                      else:
+                          assert b'<!doctype html' not in data.lower() and not data.startswith(b'<html'),f
+                      if f.endswith('.svg'): assert b'<svg' in data[:1000],f
+                      if f.endswith('.webp'): assert data[8:12]==b'WEBP',f
+                      if f.endswith('.woff2'): assert data.startswith(b'wOF2'),f
+                      if f.endswith('.json'): json.loads(data)
+                      p.write_bytes(data)
+                      return True
+                  except urllib.error.HTTPError as e:
+                      if e.code==404 and f.startswith('ranges/'):return False
+                      if n==4:raise RuntimeError((f,e.code))
+                      time.sleep(max(2**n,int(e.headers.get('Retry-After','0'))))
+                  except Exception as e:
+                      if n==4: raise RuntimeError((f,str(e)))
+                      time.sleep(2**n)
+          def batch(names):
+              count=0
+              with futures.ThreadPoolExecutor(max_workers=6) as pool:
+                  for i,result in enumerate(pool.map(get,names),1):
+                      count+=result
+                      if i%250==0:print(i,'checked',flush=True)
+              print('Recovered',count,'of',len(names),flush=True)
+          batch(assets)
+          assert b'game.js?v=21' in (root/'index.html').read_bytes()
+          import subprocess
+          def read_data(file,variable):
+              s=(root/file).read_text()
+              m=re.search(r'const\s+'+variable+r'\s*=\s*',s)
+              if not m: raise ValueError((file,variable))
+              # The v21 arrays are JS with trailing commas.
+              start=m.end()
+              body=s[start:].rstrip().rstrip(';')
+              try:return json.loads(re.sub(r',\s*([\]}])',r'\1',body))
+              except ValueError:
+                  expr="const vm=require('node:vm'),fs=require('node:fs');const r=vm.runInNewContext(fs.readFileSync(0,'utf8')+'\\n;'+process.argv[1],{},{timeout:2000}); console.log(JSON.stringify(r))"
+                  return json.loads(subprocess.check_output(['node','-e',expr,variable],input=s,text=True))
+          birds=read_data('birds.js','birds')
+          extras=read_data('emeryville.js','emeryvilleExtras')
+          more=read_data('photo-bank.js','extraPhotos')
+          ids=[int(b['id']) for b in birds+extras]
+          print('Roster',len(ids),flush=True)
+          assert len(birds)==286 and len(set(ids))==290
+          photos={int(p[0]) for b in birds+extras for p in b['photos']+more.get(str(b['id']),[]) if len(p)<4 or not p[3]}
+          print('Local photo count',len(photos),flush=True)
+          assert len(photos)==1529
+          batch(['photos/%s.webp'%i for i in sorted(photos)])
+          batch(['seasonal/%s.svg'%i for i in ids])
+          batch(['ranges/%s.svg'%i for i in ids])
+          print('Total static files',sum(p.is_file() for p in root.rglob('*')))
+          PY
+      - name: Verify the base and apply the curated patch
+        run: |
+          test "$(git hash-object dist/game.js)" = fb065a366fccfadc8dbb65dc63ec0b4ae203780e
+          test "$(git hash-object baybird-curated.patch)" = 218931085a192d1d954fc3918c9498ebb1ba584c
+          test "$(git hash-object verify.cjs)" = 41645f99dec3fc84a19f0cf5d8abec94ec305108
+          git apply --check --unidiff-zero baybird-curated.patch
+          git apply --unidiff-zero baybird-curated.patch
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('dist/game.js')
+          s=p.read_text()
+          a=s.index('function roundPhotos(b,round){')
+          b=s.index('function daily(){',a)
+          s=s[:a]+"""function replacementPhotos(b,kept,blocked){
+            const variation=reviewFor(b)?.variation||[];
+            const contrasting=p=>variation.includes(p[0]);
+            const missing=Math.max(0,2-kept.filter(contrasting).length);
+            const spares=photoPool(b).filter(p=>!kept.includes(p)&&!blocked?.has(p[0]));
+            const other=spares.filter(contrasting);
+            return other.slice(0,missing).concat(spares.filter(p=>!contrasting(p)),other.slice(missing));
+          }
+          function roundPhotos(b,round){
+            // Repair only withdrawn slots in a saved round. Leave its guesses, current
+            // photo position and every surviving clue in place.
+            const ids=round.photoIds||b.photos.map(p=>p[0]);
+            const pool=photoPool(b);
+            const saved=Array.from({length:clueCount},(_,i)=>
+              ids.indexOf(ids[i])===i?pool.find(p=>p[0]===ids[i]):undefined);
+            const spares=replacementPhotos(b,saved.filter(Boolean));
+            const picks=saved.map(p=>p||spares.shift());
+            round.photoIds=picks.map(p=>p[0]);
+            return picks;
+          }
+          """+s[b:]
+          s=s.replace("const spare=photoPool(bird).find(p=>!unavailable.has(p[0])&&!clues.includes(p));","const [spare]=replacementPhotos(bird,clues.filter(p=>p!==failed),unavailable);")
+          assert 'const [spare]=replacementPhotos' in s
+          s=s.replace("'https://baybird-sf.ssarodia.chatgpt.site/'","new URL('./',location.href).href")
+          assert 'baybird-sf.ssarodia' not in s and "new URL('./',location.href).href" in s
+          p.write_text(s)
+          p=Path('dist/style.css')
+          s=p.read_text().replace('height:36px;object-fit:cover;border-radius:6px','height:36px;object-fit:contain;border-radius:6px')
+          assert 'object-fit:cover' not in s
+          p.write_text(s)
+          PY
+          node --check dist/game.js
+          node --check dist/photo-review.js
+          node verify.cjs
+          git add dist
+          git diff --cached --stat | tail -1
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Import Baybird with curated clues, saved-round repairs and independent Practice cycles"
+          git rev-parse HEAD
+      - name: Save the verified game to main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url' || gh api --method POST "repos/$GITHUB_REPOSITORY/pages" -f build_type=workflow --jq '.html_url'
+          gh auth setup-git
+          git push origin HEAD:main
