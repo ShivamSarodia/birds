@@ -7,11 +7,11 @@
 <title>Fieldmark · Birds of California</title>
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <script defer src="birds.js"></script>
 <script defer src="variants.js?v=13"></script>
 <script defer src="guide.js?v=13"></script>
-<script defer src="app.js?v=18"></script>
+<script defer src="app.js?v=19"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -33,6 +33,7 @@
 </main>
 <footer class="wrap"><a href="../">Baybird</a><a href="licenses.html">Licenses</a></footer>
 <main id="species" aria-labelledby="birdName" hidden></main>
+<div id="removal" hidden><span role="status"></span><button data-act="undoRemoval">Undo</button></div>
 <div id="storageWarning" role="status"></div>
 </body>
 </html>

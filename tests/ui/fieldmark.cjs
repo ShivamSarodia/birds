@@ -223,6 +223,15 @@ const savedRows=()=>Array.from(saved.d.querySelectorAll('.favorites .cardMain'),
 assert.deepEqual(savedRows(),rankKeys.slice().reverse());
 assert.equal(getSaved('#total').textContent,'3');
 assert(!getSaved('.favorites .star'));
+for(const key of rankKeys){
+ getSaved('.remove[data-key="'+key+'"]').click();
+ assert.deepEqual(savedRows(),rankKeys.filter(other=>other!==key).reverse());
+ assert.equal(getSaved('#total').textContent,'2');
+ assert(!getSaved('#removal').hidden);
+ getSaved('#removal button').click();
+ assert.deepEqual(savedRows(),rankKeys.slice().reverse());
+ assert(getSaved('#removal').hidden);
+}
 getSaved('.favorites .cardMain').click();
 assert.equal(getSaved('#birdName').textContent,'Snowy Plover');
 const profileStar=getSaved('.profile .star');

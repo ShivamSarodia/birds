@@ -280,3 +280,19 @@ dt,dd{margin:0}
  .search .icon{display:none}
  .favorites .plate{width:71px}
 }
+
+/* A short swipe exposes Remove. A longer swipe removes on release. */
+.favorites .card{--action:94px;position:relative;overflow:hidden;background:#af4030;isolation:isolate}
+.favorites .cardMain{position:relative;z-index:1;background:white;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;transition:transform .18s ease-out}
+.favorites .remove{position:absolute;inset:0 0 0 auto;width:var(--action);color:white;font-size:.91rem}
+.favorites .remove:focus-visible{outline:2px solid white;outline-offset:-5px}
+.favorites .revealed .cardMain{transform:translateX(calc(-1 * var(--action)))}
+.favorites .swiping .cardMain{transform:translateX(var(--offset,0px));transition:none}
+.favorites .armed{background:#912c22}
+.favorites .armed .remove{width:calc(-1 * var(--offset))}
+#removal{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:15px;justify-content:space-between;width:max-content;max-width:92%;border-radius:13px;background:var(--ink);color:white;padding:4px 6px 4px 16px;box-shadow:0 4px 18px #192f2a33;font-size:.94rem}
+#removal button{min-height:44px;color:#ffdb93;padding:0 12px}
+#removal button:focus-visible{outline-offset:-3px}
+@media(hover:hover){.favorites .cardMain:hover{background:#f8faf6}}
+@media(prefers-reduced-motion:reduce){.favorites .cardMain{transition:none}}
+@media(max-width:365px){.favorites .card{--action:78px}}

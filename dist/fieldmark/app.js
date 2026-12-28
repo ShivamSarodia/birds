@@ -120,6 +120,7 @@ function saveFavorites(){
 }
 window.addEventListener('storage',event=>{
  if(event.key!==favoritesKey&&event.key!==null)return;
+ dismissRemoval();
  favorites=readFavorites();
  syncStars();
  if(inFavorites())renderFavorites();
@@ -127,8 +128,40 @@ window.addEventListener('storage',event=>{
 function favoriteRow(key){
  const {rank,title,bird,common}=entries.get(key);
  const label=common?`<span class="speciesName">${esc(title)}</span><span class="common">${esc(common)}</span>`:name(bird);
- return `<article class="card"><a class="cardMain" href="${esc(key)}" data-act="branch">${cover(bird)}<span class="cardText">${label}</span><span class="rank">${rank}</span>${icon('right')}</a></article>`;
+ return `<article class="card"><a class="cardMain" href="${esc(key)}" data-act="branch">${cover(bird)}<span class="cardText">${label}</span><span class="rank">${rank}</span>${icon('right')}</a><button class="remove" data-act="removeFavorite" data-key="${esc(key)}" aria-label="Remove ${esc(title)} from favorites">Remove</button></article>`;
 }
+let removed,undoTimer;
+function dismissRemoval(){
+ clearTimeout(undoTimer);
+ removed=null;
+ $('#removal').hidden=true;
+}
+function removeFavorite(key){
+ if(!inFavorites()||!favorites.has(key))return;
+ dismissRemoval();
+ removed={key,index:[...favorites].indexOf(key)};
+ favorites.delete(key);
+ saveFavorites();
+ $('#removal').hidden=false;
+ $('#removal span').textContent=entries.get(key).title+' removed';
+ undoTimer=setTimeout(dismissRemoval,7000);
+}
+function undoRemoval(){
+ if(!removed)return;
+ const keys=[...favorites];
+ keys.splice(removed.index,0,removed.key);
+ favorites=new Set(keys);
+ dismissRemoval();
+ saveFavorites();
+}
+// A browser may suppress the first synthetic click after a fast swipe.
+$('#removal button').addEventListener('touchend',event=>{
+ if(event.touches.length||event.changedTouches.length!==1)return;
+ const {clientX,clientY}=event.changedTouches[0];
+ if(document.elementFromPoint(clientX,clientY)!==event.currentTarget)return;
+ event.preventDefault();
+ undoRemoval();
+},{passive:false});
 function renderFavorites(){
  document.title='Favorites · Fieldmark';
  $('#trail').innerHTML='<strong aria-current="page">Favorites</strong>';
@@ -255,6 +288,7 @@ function detail(b){
  $('#birdName').focus({preventScroll:true});
 }
 function route(){
+ dismissRemoval();
  const hash=location.hash;
  const match=hash.match(/^#bird\/(\d+)$/);
  const bird=match&&byID.get(Number(match[1]));
@@ -308,12 +342,72 @@ function expand(){
  if(!big&&!showPhotos)variants(guideArt[activeBird.id]);
  window.scrollTo(0,0);
 }
-// Touch and trackpad scrolling are native. Only mouse drags need a gesture
-// threshold to distinguish a click on a bird from scrolling its row.
 const collection=$('#collection');
+
+// Only claim a gesture once its direction is clear. Let the browser handle
+// vertical scrolling, and keep ordinary taps on the profile link.
+let swipe=null;
+function closeRevealed(){
+ collection.querySelector('.revealed')?.classList.remove('revealed');
+}
+document.addEventListener('pointerdown',event=>{
+ if(!event.isPrimary||event.button!==0)return;
+ const row=event.target.closest('.favorites .card');
+ if(!row?.classList.contains('revealed'))closeRevealed();
+ if(!row||!event.target.closest('.cardMain'))return;
+ swipe={row,id:event.pointerId,x:event.clientX,y:event.clientY,
+  start:row.classList.contains('revealed')?row.querySelector('.remove').offsetWidth:0,
+  threshold:Math.min(row.clientWidth*.56,240)};
+});
+collection.addEventListener('pointermove',event=>{
+ if(!swipe||event.pointerId!==swipe.id)return;
+ const {row,x,y,start,threshold}=swipe;
+ const dx=x-event.clientX,dy=Math.abs(y-event.clientY);
+ if(!swipe.moving){
+  if(Math.max(Math.abs(dx),dy)<9)return;
+  if(Math.abs(dx)<dy*1.35){swipe=null;return}
+  swipe.moving=true;
+  row.setPointerCapture(event.pointerId);
+  row.classList.add('swiping');
+ }
+ swipe.distance=Math.max(0,Math.min(row.clientWidth,start+dx));
+ row.style.setProperty('--offset',-swipe.distance+'px');
+ row.classList.toggle('armed',swipe.distance>=threshold);
+});
+function finishSwipe(event){
+ if(event.type==='lostpointercapture'&&event.target!==swipe?.row)return;
+ if(!swipe||event.pointerId!==swipe.id)return;
+ const {row,distance,threshold,moving}=swipe;
+ swipe=null;
+ if(!moving)return;
+ row.classList.remove('swiping','armed');
+ row.style.removeProperty('--offset');
+ if(event.type!=='pointerup')return;
+ // Keep the touch target mounted through touchend before rebuilding the list.
+ if(distance>=threshold)requestAnimationFrame(()=>{
+  if(row.isConnected)removeFavorite(row.querySelector('.remove').dataset.key);
+ });
+ else row.classList.toggle('revealed',distance>=36);
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])collection.addEventListener(type,finishSwipe);
+collection.addEventListener('focusin',event=>{
+ if(event.target.matches('.remove')){
+  closeRevealed();
+  event.target.closest('.card').classList.add('revealed');
+ }
+});
+collection.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&event.target.closest('.favorites')){
+  const link=collection.querySelector('.revealed .cardMain');
+  closeRevealed();
+  link?.focus();
+ }
+});
+
 collection.addEventListener('scroll',event=>{
  if(event.target.matches('.samples'))event.target.classList.toggle('scrolled',event.target.scrollLeft>0);
 },true);
+// Bird preview strips scroll natively on touch. Handle mouse drags separately.
 let drag=null;
 collection.addEventListener('pointerdown',event=>{
  drag=null;
@@ -322,7 +416,7 @@ collection.addEventListener('pointerdown',event=>{
  drag={strip,id:event.pointerId,x:event.clientX,left:strip.scrollLeft};
 });
 collection.addEventListener('dragstart',event=>{
- if(drag)event.preventDefault();
+ if(drag||event.target.closest('.favorites .cardMain'))event.preventDefault();
 });
 collection.addEventListener('pointermove',event=>{
  if(!drag||event.pointerId!==drag.id||!event.buttons)return;
@@ -373,8 +467,14 @@ document.addEventListener('click',event=>{
   else favorites.add(key);
   saveFavorites();
   break;
+ case 'removeFavorite':
+  removeFavorite(key);
+  if(!event.detail)$('#removal button').focus({preventScroll:true});
+  break;
+ case 'undoRemoval':undoRemoval();break;
  case 'clearFavorites':
   if(favorites.size&&window.confirm('Clear all favorites? This cannot be undone.')){
+   dismissRemoval();
    favorites.clear();
    saveFavorites();
    $('.toolbar').focus();
@@ -401,6 +501,11 @@ document.addEventListener('click',event=>{
  }
  case 'reset':query.value='';renderResults();break;
  case 'branch':{
+  if(e.closest('.revealed')){
+   event.preventDefault();
+   closeRevealed();
+   return;
+  }
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   const destination=e.getAttribute('href');
