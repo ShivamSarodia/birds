@@ -7,8 +7,8 @@
 <title>Fieldmark · Birds of California</title>
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
-<script defer src="birds.js"></script><script defer src="app.js?v=8"></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script defer src="birds.js"></script><script defer src="app.js?v=9"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -19,20 +19,13 @@
  <div class="wrap">
    <div class="toolbar" tabindex="-1">
     <nav id="trail" aria-label="Taxonomy"></nav>
-    <section id="filters" aria-label="Taxonomy filters"></section>
-    <div class="arrange">
-     <span id="total" aria-live="polite"></span>
-     <button id="group" data-act="group" aria-pressed="false" aria-controls="collection"><i data-icon="layers"></i><span>Group by order</span></button>
-     <div class="switch"><button data-act="grid" aria-label="Grid view" title="Grid view"><i data-icon="grid"></i></button><button data-act="list" aria-label="List view" title="List view"><i data-icon="list"></i></button></div>
-    </div>
+    <span id="total" aria-live="polite"></span>
    </div>
    <div id="levelName" hidden></div>
-   <div id="applied"></div>
    <div id="collection"></div>
-   <div class="more" id="more"></div>
  </div>
 </main>
-<footer class="wrap"><span>Fieldmark · California</span><a href="../">Play Baybird</a><a href="licenses.html">Licenses</a></footer>
+<footer class="wrap"><a href="../">Baybird</a><a href="licenses.html">Licenses</a></footer>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 </body>
 </html>

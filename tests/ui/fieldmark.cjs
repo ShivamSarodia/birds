@@ -21,25 +21,6 @@ const {w,d,errors}=setup(home+'#compare/6930,3845');
 const $=s=>d.querySelector(s),all=s=>Array.from(d.querySelectorAll(s)),act=(a,scope='')=>{$(scope+'[data-act="'+a+'"]').click()},click=s=>{assert($(s),s);$(s).click()};
 const type=(s,t)=>{$(s).value=t;$(s).dispatchEvent(new w.Event('input'))};
 const birds=w.eval('birds');
-const ranks=['order','family','genus'];
-const group=()=>$('#group span').textContent;
-function verify(rank,items){
- assert.equal(group(),'Group by '+rank);
- const keys=[...new Set(items.map(b=>b[rank]))].sort((a,b)=>a.localeCompare(b));
- assert.deepEqual(all('.taxon').map(s=>s.dataset.group),keys);
- assert.equal($('#total').textContent,items.length+' species');
- assert.equal($('#more').innerHTML,'');
- for(const section of all('.taxon')){
-   const name=section.dataset.group;
-   const inside=items.filter(b=>b[rank]===name);
-   assert.equal(section.querySelector('.groupCount').textContent,inside.length+' species');
-   assert(!section.querySelector('summary').textContent.includes('undefined'));
-   section.querySelector('.groupMore')?.click();
-   const ids=Array.from(section.querySelectorAll('.cardMain'),el=>+el.dataset.i);
-   assert.deepEqual(ids.sort((a,b)=>a-b),Array.from(inside,b=>b.i).sort((a,b)=>a-b));
- }
- assert.equal(all('.cardMain').length,items.length);
-}
 assert.equal(w.location.hash,'');
 const clean=()=>assert.equal(all('#compare,#comparison,#tray,.plus,[data-act=groups],[data-act=toggle],[data-act=selectAll],.taxonAdd,[data-act=compare],#detailActions').length,0);
 clean();
@@ -52,6 +33,8 @@ function verifyBranches(rank,items){
  const keys=[...new Set(items.map(b=>b[rank]))].sort((a,b)=>a.localeCompare(b));
  assert.deepEqual(all('.branch').map(a=>a.dataset.key),keys);
  assert.equal(all('.cardMain').length,0);
+ assert.equal($('#total').textContent,items.length+' species');
+ assert.equal(all('.branchTitle small').length,0);
  for(const row of all('.branch')){
   const key=row.dataset.key;
   const group=items.filter(b=>b[rank]===key);
@@ -67,7 +50,8 @@ function verifyBranches(rank,items){
  }
 }
 const enter=key=>click('.branch[data-key="'+key+'"]');
-assert($('#group').hidden && $('#filters').hidden);
+assert.equal(all('.switch,#filters,#group,[data-act=grid],[data-act=list]').length,0);
+assert.equal($('#total').textContent,'696 species');
 verifyBranches('order',birds);
 for(const order of new Set(birds.map(b=>b.order))){
  enter(order);
@@ -88,44 +72,35 @@ enter('Passeriformes');
 assert.equal(all('.branch').length,1);
 enter('Vireonidae');
 assert.equal(all('.cardMain').length,12);
-act('detail');assert($('#modal').open);act('close');
-act('grid');act('list');assert.equal(w.location.hash,'#family/Vireonidae');
+type('#query','Hutton');
+assert.equal(all('.cardMain').length,1);
+act('detail');clean();
+assert($('#modal').open);
+assert($('.profile .cue'));
+assert.equal($('#modalTitle').textContent,$('.speciesName').textContent);
+act('next');assert.equal($('.num').textContent,'2 / 4');
+act('prev');assert.equal($('.num').textContent,'1 / 4');
+act('expand');assert($('#modal').classList.contains('big'));act('expand');
+click('.chip[data-key="family"]');
+assert(!$('#modal').open);
+assert.equal(all('.cardMain').length,12);
+type('#query','nonexistent bird xyz');
+assert($('.empty'));
+assert.equal(all('[data-act=reset]').length,1);
+act('reset');
+assert.equal(all('.cardMain').length,12);
 click('#trail a[href="#orders"]');
-console.log('PASS order and family examples, all 696 species across 79 families, search, breadcrumbs and list navigation.');
-act('grid');
-assert.equal($('#group').getAttribute('aria-pressed'),'false');
-act('group');assert.equal(w.localStorage.getItem('fieldmark.group'),'true');
-verify('order',birds);assert.equal(all('.taxon').length,23);
-clean();act('fold');assert.equal(all('.taxon[open]').length,0);
-act('fold');assert.equal(all('.taxon[open]').length,23);
-click('.taxon summary');assert.equal(all('.taxon[open]').length,22);
-act('list');verifyBranches('order',birds);act('grid');verify('order',birds);
-click('.filter[data-key="order"]');click('[data-value="Passeriformes"]');
-verify('family',birds.filter(b=>b.order==='Passeriformes'));
-click('.filter[data-key="family"]');click('[data-value="Fringillidae"]');
-verify('genus',birds.filter(b=>b.family==='Fringillidae'));
-act('grid');
-click('.filter[data-key="genus"]');click('[data-value="Haemorhous"]');
-assert.equal(all('.taxon').length,0);assert.equal(all('.card').length,3);assert($('.singleGenus').textContent.includes('Haemorhous'));
-act('reset');type('#query','cormorant');verify('genus',birds.filter(b=>b.family==='Phalacrocoracidae'));
-type('#query','Vireo');assert.equal(all('.taxon').length,0);assert.equal(all('.card').length,12);
-assert($('#group').getAttribute('aria-pressed')==='true');clean();
-act('detail');clean();assert($('#modal').open);assert($('.profile .cue'));act('next');assert.equal($('.num').textContent,'2 / 4');act('prev');assert.equal($('.num').textContent,'1 / 4');act('expand');assert($('#modal').classList.contains('big'));act('expand');act('narrow');assert(!$('#modal').open);act('reset');
-type('#query','Hutton');assert.equal(all('.card').length,1);
-type('#query','nonexistent bird xyz');assert($('.empty'));
-type('#query','');assert.equal(all('.taxon').length,23);
-act('group');assert.equal(all('.card').length,36);act('more');assert.equal(all('.card').length,72);
-assert.equal(w.localStorage.getItem('fieldmark.group'),'false');
-for(const k of ranks){
- for(const v of new Set(birds.map(b=>b[k]))){
- const subset=birds.filter(b=>b[k]===v);
- const expected=ranks.find(rank=>new Set(subset.map(b=>b[rank])).size>1);
- assert.equal(w.differingRank(subset),expected);
- }
-}
+type('#query','cormorant');
+verifyBranches('order',birds.filter(b=>b.family==='Phalacrocoracidae'));
 assert(!errors.length);
-console.log('PASS ranks across 420 taxonomic filters, complete coverage and counts, fold/unfold, expanded grid/list, removal of comparison controls, profile photos, search and single-genus fallbacks.');
-w.close()
+console.log('PASS list navigation, species counts, photos, search, profiles and all 696 species across 79 families.');
+w.close();
+
+const legacy=setup(home+'#grid');
+assert.equal(legacy.w.location.hash,'');
+assert.equal(legacy.d.querySelectorAll('.branch').length,23);
+assert(!legacy.errors.length);
+legacy.w.close();
 
 const guide=setup(home+'#bird/558426');
 const detail=guide.d.querySelector('dialog');
