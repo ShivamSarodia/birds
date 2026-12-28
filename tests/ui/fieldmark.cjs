@@ -52,17 +52,18 @@ function verifyBranches(rank,items){
  const keys=[...new Set(items.map(b=>b[rank]))].sort((a,b)=>a.localeCompare(b));
  assert.deepEqual(all('.branch').map(a=>a.dataset.key),keys);
  assert.equal(all('.cardMain').length,0);
- assert.equal($('#total').textContent,items.length+' species');
- assert.equal(all('.branchTitle small').length,0);
+ const unit=keys.length===1?rank:rank==='family'?'families':'orders';
+ assert.equal($('#total').textContent,keys.length+' '+unit);
  for(const row of all('.branch')){
   const key=row.dataset.key;
   const group=items.filter(b=>b[rank]===key);
+  assert.equal(row.querySelector('.branchCount').textContent,group.length+' species');
   const ids=Array.from(row.querySelectorAll('.sample img'),img=>{
    const b=birds[+img.dataset.bird];
    assert(group.includes(b));
    assert.equal(img.closest('a').getAttribute('href'),'#bird/'+b.id);
    assert.equal(img.closest('a').dataset.act,'detail');
-   assert.equal(img.closest('.plate').nextElementSibling.textContent,b.name);
+   assert.equal(img.closest('a').querySelector('.sampleName')?.textContent,rank==='family'?b.name:undefined);
    assert(img.src.includes(artIds.has(b.id)?'/guide/':'/photos/'));
    assert(img.closest('.plate').querySelector('.sizeBadge'));
    return b.i;
@@ -77,7 +78,7 @@ function verifyBranches(rank,items){
 const byGenusThenName=(a,b)=>a.genus.localeCompare(b.genus)||a.name.localeCompare(b.name);
 const enter=key=>click('.branch[data-key="'+key+'"] .branchTitle');
 assert.equal(all('.switch,#filters,#group,[data-act=grid],[data-act=list]').length,0);
-assert.equal($('#total').textContent,'696 species');
+assert.equal($('#total').textContent,'23 orders');
 verifyBranches('order',birds);
 for(const order of new Set(birds.map(b=>b.order))){
  enter(order);

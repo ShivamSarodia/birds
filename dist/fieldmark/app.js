@@ -176,9 +176,10 @@ function branchRow(rank,key,items){
  const isOrder=rank==='order';
  const common=isOrder?orderNames[key]:items[0].group;
  return `<div class="branch" data-key="${esc(key)}">
-   <a href="#${rank}/${esc(key)}" class="branchTitle" data-act="branch"><strong>${esc(key)}</strong><span>${esc(common)}</span></a>
-   <span class="samples">${items.map((b,j)=>`<a class="sample" href="#bird/${b.id}" data-act="detail" data-i="${b.i}" aria-label="${esc(b.name)}" tabindex="${j?-1:0}">${cover(b)}<span>${esc(b.name)}</span></a>`).join('')}</span>
-   ${star('#'+rank+'/'+key)}${icon('right')}
+   <a href="#${rank}/${esc(key)}" class="branchTitle" data-act="branch"><strong${key.length>=15?' class="longName"':''}>${esc(key)}</strong><span>${esc(common)}</span></a>
+   <span class="branchCount">${count(items.length)}</span>
+   <span class="samples">${items.map((b,j)=>`<a class="sample" href="#bird/${b.id}" data-act="detail" data-i="${b.i}" aria-label="${esc(b.name)}" tabindex="${j?-1:0}">${cover(b)}${isOrder?'':`<span class="sampleName">${esc(b.name)}</span>`}</a>`).join('')}</span>
+   ${star('#'+rank+'/'+key)}
   </div>`;
 }
 function renderResults(){
@@ -201,7 +202,8 @@ function renderResults(){
   if(!sections.has(b[rank]))sections.set(b[rank],[]);
   sections.get(b[rank]).push(b);
  }
- $('#total').textContent=count(results.length);
+ const unit=sections.size===1?rank:rank==='order'?'orders':'families';
+ $('#total').textContent=rank?sections.size+' '+unit:count(results.length);
  collection.className=rank?'branches':'list';
  const rows=rank?[...sections].sort(([a],[b])=>a.localeCompare(b)).map(([k,items])=>branchRow(rank,k,items))
    :results.map(card);
