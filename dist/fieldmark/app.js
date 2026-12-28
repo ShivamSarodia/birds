@@ -102,13 +102,13 @@ const exampleChoices={
 function examples(key,items){
  const ids=exampleChoices[key]||exampleChoices[items[0].family]||[];
  const preferred=ids.map(i=>birds[i]).filter(b=>items.includes(b));
- return [...new Set([...preferred,...items])].slice(0,4);
+ return [...new Set([...preferred,...items])];
 }
 function branchRow(rank,key,items){
  const isOrder=rank==='order';
  const common=isOrder?orderNames[key]:items[0].group;
  const samples=examples(key,items);
- return `<a href="#${rank}/${esc(key)}" class="branch" data-act="branch" data-key="${esc(key)}">
+ return `<a href="#${rank}/${esc(key)}" class="branch" aria-label="${esc(key)} · ${esc(common)}" data-act="branch" data-key="${esc(key)}">
    <span class="branchTitle"><strong>${esc(key)}</strong><span>${esc(common)}</span></span>
    <span class="samples">${samples.map(b=>`<span class="sample">${cover(b)}<span>${esc(b.name)}</span></span>`).join('')}</span>
    ${icon('right')}
@@ -130,7 +130,6 @@ function renderResults(){
   sections.get(b[rank]).push(b);
  }
  $('#total').textContent=count(results.length);
- const collection=$('#collection');
  collection.className=rank?'branches':'list';
  const rows=rank?[...sections].sort(([a],[b])=>a.localeCompare(b)).map(([k,items])=>branchRow(rank,k,items))
    :results.map(card);
@@ -259,7 +258,48 @@ function expand(){
  if(!big&&!showPhotos)variants(guideArt[activeBird.id]);
  window.scrollTo(0,0);
 }
+// Touch and trackpad scrolling are native. Only mouse drags need a gesture
+// threshold so that a normal click anywhere on the row still opens the group.
+const collection=$('#collection');
+collection.addEventListener('scroll',event=>{
+ if(event.target.matches('.samples'))event.target.classList.toggle('scrolled',event.target.scrollLeft>0);
+},true);
+let drag=null;
+collection.addEventListener('pointerdown',event=>{
+ drag=null;
+ const strip=event.target.closest('.samples');
+ if(!strip||event.pointerType!=='mouse'||event.button!==0||strip.scrollWidth<=strip.clientWidth)return;
+ drag={strip,id:event.pointerId,x:event.clientX,left:strip.scrollLeft};
+});
+collection.addEventListener('dragstart',event=>{
+ if(drag)event.preventDefault();
+});
+collection.addEventListener('pointermove',event=>{
+ if(!drag||event.pointerId!==drag.id||!event.buttons)return;
+ const dx=event.clientX-drag.x;
+ if(!drag.moved){
+  if(Math.abs(dx)<5)return;
+  drag.moved=true;
+  drag.strip.setPointerCapture(drag.id);
+  drag.strip.classList.add('dragging');
+ }
+ drag.strip.scrollLeft=drag.left-dx;
+});
+collection.addEventListener('lostpointercapture',event=>{
+ if(drag?.id===event.pointerId)drag.strip.classList.remove('dragging');
+});
+collection.addEventListener('keydown',event=>{
+ const strip=event.target.closest('.branch')?.querySelector('.samples');
+ if(!strip||!['ArrowLeft','ArrowRight'].includes(event.key)||event.altKey||event.metaKey||event.ctrlKey)return;
+ if(strip.scrollWidth<=strip.clientWidth)return;
+ event.preventDefault();
+ const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+ strip.scrollBy({left:event.key==='ArrowRight'?step:-step});
+});
 document.addEventListener('click',event=>{
+ const dragged=drag?.moved&&event.detail&&event.target.closest('.branch')===drag.strip.closest('.branch');
+ drag=null;
+ if(dragged){event.preventDefault();return}
  const e=event.target.closest('[data-act]');
  if(!e)return;
  const {act,key}=e.dataset,i=Number(e.dataset.i);

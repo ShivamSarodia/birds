@@ -65,7 +65,10 @@ function verifyBranches(rank,items){
    assert(img.closest('.plate').querySelector('.sizeBadge'));
    return b.i;
   });
-  assert.equal(new Set(ids).size,Math.min(4,group.length));
+  assert.equal(ids.length,group.length);
+  assert.equal(new Set(ids).size,group.length);
+  if(key==='Passeriformes'&&group.length===287)assert.deepEqual(ids.slice(0,4),[461,565,668,437]);
+  if(key==='Vireonidae'&&group.length===12)assert.deepEqual(ids.slice(0,4),[444,450,442,446]);
   assert(!row.textContent.includes('undefined'));
   assert.equal(row.getAttribute('href'),'#'+rank+'/'+key);
  }

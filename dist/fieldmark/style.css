@@ -155,8 +155,12 @@ dt,dd{margin:0}
 .branchTitle{display:grid;gap:6px}
 .branchTitle strong{font:560 clamp(1.25rem,1.85vw,1.68rem)/1.14 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
 .branchTitle span{color:#405950;line-height:1.35;font-size:.98rem}
-.samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:14px}
-.sample{display:grid;gap:7px;font-size:.85rem;font-weight:550;line-height:1.23}
+.samples{--gap:14px;--columns:4;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--gap))/var(--columns) - var(--gap));gap:var(--gap);align-items:start;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;user-select:none;-webkit-user-select:none}
+.samples::-webkit-scrollbar{display:none}
+/* Offscreen labels should not change the height of the initial preview. */
+.samples:not(.scrolled) .sample:nth-child(n+5)>span:last-child{display:none}
+.samples.dragging{cursor:grabbing;scroll-snap-type:none}
+.sample{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;scroll-snap-align:start;gap:7px;font-size:.85rem;font-weight:550;line-height:1.23}
 .branch>.icon{color:var(--green)}
 @media(hover:hover){
  .branch:hover{border-color:#95b3a2;box-shadow:0 4px 16px #25391c10;background:#fdfefb}
@@ -164,8 +168,8 @@ dt,dd{margin:0}
 }
 @media(max-width:1000px){
  .branch{grid-template-columns:minmax(0,1fr) minmax(0,2fr) 18px;gap:15px;padding:16px}
- .samples{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
- .sample:nth-child(4){display:none}
+ .samples{--columns:3;--gap:10px}
+ .samples:not(.scrolled) .sample:nth-child(4)>span:last-child{display:none}
 }
 @media(max-width:760px){
  .toolbar{padding:14px 0;gap:10px}
@@ -179,7 +183,7 @@ dt,dd{margin:0}
  .branchTitle{gap:3px}
  .branchTitle strong{font-size:1.36rem}
  .branchTitle span{font-size:.94rem}
- .samples{grid-column:1/-1;gap:9px}
+ .samples{grid-column:1/-1;--gap:9px}
  .branch>.icon{grid-area:1/2}
  .sample{gap:6px;font-size:.79rem;overflow-wrap:anywhere}
  .sample .plate{border-radius:8px;aspect-ratio:1.15}
