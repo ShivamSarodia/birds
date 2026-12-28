@@ -60,6 +60,8 @@ function verifyBranches(rank,items){
   const ids=Array.from(row.querySelectorAll('.sample img'),img=>{
    const b=birds[+img.dataset.bird];
    assert(group.includes(b));
+   assert.equal(img.closest('a').getAttribute('href'),'#bird/'+b.id);
+   assert.equal(img.closest('a').dataset.act,'detail');
    assert.equal(img.closest('.plate').nextElementSibling.textContent,b.name);
    assert(img.src.includes(artIds.has(b.id)?'/guide/':'/photos/'));
    assert(img.closest('.plate').querySelector('.sizeBadge'));
@@ -69,11 +71,11 @@ function verifyBranches(rank,items){
   assert.equal(new Set(ids).size,group.length);
   assert.deepEqual(ids,Array.from(group).sort(byGenusThenName).map(b=>b.i));
   assert(!row.textContent.includes('undefined'));
-  assert.equal(row.getAttribute('href'),'#'+rank+'/'+key);
+  assert.equal(row.querySelector('.branchTitle').getAttribute('href'),'#'+rank+'/'+key);
  }
 }
 const byGenusThenName=(a,b)=>a.genus.localeCompare(b.genus)||a.name.localeCompare(b.name);
-const enter=key=>click('.branch[data-key="'+key+'"]');
+const enter=key=>click('.branch[data-key="'+key+'"] .branchTitle');
 assert.equal(all('.switch,#filters,#group,[data-act=grid],[data-act=list]').length,0);
 assert.equal($('#total').textContent,'696 species');
 verifyBranches('order',birds);
@@ -139,6 +141,15 @@ assert(!errors.length);
 console.log('PASS list navigation, species counts, photos, search, profiles and all 696 species across 79 families.');
 w.close();
 
+for(const [url,target] of [[home,'.sample img'],[home+'#order/Charadriiformes','.sample > span:last-child']]){
+ const preview=setup(url);
+ const link=preview.d.querySelector('.sample[data-i="139"]');
+ link.querySelector(target).click();
+ assert.equal(preview.w.location.hash,'#bird/1505663');
+ assert.equal(preview.d.querySelector('#birdName').textContent,'Snowy Plover');
+ assert(!preview.errors.length);
+ preview.w.close();
+}
 const legacy=setup(home+'#grid');
 assert.equal(legacy.w.location.hash,'');
 assert.equal(legacy.d.querySelectorAll('.branch').length,23);

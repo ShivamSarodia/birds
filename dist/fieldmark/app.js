@@ -78,11 +78,11 @@ const orderNames={
 function branchRow(rank,key,items){
  const isOrder=rank==='order';
  const common=isOrder?orderNames[key]:items[0].group;
- return `<a href="#${rank}/${esc(key)}" class="branch" aria-label="${esc(key)} · ${esc(common)}" data-act="branch" data-key="${esc(key)}">
-   <span class="branchTitle"><strong>${esc(key)}</strong><span>${esc(common)}</span></span>
-   <span class="samples">${items.map(b=>`<span class="sample">${cover(b)}<span>${esc(b.name)}</span></span>`).join('')}</span>
+ return `<div class="branch" data-key="${esc(key)}">
+   <a href="#${rank}/${esc(key)}" class="branchTitle" data-act="branch"><strong>${esc(key)}</strong><span>${esc(common)}</span></a>
+   <span class="samples">${items.map((b,j)=>`<a class="sample" href="#bird/${b.id}" data-act="detail" data-i="${b.i}" aria-label="${esc(b.name)}" tabindex="${j?-1:0}">${cover(b)}<span>${esc(b.name)}</span></a>`).join('')}</span>
    ${icon('right')}
-  </a>`;
+  </div>`;
 }
 function renderResults(){
  const results=findBirds();
@@ -203,9 +203,19 @@ function route(){
  if(hash&&!sample&&!selected&&hash!=='#orders')history.replaceState(null,'',location.pathname+location.search);
  query.value=history.state?.search||'';
  renderResults();
+ const {positions,preview}=history.state||{};
+ if(positions)for(const row of all('.branch')){
+  const left=positions[row.dataset.key];
+  if(left)row.querySelector('.samples').scrollLeft=left;
+ }
+ if(Number.isInteger(preview))collection.querySelector(`.sample[data-i="${preview}"]`)?.focus({preventScroll:true});
 }
-function navigate(hash,search=''){
- if(!activeBird)history.replaceState({search:query.value},'',location.href);
+function navigate(hash,search='',preview){
+ if(!activeBird){
+  const positions={};
+  for(const strip of all('.samples.scrolled'))positions[strip.parentElement.dataset.key]=strip.scrollLeft;
+  history.replaceState({search:query.value,positions,preview},'',location.href);
+ }
  history.pushState({search,fromList:hash.startsWith('#bird/')},'',hash);
  route();
  if(activeBird)return;
@@ -229,7 +239,7 @@ function expand(){
  window.scrollTo(0,0);
 }
 // Touch and trackpad scrolling are native. Only mouse drags need a gesture
-// threshold so that a normal click anywhere on the row still opens the group.
+// threshold to distinguish a click on a bird from scrolling its row.
 const collection=$('#collection');
 collection.addEventListener('scroll',event=>{
  if(event.target.matches('.samples'))event.target.classList.toggle('scrolled',event.target.scrollLeft>0);
@@ -258,9 +268,23 @@ collection.addEventListener('pointermove',event=>{
 collection.addEventListener('lostpointercapture',event=>{
  if(drag?.id===event.pointerId)drag.strip.classList.remove('dragging');
 });
+// Keep one tab stop per strip, including when returning from a profile.
+collection.addEventListener('focusin',event=>{
+ const link=event.target.closest('.sample');
+ if(!link||link.tabIndex===0)return;
+ link.parentElement.querySelector('[tabindex="0"]').tabIndex=-1;
+ link.tabIndex=0;
+});
 collection.addEventListener('keydown',event=>{
  const strip=event.target.closest('.branch')?.querySelector('.samples');
  if(!strip||!['ArrowLeft','ArrowRight'].includes(event.key)||event.altKey||event.metaKey||event.ctrlKey)return;
+ const link=event.target.closest('.sample');
+ if(link){
+  event.preventDefault();
+  const next=event.key==='ArrowRight'?link.nextElementSibling:link.previousElementSibling;
+  next?.focus();
+  return;
+ }
  if(strip.scrollWidth<=strip.clientWidth)return;
  event.preventDefault();
  const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
@@ -274,7 +298,11 @@ document.addEventListener('click',event=>{
  if(!e)return;
  const {act,key}=e.dataset,i=Number(e.dataset.i);
  switch(act){
- case 'detail':navigate('#bird/'+birds[i].id);break;
+ case 'detail':
+  if(e.matches('a')&&(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey))return;
+  event.preventDefault();
+  navigate('#bird/'+birds[i].id,'',e.matches('.sample')?i:undefined);
+  break;
  case 'close':closePage();break;
  case 'photos':case 'art':
   showPhotos=act==='photos';picture();window.scrollTo(0,0);break;

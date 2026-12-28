@@ -151,20 +151,24 @@ dt,dd{margin:0}
 #trail strong{font:550 1.72rem/1.15 var(--serif);letter-spacing:-.035em}
 #levelName{margin:-10px 0 19px;color:var(--muted)}
 .branches{display:grid;gap:14px}
-.branch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) 22px;align-items:center;gap:clamp(16px,2vw,32px);padding:18px 21px 18px 26px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 2px 4px #18291e06}
+.branch{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) 22px;align-items:center;gap:clamp(16px,2vw,32px);padding:18px 21px 18px 26px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 2px 4px #18291e06}
+.branchTitle,.sample{color:inherit;text-decoration:none}
 .branchTitle{display:grid;gap:6px}
+.branchTitle::after{content:"";position:absolute;inset:0;border-radius:16px}
+.sample:focus-visible{outline-offset:-3px;border-radius:10px}
+.samples.dragging .sample{cursor:grabbing}
 .branchTitle strong{font:560 clamp(1.25rem,1.85vw,1.68rem)/1.14 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
 .branchTitle span{color:#405950;line-height:1.35;font-size:.98rem}
-.samples{--gap:14px;--columns:4;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--gap))/var(--columns) - var(--gap));gap:var(--gap);align-items:start;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;user-select:none;-webkit-user-select:none}
+.samples{position:relative;--gap:14px;--columns:4;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--gap))/var(--columns) - var(--gap));gap:var(--gap);align-items:start;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;user-select:none;-webkit-user-select:none}
 .samples::-webkit-scrollbar{display:none}
 /* Offscreen labels should not change the height of the initial preview. */
 .samples:not(.scrolled) .sample:nth-child(n+5)>span:last-child{display:none}
 .samples.dragging{cursor:grabbing;scroll-snap-type:none}
 .sample{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;scroll-snap-align:start;gap:7px;font-size:.85rem;font-weight:550;line-height:1.23}
-.branch>.icon{color:var(--green)}
+.branch>.icon{color:var(--green);pointer-events:none}
 @media(hover:hover){
  .branch:hover{border-color:#95b3a2;box-shadow:0 4px 16px #25391c10;background:#fdfefb}
- .branch:hover .branchTitle strong{color:var(--green)}
+ .branchTitle:hover strong,.sample:hover{color:var(--green)}
 }
 @media(max-width:1000px){
  .branch{grid-template-columns:minmax(0,1fr) minmax(0,2fr) 18px;gap:15px;padding:16px}
