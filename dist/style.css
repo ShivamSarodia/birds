@@ -24,6 +24,9 @@ nav button[aria-pressed=false]:hover,.tools button:hover,#close:hover,#clear:hov
 .tools button,#close{border:1px solid #ccd7ca;border-radius:50%;width:41px;height:41px;font-size:18px}
 main{padding:clamp(24px,5vh,72px) 0 44px;text-align:center}
 .intro{margin-bottom:22px}
+.guideLink{margin-top:16px}
+.guideLink a{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:24px;background:#fffdf7ed;color:var(--ink);font-size:14px;font-weight:650;text-decoration:none;box-shadow:0 1px 5px #163e371a}
+.guideLink a:hover{text-decoration:underline}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,.answer{font-family:Fraunces,Georgia,serif;line-height:1.15;letter-spacing:-.035em}
 h1{font-size:clamp(38px,5.6vh,52px);font-weight:680;display:flex;align-items:center;justify-content:center;gap:16px}

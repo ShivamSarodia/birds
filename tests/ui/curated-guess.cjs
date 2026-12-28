@@ -29,7 +29,7 @@ async function run(phone){
   assert.equal(button.querySelector('img').getAttribute('src'),path(w.api.referencePhotos(b)[0]));
   (byRow?button.closest('.row').lastElementChild:button).click();await flush();
   assert($('dialog').open);assert.equal($('#modalTitle').textContent,b.name);assert.equal($('.guessProfile em').textContent,b.latin);
-  assert.equal($('.guessProfile a').href,'https://fieldmark-ca.ssarodia.chatgpt.site/#bird/'+b.id);
+  assert.equal($('.guessProfile a').href,'https://shivamsarodia.github.io/birds/fieldmark/#bird/'+b.id);
   assert.equal(d.querySelectorAll('.guessNotes p').length,4);
   assert(!$('.guessNotes').textContent.includes('undefined'));
   const check=i=>{

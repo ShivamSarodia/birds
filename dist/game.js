@@ -771,7 +771,7 @@ async function loadGuide(file){
   }
   return guides.get(file);
 }
-const fieldmarkUrl=id=>'https://fieldmark-ca.ssarodia.chatgpt.site/#bird/'+id;
+const fieldmarkUrl=id=>'fieldmark/#bird/'+id;
 async function openGuess(g){
   const photos=referencePhotos(g);
   modal(g.name,`

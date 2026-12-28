@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf6">
+<title>Fieldmark · Birds of California</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
+<link rel="preload" as="image" href="coast.webp">
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="birds.js"></script><script defer src="app.js?v=6"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="./"><img src="mark.svg" alt="">Fieldmark</a>
+ <button class="about" aria-label="About Fieldmark" data-act="about"><i data-icon="info"></i><span>About</span></button>
+</div></header>
+<main id="catalog">
+ <div class="hero">
+  <div class="painting"></div>
+  <div class="wrap intro">
+   <h1>Birds of California</h1>
+   <p>Explore photos and field marks for 696 species.</p>
+   <label class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="Search by common or scientific name" placeholder="Search by common or scientific name" autocomplete="off" autocorrect="off" spellcheck="false"><kbd>/</kbd></label>
+  </div>
+ </div>
+ <div class="wrap">
+   <div class="toolbar">
+    <section id="filters" aria-label="Taxonomy filters"></section>
+    <div class="arrange">
+     <span id="total" aria-live="polite"></span>
+     <button id="group" data-act="group" aria-pressed="false" aria-controls="collection"><i data-icon="layers"></i><span>Group by order</span></button>
+     <div class="switch"><button data-act="grid" aria-label="Grid view" title="Grid view"><i data-icon="grid"></i></button><button data-act="list" aria-label="List view" title="List view"><i data-icon="list"></i></button></div>
+    </div>
+   </div>
+   <div id="applied"></div>
+   <div id="collection"></div>
+   <div class="more" id="more"></div>
+ </div>
+</main>
+<footer class="wrap"><span>Fieldmark · California</span><a href="../">Play Baybird</a><button data-act="about">About Fieldmark</button></footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+</body>
+</html>

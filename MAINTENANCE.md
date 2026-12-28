@@ -12,7 +12,7 @@ node verify.cjs
 node tests/rounds.cjs
 ```
 
-The first command stages six generated files in `build/generated/` and compares them byte for byte with `dist/`. Omit `--check` while editing. Review each difference, copy the intended files into `dist/`, then rerun the checks. Update the script or stylesheet version query in `dist/index.html` and the matching references in `dist/licenses.html` when needed.
+The first command stages seven generated files in `build/generated/` and compares them byte for byte with `dist/`. Omit `--check` while editing. Review each difference, copy the intended files into `dist/`, then rerun the checks. Update the script or stylesheet version query in `dist/index.html` and the matching references in `dist/licenses.html` when needed.
 
 Optional UI tests use jsdom and local fixtures to simulate mobile and desktop interactions under the Pages path. They cover collection switches, hints, map controls, wrong guesses, keyboard selection, saved games and the Pacific clock. For visual checks, also use a real browser.
 
@@ -25,6 +25,7 @@ sh tests/ui/run.sh
 
 | Output under dist | Inputs and generator |
 | --- | --- |
+| fieldmark/birds.js | [Complete guide catalog](data/fieldmark.json) and [catalog generator](scripts/build.cjs) |
 | birds.js | [California checklist](data/california.json) and [roster filter](scripts/build.cjs) |
 | emeryville.js | [Collection definition](scripts/emeryville.json), [counts](data/emeryville-counts.json) and [Fieldmark records](data/fieldmark.json) |
 | fieldmark.json, emeryville-guide.json | [Guide builder](scripts/build-fieldmark.cjs), Fieldmark notes and [Practice lessons](scripts/practice/) |
@@ -33,6 +34,12 @@ sh tests/ui/run.sh
 | seasonal/*.svg, worldwide.js, world.svg, boundaries.svg | [Range renderer](scripts/maps/render.py) and [map inputs](data/maps/) |
 
 The older `dist/ranges/` files are historical. The game uses `dist/seasonal/`. The artwork, fonts, interface and license page are maintained separately from these generators.
+
+## Fieldmark
+
+The original guide was imported from Fieldmark v6 (source commit `4c331ea41e595e5f5649a888ea9207077e30af9a`). Edit the interface in `dist/fieldmark/`. Both applications use the fonts in `dist/fonts/` and the WebP files in `dist/photos/`. Keep URLs relative to the appropriate app directory. A profile URL ends in `fieldmark/#bird/<taxon ID>`. Search, grouping, browse and deep-link tests are in `tests/ui/fieldmark.cjs`.
+
+The full 696-species catalog lives in `data/fieldmark.json`. Its photo choices are independent of the game's clues. For changes to species notes or measurements, also check the regenerated Practice guides. Preserve every local photo that either app references.
 
 ## Editing photos
 
@@ -67,7 +74,7 @@ python scripts/collections/refresh.py california --cache build/ca-new --fetch
 python scripts/collections/refresh.py emeryville --cache build/shore-new --fetch
 ```
 
-Fieldmark's `i` field is a stable index used by the handwritten comparison rules. Preserve the order of `data/fieldmark.json`. Edit species notes and sizes there. Edit taxon descriptions in `taxon-notes.js`, field distinctions in `compare.js` and `groups.js`, and the large hint categories in `field-groups.cjs`. The guide builder merges by taxon ID, preserving Baybird's own family assignments. For birds outside the game, some assets are absent and must be sourced before adding them.
+Fieldmark's `i` field is a stable index used by the handwritten comparison rules. Preserve the order of `data/fieldmark.json`. Edit species notes and sizes there. Edit taxon descriptions in `taxon-notes.js`, field distinctions in `compare.js` and `groups.js`, and the large hint categories in `field-groups.cjs`. The guide builder merges by taxon ID, preserving Baybird's own family assignments. When adding birds to the game, review their guide photos and supply the extra clues, review decisions and seasonal map data separately.
 
 ## Seasonal range maps
 
