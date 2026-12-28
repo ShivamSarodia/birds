@@ -39,6 +39,8 @@ The older `dist/ranges/` files are historical. The game uses `dist/seasonal/`. T
 
 The original guide was imported from Fieldmark v6 (source commit `4c331ea41e595e5f5649a888ea9207077e30af9a`). Edit the interface in `dist/fieldmark/`. Both applications use the fonts in `dist/fonts/` and the WebP files in `dist/photos/`. Keep URLs relative to the appropriate app directory. A profile URL ends in `fieldmark/#bird/<taxon ID>`. Search, grouping, browse and deep-link tests are in `tests/ui/fieldmark.cjs`.
 
+List view starts at `#orders`. Each `#order/Passeriformes` page leads to family pages such as `#family/Vireonidae`. Grid view is available at `#grid`. In `dist/fieldmark/app.js`, `exampleChoices` lists the preferred checklist indices for each group. The first three examples appear on phones and a fourth fits on wider screens. The `examplePhotos` values select alternative photos by zero-based index in the species record.
+
 The full 696-species catalog lives in `data/fieldmark.json`. Its photo choices are independent of the game's clues. For changes to species notes or measurements, also check the regenerated Practice guides. Preserve every local photo that either app references.
 
 ## Editing photos

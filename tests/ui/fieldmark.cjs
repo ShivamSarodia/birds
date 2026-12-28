@@ -43,13 +43,58 @@ function verify(rank,items){
 assert.equal(w.location.hash,'');
 const clean=()=>assert.equal(all('#compare,#comparison,#tray,.plus,[data-act=groups],[data-act=toggle],[data-act=selectAll],.taxonAdd,[data-act=compare],#detailActions').length,0);
 clean();act('about');assert(!$('#modal').textContent.includes('Comparing birds'));act('close');
+function verifyBranches(rank,items){
+ const keys=[...new Set(items.map(b=>b[rank]))].sort((a,b)=>a.localeCompare(b));
+ assert.deepEqual(all('.branch').map(a=>a.dataset.key),keys);
+ assert.equal(all('.cardMain').length,0);
+ for(const row of all('.branch')){
+  const key=row.dataset.key;
+  const group=items.filter(b=>b[rank]===key);
+  const ids=Array.from(row.querySelectorAll('.sample img'),img=>{
+   const b=birds[+img.dataset.bird];
+   assert(group.includes(b));
+   assert.equal(img.nextElementSibling.textContent,b.name);
+   return b.i;
+  });
+  assert.equal(new Set(ids).size,Math.min(4,group.length));
+  assert(!row.textContent.includes('undefined'));
+  assert.equal(row.getAttribute('href'),'#'+rank+'/'+key);
+ }
+}
+const enter=key=>click('.branch[data-key="'+key+'"]');
+assert($('#group').hidden && $('#filters').hidden);
+verifyBranches('order',birds);
+for(const order of new Set(birds.map(b=>b.order))){
+ enter(order);
+ const subset=birds.filter(b=>b.order===order);
+ verifyBranches('family',subset);
+ for(const family of new Set(subset.map(b=>b.family))){
+  enter(family);
+  const members=subset.filter(b=>b.family===family).sort((a,b)=>a.name.localeCompare(b.name));
+  assert.equal(w.location.hash,'#family/'+family);
+  assert.deepEqual(all('.list .cardMain').map(el=>+el.dataset.i),Array.from(members,b=>b.i));
+  click('#trail a[href="#order/'+order+'"]');
+ }
+ click('#trail a[href="#orders"]');
+}
+type('#query','Hutton');
+verifyBranches('order',birds.filter(b=>b.name.includes('Hutton')));
+enter('Passeriformes');
+assert.equal(all('.branch').length,1);
+enter('Vireonidae');
+assert.equal(all('.cardMain').length,12);
+act('detail');assert($('#modal').open);act('close');
+act('grid');act('list');assert.equal(w.location.hash,'#family/Vireonidae');
+click('#trail a[href="#orders"]');
+console.log('PASS order and family examples, all 696 species across 79 families, search, breadcrumbs and list navigation.');
+act('grid');
 assert.equal($('#group').getAttribute('aria-pressed'),'false');
 act('group');assert.equal(w.localStorage.getItem('fieldmark.group'),'true');
 verify('order',birds);assert.equal(all('.taxon').length,23);
 clean();act('fold');assert.equal(all('.taxon[open]').length,0);
 act('fold');assert.equal(all('.taxon[open]').length,23);
 click('.taxon summary');assert.equal(all('.taxon[open]').length,22);
-act('list');assert.equal(all('.taxon[open]').length,22);assert.equal(all('.list .cardMain').length,696);
+act('list');verifyBranches('order',birds);act('grid');verify('order',birds);
 click('.filter[data-key="order"]');click('[data-value="Passeriformes"]');
 verify('family',birds.filter(b=>b.order==='Passeriformes'));
 click('.filter[data-key="family"]');click('[data-value="Fringillidae"]');

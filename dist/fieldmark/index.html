@@ -8,8 +8,8 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
 <link rel="preload" as="image" href="coast.webp">
-<link rel="stylesheet" href="style.css?v=6">
-<script defer src="birds.js"></script><script defer src="app.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="birds.js"></script><script defer src="app.js?v=7"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,12 +21,13 @@
   <div class="painting"></div>
   <div class="wrap intro">
    <h1>Birds of California</h1>
-   <p>Explore photos and field marks for 696 species.</p>
+   <p>Explore 696 species by order and family.</p>
    <label class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="Search by common or scientific name" placeholder="Search by common or scientific name" autocomplete="off" autocorrect="off" spellcheck="false"><kbd>/</kbd></label>
   </div>
  </div>
  <div class="wrap">
-   <div class="toolbar">
+   <div class="toolbar" tabindex="-1">
+    <nav id="trail" aria-label="Taxonomy"></nav>
     <section id="filters" aria-label="Taxonomy filters"></section>
     <div class="arrange">
      <span id="total" aria-live="polite"></span>
@@ -34,6 +35,7 @@
      <div class="switch"><button data-act="grid" aria-label="Grid view" title="Grid view"><i data-icon="grid"></i></button><button data-act="list" aria-label="List view" title="List view"><i data-icon="list"></i></button></div>
     </div>
    </div>
+   <div id="levelName" hidden></div>
    <div id="applied"></div>
    <div id="collection"></div>
    <div class="more" id="more"></div>

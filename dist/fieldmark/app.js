@@ -19,7 +19,7 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']
 const modal=$('#modal'),query=$('#query');
 const labels={order:'Order',family:'Family',genus:'Genus'};
 const emptyFilters={order:'',family:'',genus:''};
-let filters={...emptyFilters},layout='grid',limit=36,results=[];
+let filters={...emptyFilters},layout='list',limit=36,results=[];
 let activeBird,photoIndex=0;
 const byID=new Map(birds.map(b=>[b.id,b]));
 const featured=[54,104,461,685,360,381,13,338,458,575,614,526,444,446,450,494,317,318,319,320,346,347,565,566];
@@ -46,17 +46,20 @@ function findBirds(){
   const s=[common,aliases,tax].join(' ');
   return terms.every(t=>s.includes(t)||t.endsWith('s')&&s.includes(t.slice(0,-1)))?3:4;
  };
- return sorted.filter(b=>fits(b)&&ranks(b)<4).sort((a,b)=>ranks(a)-ranks(b));
+ const matches=sorted.filter(b=>fits(b)&&ranks(b)<4).sort((a,b)=>ranks(a)-ranks(b));
+ // Broad order descriptions should never add unrelated families to a species search.
+ if(matches.length||layout==='grid')return matches;
+ return sorted.filter(b=>fits(b)&&normalize(orderNames[b.order]).includes(q));
 }
 function filterButtons(){
  $('#filters').innerHTML=Object.keys(labels).map(k=>`<button class="filter ${filters[k]?'on':''}" data-act="pick" data-key="${k}" aria-haspopup="dialog" aria-label="${labels[k]} filter, ${esc(filters[k]||'all')}"><span>${esc(filters[k]||'All '+plural[k])}</span>${icon('down')}</button>`).join('');
 }
 function card(b){
- return `<article class="card"><button class="cardMain" data-act="detail" data-i="${b.i}" aria-label="View ${esc(b.name)}">${img(b)}<span class="cardText">${name(b)}</span>${layout==='list'?'<span class="extra">'+esc(b.notes[0])+'</span>':''}</button></article>`;
+ return `<article class="card"><button class="cardMain" data-act="detail" data-i="${b.i}" aria-label="View ${esc(b.name)}">${img(b,layout==='list'?examplePhotos[b.i]:0)}<span class="cardText">${name(b)}</span>${layout==='list'?'<span class="extra">'+esc(b.notes[0])+'</span>':''}</button></article>`;
 }
 function describeFilters(){
- const filtered=!!query.value||Object.values(filters).some(Boolean);
- $('#applied').innerHTML=filtered?`<button data-act="reset" class="link">${icon('close')}Clear filters</button>`:'';
+ const filtered=!!query.value||(layout==='grid'&&Object.values(filters).some(Boolean));
+ $('#applied').innerHTML=filtered?`<button data-act="reset" class="link">${icon('close')}${layout==='list'?'Clear search':'Clear filters'}</button>`:'';
 }
 // The rank is a property of the entire search result, independent of pagination.
 function differingRank(list){
@@ -74,6 +77,89 @@ const orderNames={
  Piciformes:'Woodpeckers',Podicipediformes:'Grebes',Procellariiformes:'Albatrosses, shearwaters and petrels',
  Psittaciformes:'Parrots',Strigiformes:'Owls',Suliformes:'Cormorants, boobies, frigatebirds and allies'
 };
+// The guide uses stable checklist indices for hand-picked examples. Pick across
+// families for orders and across different field marks within larger families.
+const exampleChoices={
+ Accipitriformes:[360,342,350,343], Apodiformes:[104,98,108,96],
+ Charadriiformes:[123,242,211,147], Galliformes:[54,56,62,60],
+ Gruiformes:[113,119,115,118], Passeriformes:[461,565,668,437],
+ Pelecaniformes:[326,338,323,332], Procellariiformes:[267,299,276,282],
+ Strigiformes:[366,363,370,365], Suliformes:[319,312,308,316],
+ Anatidae:[23,9,45,13], Phasianidae:[56,60,62,63],
+ Podicipedidae:[65,69,68,70], Columbidae:[75,80,76,79],
+ Cuculidae:[82,84,81,83], Caprimulgidae:[88,86,92,87],
+ Apodidae:[98,96,93,95], Trochilidae:[104,108,105,103],
+ Rallidae:[119,118,115,117], Charadriidae:[131,127,139,133],
+ Scolopacidae:[144,164,182,147], Alcidae:[195,211,209,197],
+ Laridae:[242,221,225,239], Gaviidae:[259,256,258,260],
+ Diomedeidae:[267,266,269,261], Hydrobatidae:[276,279,271,281],
+ Procellariidae:[299,282,305,301], Sulidae:[312,315,314,311],
+ Ardeidae:[338,332,334,335], Accipitridae:[360,350,347,343],
+ Strigidae:[366,370,365,374], Picidae:[381,393,389,386],
+ Falconidae:[398,401,396,399], Psittacidae:[407,403,405,406],
+ Tyrannidae:[437,439,418,411], Vireonidae:[444,450,442,446],
+ Corvidae:[461,466,458,465], Paridae:[472,471,470,469],
+ Hirundinidae:[482,478,483,479], Phylloscopidae:[488,487,486,489],
+ Troglodytidae:[508,514,506,512], Mimidae:[523,519,522,520],
+ Turdidae:[526,537,532,527], Muscicapidae:[542,539,546,544],
+ Motacillidae:[557,553,555,554], Fringillidae:[565,573,575,566],
+ Calcariidae:[576,580,577,579], Passerellidae:[596,611,595,607],
+ Icteridae:[627,632,622,634], Parulidae:[668,644,673,652],
+ Cardinalidae:[689,685,691,690]
+};
+// Use alternate guide photos where the cover is a nest, a distant flock,
+// or a less recognizable plumage. Each value indexes the species' own photos.
+const examplePhotos={
+ 9:2,23:2,45:3,53:1,65:2,80:1,82:2,92:1,93:2,98:2,113:1,115:1,119:3,
+ 127:3,139:2,239:3,242:1,260:2,279:3,281:1,299:2,301:3,305:3,312:1,
+ 319:1,320:3,332:1,338:2,339:1,342:1,350:2,363:3,366:1,398:1,403:1,
+ 406:2,407:1,439:2,474:3,483:3,499:2,505:1,512:2,524:1,537:2,549:1,
+ 555:2,565:3,575:1,582:3,607:2,627:3,634:2
+};
+function examples(key,items){
+ const ids=exampleChoices[key]||exampleChoices[items[0].family]||[];
+ const preferred=ids.map(i=>birds[i]).filter(b=>items.includes(b));
+ return [...new Set([...preferred,...items])].slice(0,4);
+}
+const numberOf=(n,rank)=>n+' '+(n===1?rank:plural[rank]);
+function branchRow(rank,key,items){
+ const isOrder=rank==='order';
+ const common=isOrder?orderNames[key]:items[0].group;
+ const familyCount=new Set(items.map(b=>b.family)).size;
+ const info=isOrder?numberOf(familyCount,'family')+' · '+count(items.length):count(items.length);
+ const samples=examples(key,items);
+ return `<a href="#${rank}/${esc(key)}" class="branch" data-act="branch" data-key="${esc(key)}">
+   <span class="branchTitle"><strong>${esc(key)}</strong><span>${esc(common)}</span><small>${info}</small></span>
+   <span class="samples">${samples.map(b=>`<span class="sample">${img(b,examplePhotos[b.i])}<span>${esc(b.name)}</span></span>`).join('')}</span>
+   ${icon('right')}
+  </a>`;
+}
+function renderHierarchy(){
+ const {order,family}=filters;
+ const rank=!order?'order':!family?'family':'';
+ const trail=[['#orders','All orders']];
+ if(order)trail.push(['#order/'+order,order]);
+ if(family)trail.push(['#family/'+family,family]);
+ $('#trail').innerHTML=trail.map(([href,label],i)=>i===trail.length-1
+    ?`<strong aria-current="page">${i?esc(label):'Orders'}</strong>`
+    :`<a data-act="branch" href="${href}">${esc(label)}</a>${icon('right')}`).join('');
+ const sections=new Map();
+ if(rank)for(const b of results){
+  if(!sections.has(b[rank]))sections.set(b[rank],[]);
+  sections.get(b[rank]).push(b);
+ }
+ $('#total').textContent=(rank?numberOf(sections.size,rank)+' · ':'')+count(results.length);
+ const collection=$('#collection');
+ collection.className=rank?'branches':'list';
+ const rows=rank?[...sections].sort(([a],[b])=>a.localeCompare(b)).map(([k,items])=>branchRow(rank,k,items))
+   :results.map(card);
+ const description=family?birds.find(b=>b.family===family).group:orderNames[order];
+ $('#levelName').textContent=description||'';
+ $('#levelName').hidden=!description;
+ collection.innerHTML=rows.join('')||'<div class="empty"><h2>No birds found</h2><p>Try another name within this group.</p><button class="outline" data-act="reset">Clear search</button></div>';
+ $('#more').replaceChildren();
+}
+
 let grouped=false;
 try{grouped=localStorage.getItem('fieldmark.group')==='true'}catch{}
 let groups=new Map();
@@ -139,6 +225,13 @@ function renderResults(keep=false){
  describeFilters();
  $('#total').textContent=count(results.length);
  for(const type of ['grid','list'])$('[data-act="'+type+'"]').setAttribute('aria-pressed',layout===type);
+ const list=layout==='list';
+ $('.toolbar').classList.toggle('hierarchy',list);
+ $('#trail').hidden=!list;
+ $('#filters').hidden=list;
+ $('#group').hidden=list;
+ $('#levelName').hidden=true;
+ if(list){renderHierarchy();return}
  const rank=differingRank(results);
  updateGroupButton(rank);
  if(grouped&&rank){
@@ -226,27 +319,56 @@ function detail(b,position=0){
 }
 function about(){
  openModal('aboutModal',`<h2 id="modalTitle">About Fieldmark</h2><p>Explore the 696 species on California’s October 2026 checklist. It includes established introductions and rare visitors. Some birds have only a handful of state records.</p>
- <h3>Grouping birds</h3><p>Turn on grouping to organize all matches by order. If every bird shares an order, the guide groups by family, then by genus. Birds in the same genus stay together in one list. Tap a group heading to fold or reopen it.</p>
+ <h3>Browsing birds</h3><p>In list view, choose an order and then a family to see its species. Select a name in the path above the list to go back.</p>
+ <p>In grid view, turn on grouping to organize all matches by order. If every bird shares an order, the guide groups by family, then by genus. Birds in the same genus stay together in one list. Tap a group heading to fold or reopen it.</p>
  <p>Use several clues together. Age, sex, season, wear and lighting can all change what you see. Field notes describe tendencies, and some birds can’t be separated from a photo alone.</p>
  <p><a href="licenses.html" target="_blank" rel="noopener">Licenses</a></p>`);
 }
+// List navigation has one level per URL. Never infer a selection just because
+// one result remains. Grid filters stay separate from the current list path.
+let gridFilters={...emptyFilters},listHash='#orders';
 function route(){
  if(modal.open)modal.close();
- if(location.hash.startsWith('#compare'))history.replaceState(null,'',location.pathname+location.search);
- // Baybird and Fieldmark use the same numeric taxon IDs.
- const match=location.hash.match(/^#bird\/(\d+)$/);
- if(match){
-  const bird=byID.get(Number(match[1]));
-  if(bird)detail(bird);
-  else history.replaceState(null,'',location.pathname+location.search);
- }
+ const hash=location.hash;
+ const match=hash.match(/^#bird\/(\d+)$/);
+ const bird=match&&byID.get(Number(match[1]));
+ const branch=hash.match(/^#(family|order)\/([A-Za-z]+)$/);
+ const selected=bird||(branch&&birds.find(b=>b[branch[1]]===branch[2]));
+ if(layout==='grid')gridFilters=filters;
+ layout=hash==='#grid'?'grid':'list';
+ if(layout==='list'){
+  filters={...emptyFilters};
+  if(selected){
+   filters.order=selected.order;
+   if(bird||branch[1]==='family')filters.family=selected.family;
+  }
+  listHash=filters.family?'#family/'+filters.family:filters.order?'#order/'+filters.order:'#orders';
+  if(hash&&!selected&&hash!=='#orders')history.replaceState(null,'',location.pathname+location.search);
+ }else filters=gridFilters;
+ query.value=history.state?.search||'';
+ filterButtons();
+ renderResults();
+ if(bird)detail(bird);
+}
+function navigate(hash,search=''){
+ history.replaceState({search:query.value},'',location.href);
+ history.pushState({search},'',hash);
+ route();
+ const toolbar=$('.toolbar');
+ toolbar.focus({preventScroll:true});
+ if(toolbar.parentElement.getBoundingClientRect().top<0)toolbar.parentElement.scrollIntoView({block:'start'});
 }
 modal.addEventListener('close',()=>{
  if(!modal.open && location.hash.startsWith('#bird/')){
-  history.replaceState(null,'',location.pathname+location.search);
+  history.replaceState(null,'',listHash);
  }
 });
 function reset(k,b){
+ if(layout==='list'){
+  if(k)navigate(k==='order'?'#order/'+b.order:'#family/'+b.family,k==='genus'?b.genus:'');
+  else {query.value='';renderResults()}
+  return;
+ }
  filters={...emptyFilters};
  if(k)filters[k]=b[k];
  query.value='';
@@ -264,7 +386,16 @@ document.addEventListener('click',event=>{
  case 'narrow':modal.close();reset(key,birds[i]);break;
  case 'choose':filters[key]=value;modal.close();filterButtons();renderResults();break;
  case 'reset':reset();break;
- case 'grid':case 'list':layout=act;renderResults(true);break;
+ case 'branch':{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const destination=e.getAttribute('href');
+  navigate(destination,destination.startsWith('#order/')&&!filters.order?query.value:'');
+  break;
+ }
+ case 'grid':case 'list':
+  if(layout!==act)navigate(act==='grid'?'#grid':listHash,query.value);
+  break;
  case 'group':
   grouped=!grouped;
   try{localStorage.setItem('fieldmark.group',String(grouped))}catch{}
@@ -288,6 +419,9 @@ document.addEventListener('error',e=>{
  if(node.tagName!=='IMG'||node.dataset.bird===undefined)return;
  const b=birds[node.dataset.bird];
  if(node.src.includes('/large.')){node.src=node.src.replace('/large.','/medium.');return}
+ if(node.closest('.branches,.list')&&node.src!==new URL(imageSrc(b.photos[0]),document.baseURI).href){
+  node.src=imageSrc(b.photos[0]);return;
+ }
  if(node.closest('#viewer')&&photoIndex!==0){
   photoIndex=0;picture();$('#photoStatus').textContent='Photo unavailable. Showing the first photo.';return;
  }
@@ -306,6 +440,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!modal.open&&document.activeElement!==query&&!e.ctrlKey&&!e.metaKey){e.preventDefault();query.focus()}
 });
 query.oninput=()=>renderResults();
-query.onkeydown=e=>{if(e.key==='Enter'){query.blur();$('.toolbar').scrollIntoView({block:'start'})}};
+query.onkeydown=e=>{if(e.key==='Enter'){query.blur();$('.toolbar').parentElement.scrollIntoView({block:'start'})}};
 window.addEventListener('popstate',route);
-filterButtons();renderResults();route();
+route();
