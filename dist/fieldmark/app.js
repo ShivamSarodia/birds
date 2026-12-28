@@ -28,7 +28,17 @@ function sizeBadge(b){
  const label='Approximate adult length, bill to tail: '+inches+' inches';
  return `<span class="sizeBadge" title="${label}" aria-label="${label}"><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}" style="height:${2+n*1.7}px"></i>`).join('')}</span>${inches}″</span>`;
 }
+const paintings=new Map();
+function sheet(src,ids){
+ ids.forEach((id,index)=>paintings.set(id,{src,index}));
+}
+sheet('vireos.png',[17375,17382,17402,17362]);
 function illustration(b){
+ const painting=paintings.get(b.id);
+ if(painting){
+  const {src,index}=painting;
+  return `<span class="plate painted"><span class="sheet"><img src="${src}" style="--x:${-50*(index%2)}%;--y:${-50*Math.floor(index/2)}%" data-bird="${b.i}" alt="${esc(b.name)} illustration" loading="lazy"></span>${sizeBadge(b)}</span>`;
+ }
  return `<span class="plate"><img src="${plates.src(b)}" data-bird="${b.i}" alt="${esc(b.name)} illustration" loading="lazy">${sizeBadge(b)}</span>`;
 }
 const name=b=>`<span class="speciesName">${esc(b.name)}</span><span class="latin">${esc(b.latin)}</span>`;

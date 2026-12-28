@@ -194,3 +194,9 @@ dt,dd{margin:0}
  .sample .sizeBadge{font-size:10px}
  .branch{padding:12px}
 }
+
+.plate.painted{display:grid;place-items:center;container-type:size;background:white}
+.sheet{overflow:hidden;width:min(98cqw,94cqh);aspect-ratio:1}
+.plate .sheet img{width:200%;height:auto;display:block;transform:translate(var(--x),var(--y));padding:0}
+.painted .sizeBadge{background:#edf2eb}
+.list .painted,.sample .painted{padding-bottom:13px}

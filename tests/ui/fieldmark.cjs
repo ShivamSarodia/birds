@@ -52,9 +52,9 @@ function verifyBranches(rank,items){
   const ids=Array.from(row.querySelectorAll('.sample img'),img=>{
    const b=birds[+img.dataset.bird];
    assert(group.includes(b));
-   assert.equal(img.parentElement.nextElementSibling.textContent,b.name);
-   assert(img.src.startsWith('blob:'));
-   assert(img.nextElementSibling.classList.contains('sizeBadge'));
+   assert.equal(img.closest('.plate').nextElementSibling.textContent,b.name);
+   assert(img.src.startsWith('blob:')||img.src.endsWith('vireos.png'));
+   assert(img.closest('.plate').querySelector('.sizeBadge'));
    return b.i;
   });
   assert.equal(new Set(ids).size,Math.min(4,group.length));
@@ -90,7 +90,9 @@ assert.equal(all('.cardMain').length,1);
 act('detail');clean();
 assert(!$('#species').hidden && $('#catalog').hidden);
 assert(w.location.hash.startsWith('#bird/'));
-assert($('#viewer .plate img').src.startsWith('blob:'));
+assert($('#viewer .painted img').src.endsWith('vireos.png'));
+assert.equal($('#viewer .painted img').style.getPropertyValue('--x'),'0%');
+assert.equal($('#viewer .painted img').style.getPropertyValue('--y'),'0%');
 assert.equal($('#viewer .sizeBadge i').parentNode.children.length,5);
 act('photos');
 assert($('.profile .cue'));
