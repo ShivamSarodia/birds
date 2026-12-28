@@ -12,7 +12,7 @@ const paths={
 const icon=id=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[id]}"/></svg>`;
 all('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon));
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const modal=$('#modal'),query=$('#query');
+const page=$('#species'),query=$('#query');
 const labels={order:'Order',family:'Family',genus:'Genus'};
 let order='',family='';
 let activeBird,photoIndex=0;
@@ -21,7 +21,16 @@ const featured=[54,104,461,685,360,381,13,338,458,575,614,526,444,446,450,494,31
 const sorted=birds.slice().sort((a,b)=>a.name.localeCompare(b.name));
 const initial=featured.map(i=>birds[i]).concat(sorted.filter(b=>!featured.includes(b.i)));
 const imageSrc=p=>p[3]||'../photos/'+p[0]+'.webp';
-const img=(b,j=0,cls='photo',lazy=true)=>`<img class="${cls}" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}" ${lazy?'loading="lazy"':''} decoding="async">`;
+const img=(b,j)=>`<img class="photo" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}">`;
+function sizeBadge(b){
+ const inches=plates.length(b);
+ const level=1+[4,7,12,22].filter(n=>inches>n).length;
+ const label='Approximate adult length, bill to tail: '+inches+' inches';
+ return `<span class="sizeBadge" title="${label}" aria-label="${label}"><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}" style="height:${2+n*1.7}px"></i>`).join('')}</span>${inches}″</span>`;
+}
+function illustration(b){
+ return `<span class="plate"><img src="${plates.src(b)}" data-bird="${b.i}" alt="${esc(b.name)} illustration" loading="lazy">${sizeBadge(b)}</span>`;
+}
 const name=b=>`<span class="speciesName">${esc(b.name)}</span><span class="latin">${esc(b.latin)}</span>`;
 const count=n=>n.toLocaleString('en-US')+' species';
 const searchData=birds.map(b=>[normalize(b.name),normalize([b.latin,...b.other].join(' ')),normalize([b.order,b.family,b.group,b.genus].join(' '))]);
@@ -44,7 +53,7 @@ function findBirds(){
  return within.filter(b=>normalize(orderNames[b.order]).includes(q));
 }
 function card(b){
- return `<article class="card"><button class="cardMain" data-act="detail" data-i="${b.i}" aria-label="View ${esc(b.name)}">${img(b,examplePhotos[b.i])}<span class="cardText">${name(b)}</span><span class="extra">${esc(b.notes[0])}</span></button></article>`;
+ return `<article class="card"><button class="cardMain" data-act="detail" data-i="${b.i}" aria-label="View ${esc(b.name)}">${illustration(b)}<span class="cardText">${name(b)}</span><span class="extra">${esc(b.notes[0])}</span></button></article>`;
 }
 const orderNames={
  Accipitriformes:'Hawks, eagles, kites and ospreys',Anseriformes:'Ducks, geese and swans',
@@ -88,15 +97,6 @@ const exampleChoices={
  Icteridae:[627,632,622,634], Parulidae:[668,644,673,652],
  Cardinalidae:[689,685,691,690]
 };
-// Use alternate guide photos where the cover is a nest, a distant flock,
-// or a less recognizable plumage. Each value indexes the species' own photos.
-const examplePhotos={
- 9:2,23:2,45:3,53:1,65:2,80:1,82:2,92:1,93:2,98:2,113:1,115:1,119:3,
- 127:3,139:2,239:3,242:1,260:2,279:3,281:1,299:2,301:3,305:3,312:1,
- 319:1,320:3,332:1,338:2,339:1,342:1,350:2,363:3,366:1,398:1,403:1,
- 406:2,407:1,439:2,474:3,483:3,499:2,505:1,512:2,524:1,537:2,549:1,
- 555:2,565:3,575:1,582:3,607:2,627:3,634:2
-};
 function examples(key,items){
  const ids=exampleChoices[key]||exampleChoices[items[0].family]||[];
  const preferred=ids.map(i=>birds[i]).filter(b=>items.includes(b));
@@ -108,7 +108,7 @@ function branchRow(rank,key,items){
  const samples=examples(key,items);
  return `<a href="#${rank}/${esc(key)}" class="branch" data-act="branch" data-key="${esc(key)}">
    <span class="branchTitle"><strong>${esc(key)}</strong><span>${esc(common)}</span></span>
-   <span class="samples">${samples.map(b=>`<span class="sample">${img(b,examplePhotos[b.i])}<span>${esc(b.name)}</span></span>`).join('')}</span>
+   <span class="samples">${samples.map(b=>`<span class="sample">${illustration(b)}<span>${esc(b.name)}</span></span>`).join('')}</span>
    ${icon('right')}
   </a>`;
 }
@@ -137,71 +137,106 @@ function renderResults(){
  collection.innerHTML=rows.join('')||'<div class="empty"><h2>No matches</h2><button class="outline" data-act="reset">Clear search</button></div>';
 }
 
-function openModal(cls,content){
- modal.className=cls;
- modal.innerHTML=`<button class="round close" data-act="close" aria-label="Close">${icon('close')}</button>`+content;
- if(!modal.open)modal.showModal();
- modal.scrollTop=0;
-}
+let showPhotos=false;
 function picture(){
- const b=activeBird;
- $('#viewer').innerHTML=`<button data-act="expand" class="largePhoto" aria-label="Toggle full photo">${img(b,photoIndex,'photo',false)}${icon('expand')}</button><button data-act="prev" class="round prev" aria-label="Previous photo">${icon('left')}</button><button data-act="next" class="round next" aria-label="Next photo">${icon('right')}</button><span class="num">${photoIndex+1} / 4</span>`;
+ const b=activeBird,viewer=$('#viewer');
+ for(const button of all('.modes button'))button.setAttribute('aria-pressed',String((button.dataset.act==='photos')===showPhotos));
+ viewer.classList.toggle('photos',showPhotos);
+ const media=showPhotos?img(b,photoIndex)+sizeBadge(b):illustration(b);
+ const step=showPhotos?`<button data-act="prev" class="round prev" aria-label="Previous photo">${icon('left')}</button><button data-act="next" class="round next" aria-label="Next photo">${icon('right')}</button><span class="num" aria-live="polite">${photoIndex+1} / ${b.photos.length}</span>`:'';
+ viewer.innerHTML=`<button data-act="expand" class="largePhoto" aria-label="Toggle full image" aria-pressed="${page.classList.contains('big')}">${media}</button>${step}`;
  $('#photoStatus').textContent='';
  let start;
- $('#viewer').ontouchstart=e=>{start=e.touches[0].clientX};
- $('#viewer').ontouchend=e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45)cycle(d<0?1:-1)};
+ viewer.ontouchstart=e=>{start=e.touches[0]};
+ viewer.ontouchend=e=>{
+  if(!start||!showPhotos)return;
+  const d=e.changedTouches[0].clientX-start.clientX;
+  if(Math.abs(d)>45&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-start.clientY))cycle(d<0?1:-1);
+ };
 }
-function cycle(delta){photoIndex=(photoIndex+delta+4)%4;picture()}
+function cycle(delta){
+ if(!showPhotos)return;
+ const n=activeBird.photos.length;
+ photoIndex=(photoIndex+delta+n)%n;
+ const action=document.activeElement?.dataset.act;
+ picture();
+ if(['prev','next'].includes(action))$('#viewer [data-act="'+action+'"]').focus({preventScroll:true});
+}
+const siteTitle=document.title;
 const metrics=['Body mass','Bill length','Tail length','Folded wing'];
 const measure=(b,k)=>b.size?b.size[k]+(k?' mm':' g'):'—';
-function detail(b,position=0){
- activeBird=b;photoIndex=position;
- openModal('detail',`<div id="viewer"></div><div role="status" id="photoStatus"></div>
- <div class="profile"><h2 id="modalTitle">${esc(b.name)}</h2><span class="latin">${esc(b.latin)}</span>
+function detail(b){
+ activeBird=b;photoIndex=0;showPhotos=false;
+ document.title=b.name+' · Fieldmark';
+ page.className='';
+ page.innerHTML=`<div class="detailBar">
+ <button data-act="close" aria-label="Back to ${esc(b.family)}">${icon('left')}</button>
+ <div class="modes" role="group" aria-label="View"><button data-act="art">Illustration</button><button data-act="photos">Photos</button></div>
+ <button data-act="expand" aria-label="Expand image">${icon('expand')}</button>
+ </div>
+ <div class="spread"><div class="media"><div id="viewer"></div><div role="status" id="photoStatus"></div></div>
+ <div class="profile"><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><span class="latin">${esc(b.latin)}</span>
  <div class="chips">${Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('')}</div>
  <div class="cue">${icon('eye')}<strong>${esc(b.notes[0])}</strong></div>
  ${['Head & bill','Body & wings','Behavior & voice','ID tips'].map((title,k)=>`<section><h4>${title}</h4><p>${esc(b.notes[k+1])}</p></section>`).join('')}
- ${b.size?`<section><h4>Average measurements</h4><dl>${metrics.map((title,k)=>`<div><dt>${title}</dt><dd>${measure(b,k)}</dd></div>`).join('')}</dl></section>`:''}
- </div>`);
+ <section><h4>Measurements</h4><dl><div><dt>Bill to tail</dt><dd>≈ ${plates.length(b)} in</dd></div>${b.size?metrics.map((title,k)=>`<div><dt>${title}</dt><dd>${measure(b,k)}</dd></div>`).join(''):''}</dl></section>
+ </div></div>`;
  picture();
+ window.scrollTo(0,0);
+ $('#birdName').focus({preventScroll:true});
 }
 function route(){
- if(modal.open)modal.close();
  const hash=location.hash;
  const match=hash.match(/^#bird\/(\d+)$/);
  const bird=match&&byID.get(Number(match[1]));
+ for(const el of all('header,#catalog,footer'))el.hidden=!!bird;
+ page.hidden=!bird;
+ if(bird){detail(bird);return}
+ page.replaceChildren();
+ activeBird=null;
+ document.title=siteTitle;
  const branch=hash.match(/^#(family|order)\/([A-Za-z]+)$/);
- const selected=bird||(branch&&birds.find(b=>b[branch[1]]===branch[2]));
+ const selected=branch&&birds.find(b=>b[branch[1]]===branch[2]);
  order=selected?.order||'';
- family=(bird||branch?.[1]==='family') ? selected?.family||'' : '';
+ family=branch?.[1]==='family' ? selected?.family||'' : '';
  if(hash&&!selected&&hash!=='#orders')history.replaceState(null,'',location.pathname+location.search);
  query.value=history.state?.search||'';
  renderResults();
- if(bird)detail(bird);
 }
 function navigate(hash,search=''){
- history.replaceState({search:query.value},'',location.href);
- history.pushState({search},'',hash);
+ if(!activeBird)history.replaceState({search:query.value},'',location.href);
+ history.pushState({search,fromList:hash.startsWith('#bird/')},'',hash);
  route();
+ if(activeBird)return;
  const toolbar=$('.toolbar');
  toolbar.focus({preventScroll:true});
  if(toolbar.parentElement.getBoundingClientRect().top<0)toolbar.parentElement.scrollIntoView({block:'start'});
 }
-modal.addEventListener('close',()=>{
- if(!modal.open && location.hash.startsWith('#bird/')){
-  history.replaceState(null,'','#family/'+family);
- }
-});
+function closePage(){
+ if(history.state?.fromList){history.back();return}
+ history.replaceState(null,'','#family/'+activeBird.family);
+ route();
+ window.scrollTo(0,0);
+}
+function expand(){
+ const big=page.classList.toggle('big');
+ const control=$('.detailBar [data-act="expand"]');
+ control.innerHTML=icon(big?'close':'expand');
+ control.setAttribute('aria-label',big?'Fit image':'Expand image');
+ $('.largePhoto').setAttribute('aria-pressed',String(big));
+ window.scrollTo(0,0);
+}
 document.addEventListener('click',event=>{
  const e=event.target.closest('[data-act]');
  if(!e)return;
  const {act,key}=e.dataset,i=Number(e.dataset.i);
  switch(act){
- case 'detail':detail(birds[i]);break;
- case 'close':modal.close();break;
+ case 'detail':navigate('#bird/'+birds[i].id);break;
+ case 'close':closePage();break;
+ case 'photos':case 'art':
+  showPhotos=act==='photos';picture();window.scrollTo(0,0);break;
  case 'narrow':{
   const b=birds[i];
-  modal.close();
   navigate(key==='order'?'#order/'+b.order:'#family/'+b.family,key==='genus'?b.genus:'');
   break;
  }
@@ -215,7 +250,7 @@ document.addEventListener('click',event=>{
  }
  case 'prev':cycle(-1);break;
  case 'next':cycle(1);break;
- case 'expand':modal.classList.toggle('big');modal.scrollTop=0;break;
+ case 'expand':expand();break;
  }
 });
 document.addEventListener('error',e=>{
@@ -223,25 +258,19 @@ document.addEventListener('error',e=>{
  if(node.tagName!=='IMG'||node.dataset.bird===undefined)return;
  const b=birds[node.dataset.bird];
  if(node.src.includes('/large.')){node.src=node.src.replace('/large.','/medium.');return}
- if(node.closest('.branches,.list')&&node.src!==new URL(imageSrc(b.photos[0]),document.baseURI).href){
-  node.src=imageSrc(b.photos[0]);return;
- }
+ if(!node.matches('.photo'))return;
  if(node.closest('#viewer')&&photoIndex!==0){
   photoIndex=0;picture();$('#photoStatus').textContent='Photo unavailable. Showing the first photo.';return;
  }
  node.alt='Photo unavailable · '+b.name;
 },true);
-modal.addEventListener('click',e=>{
- if(e.target!==modal)return;
- const r=modal.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
-});
 document.addEventListener('keydown',e=>{
- if(modal.open&&modal.classList.contains('detail')){
+ if(activeBird){
+  if(e.key==='Escape'){if(page.classList.contains('big'))expand();else closePage()}
   if(e.key==='ArrowRight')cycle(1);
   if(e.key==='ArrowLeft')cycle(-1);
  }
- if(e.key==='/'&&!modal.open&&document.activeElement!==query&&!e.ctrlKey&&!e.metaKey){e.preventDefault();query.focus()}
+ if(e.key==='/'&&!activeBird&&document.activeElement!==query&&!e.ctrlKey&&!e.metaKey){e.preventDefault();query.focus()}
 });
 query.oninput=()=>renderResults();
 query.onkeydown=e=>{if(e.key==='Enter'){query.blur();$('.toolbar').parentElement.scrollIntoView({block:'start'})}};
