@@ -202,3 +202,46 @@ assert.deepEqual(Array.from(sample.d.querySelectorAll('.cardMain'),el=>+el.datas
  Array.from(birds).filter(b=>artIds.has(b.id)).sort(byGenusThenName).map(b=>b.i));
 assert(!sample.errors.length);
 sample.w.close();
+
+const saved=setup(home+'#orders');
+const getSaved=s=>saved.d.querySelector(s);
+const starAt=key=>getSaved('.star[data-key="'+key+'"]');
+const rankKeys=['#order/Charadriiformes','#family/Charadriidae','#bird/1505663'];
+for(const key of rankKeys){
+ const btn=starAt(key),url=saved.w.location.href;
+ assert.equal(btn.getAttribute('aria-pressed'),'false');
+ btn.click();
+ assert.equal(saved.w.location.href,url);
+ assert.equal(btn.getAttribute('aria-pressed'),'true');
+ if(!key.startsWith('#bird/')){
+  getSaved('.branchTitle[href="'+key+'"]').click();
+  assert.equal(starAt(key).getAttribute('aria-pressed'),'true');
+ }
+}
+getSaved('#favoritesLink').click();
+const savedRows=()=>Array.from(saved.d.querySelectorAll('.favorites .cardMain'),a=>a.hash);
+assert.deepEqual(savedRows(),rankKeys.slice().reverse());
+assert.equal(getSaved('#total').textContent,'3');
+assert(!getSaved('.favorites .star'));
+getSaved('.favorites .cardMain').click();
+assert.equal(getSaved('#birdName').textContent,'Snowy Plover');
+const profileStar=getSaved('.profile .star');
+assert.equal(profileStar.getAttribute('aria-pressed'),'true');
+profileStar.click();
+assert.equal(profileStar.getAttribute('aria-pressed'),'false');
+saved.w.navigate('#favorites');
+assert.deepEqual(savedRows(),[rankKeys[1],rankKeys[0]]);
+saved.w.confirm=()=>false;
+getSaved('#clearFavorites').click();
+assert.equal(savedRows().length,2);
+saved.w.localStorage.setItem('other','keep');
+saved.w.confirm=()=>true;
+getSaved('#clearFavorites').click();
+assert.equal(saved.w.localStorage.getItem('other'),'keep');
+assert(getSaved('#clearFavorites').hidden);
+assert(getSaved('.favorites .empty'));
+saved.w.navigate('#orders');
+assert.equal(starAt(rankKeys[0]).getAttribute('aria-pressed'),'false');
+assert(!saved.errors.length);
+saved.w.close();
+console.log('PASS flat order, family and species favorites, profile toggling, cancel and clear.');
