@@ -18,7 +18,9 @@ let order='',family='',sample=false;
 let activeBird,photoIndex=0;
 const byID=new Map(birds.map(b=>[b.id,b]));
 const featured=[54,104,461,685,360,381,13,338,458,575,614,526,444,446,450,494,317,318,319,320,346,347,565,566];
-const sorted=birds.slice().sort((a,b)=>a.name.localeCompare(b.name));
+const byName=(a,b)=>a.name.localeCompare(b.name);
+const byGenus=(a,b)=>a.genus.localeCompare(b.genus)||byName(a,b);
+const sorted=birds.slice().sort(byName);
 const initial=featured.map(i=>birds[i]).concat(sorted.filter(b=>!featured.includes(b.i)));
 const imageSrc=p=>p[3]||'../photos/'+p[0]+'.webp';
 const img=(b,j)=>`<img class="photo" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}">`;
@@ -40,6 +42,7 @@ function findBirds(){
  const q=normalize(query.value), terms=q.split(' ');
  if(!q&&!order&&!sample)return initial;
  const within=sample?[...guideIds].map(id=>byID.get(id)):sorted.filter(b=>(!order||b.order===order)&&(!family||b.family===family));
+ if(family||sample)within.sort(byGenus);
  if(!q)return within;
  const ranks=b=>{
   const [common,aliases,tax]=searchData[b.i];

@@ -73,6 +73,7 @@ function verifyBranches(rank,items){
   assert.equal(row.getAttribute('href'),'#'+rank+'/'+key);
  }
 }
+const byGenusThenName=(a,b)=>a.genus.localeCompare(b.genus)||a.name.localeCompare(b.name);
 const enter=key=>click('.branch[data-key="'+key+'"]');
 assert.equal(all('.switch,#filters,#group,[data-act=grid],[data-act=list]').length,0);
 assert.equal($('#total').textContent,'696 species');
@@ -83,7 +84,7 @@ for(const order of new Set(birds.map(b=>b.order))){
  verifyBranches('family',subset);
  for(const family of new Set(subset.map(b=>b.family))){
   enter(family);
-  const members=subset.filter(b=>b.family===family).sort((a,b)=>a.name.localeCompare(b.name));
+  const members=subset.filter(b=>b.family===family).sort(byGenusThenName);
   assert.equal(w.location.hash,'#family/'+family);
   assert.deepEqual(all('.list .cardMain').map(el=>+el.dataset.i),Array.from(members,b=>b.i));
   click('#trail a[href="#order/'+order+'"]');
@@ -172,5 +173,7 @@ fallback.w.close();
 const sample=setup(home+'#sibley');
 assert.equal(sample.d.querySelectorAll('.cardMain .art').length,artIds.size);
 assert.equal(sample.d.querySelectorAll('.snapshot').length,0);
+assert.deepEqual(Array.from(sample.d.querySelectorAll('.cardMain'),el=>+el.dataset.i),
+ Array.from(birds).filter(b=>artIds.has(b.id)).sort(byGenusThenName).map(b=>b.i));
 assert(!sample.errors.length);
 sample.w.close();
