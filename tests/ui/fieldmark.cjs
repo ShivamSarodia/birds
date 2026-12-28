@@ -20,17 +20,26 @@ const $=s=>d.querySelector(s),all=s=>Array.from(d.querySelectorAll(s)),act=(a,sc
 const type=(s,t)=>{$(s).value=t;$(s).dispatchEvent(new w.Event('input'))};
 const birds=w.eval('birds');
 const artIds=w.eval('guideIds'),lengths=w.eval('lengths');
-assert.equal(artIds.size,20);
+const art=w.eval('guideArt');
+assert.equal(artIds.size,630);
+const views=Object.values(art).flat();
+assert.equal(views.length,3761);
+for(const v of views){
+ assert([true,false,null].includes(v.breeding));
+ assert([null,'adult','juvenile','immature','subadult','fledgling','downy','chick'].includes(v.age));
+ assert(v.months===null||(v.months.length>=1&&v.months.length<=12&&v.months.every((m,i)=>Number.isInteger(m)&&m>=1&&m<=12&&(!i||m===1+v.months[i-1]%12))));
+ assert(fs.statSync(src+'guide/'+v.file).size>100);
+}
 assert.equal(lengths.length,birds.length);
-assert.deepEqual(fs.readdirSync(src+'guide').sort(),[...artIds].map(id=>id+'.webp').sort());
+assert.deepEqual(fs.readdirSync(src+'guide',{recursive:true}).filter(f=>f.endsWith('.webp')).sort(),views.map(v=>v.file).sort());
 for(const bird of birds){
  assert(lengths[bird.i]>=3&&lengths[bird.i]<=70,bird.name);
  const html=w.cover(bird);
- if(artIds.has(bird.id))assert(html.includes('guide/'+bird.id+'.webp'));
+ if(artIds.has(bird.id))assert(html.includes('guide/'+art[bird.id][0].file));
  else assert(html.includes('/photos/'));
  assert(!/blob:|vireos.png|data:image/.test(html));
 }
-console.log('PASS 20 guide images and photo covers for the remaining 676 species.');
+console.log('PASS',views.length,'guide views across',artIds.size,'species and remaining photo covers.');
 assert.equal(w.location.hash,'');
 const clean=()=>assert.equal(all('#compare,#comparison,#tray,.plus,[data-act=groups],[data-act=toggle],[data-act=selectAll],.taxonAdd,[data-act=compare],#detailActions').length,0);
 clean();
@@ -120,7 +129,7 @@ legacy.w.close();
 
 const guide=setup(home+'#bird/558426');
 assert(!guide.d.querySelector('#species').hidden && guide.d.querySelector('#catalog').hidden);
-assert(!guide.d.querySelector('[data-act=art]'));
+guide.d.querySelector('[data-act=photos]').click();
 assert(guide.d.querySelector('#viewer .photo'));
 assert.equal(guide.d.querySelector('#birdName').textContent,'Snow Goose');
 assert.equal(guide.d.querySelector('#viewer img').src,'https://shivamsarodia.github.io/birds/photos/467051457.webp');
@@ -133,8 +142,32 @@ assert(!guide.errors.length);
 guide.w.close();
 console.log('PASS Fieldmark profile deep link, shared photo directory and Baybird link.');
 
+const plover=setup(home+'#bird/1505663');
+const view=s=>plover.d.querySelector(s);
+assert(view('#caption').textContent.includes('Feb–Aug'));
+assert.equal(art[1505663][0].breeding,true);
+view('[data-act=next]').click();
+assert.equal(art[1505663][1].breeding,false);
+assert.deepEqual([...art[1505663][1].months],[9,10,11,12,1,2]);
+assert(view('#caption').textContent.includes('Pale side patches'));
+view('#variants button:last-child').click();
+assert(view('#caption').textContent.includes('White edges'));
+view('[data-act=photos]').click();
+assert(view('#variants').hidden && view('#caption').hidden);
+view('[data-act=art]').click();
+assert(view('#caption').textContent.includes('White edges'));
+plover.d.dispatchEvent(new plover.w.KeyboardEvent('keydown',{key:'ArrowRight'}));
+assert.equal(view('#viewer .num').textContent,'1 / 5');
+assert(art[4793].find(v=>v.age==='juvenile').caption.includes('Two dark bands unique'));
+assert(!plover.errors.length);
+plover.w.close();
+const fallback=setup(home+'#bird/'+birds.find(b=>!art[b.id]).id);
+assert(fallback.d.querySelector('#viewer .photo'));
+assert(!fallback.d.querySelector('[data-act=art]'));
+assert(!fallback.errors.length);
+fallback.w.close();
 const sample=setup(home+'#sibley');
-assert.equal(sample.d.querySelectorAll('.cardMain .art').length,20);
+assert.equal(sample.d.querySelectorAll('.cardMain .art').length,artIds.size);
 assert.equal(sample.d.querySelectorAll('.snapshot').length,0);
 assert(!sample.errors.length);
 sample.w.close();

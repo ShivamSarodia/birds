@@ -198,3 +198,29 @@ dt,dd{margin:0}
 .plate.art .sizeBadge{background:#edf2eb}
 .largePhoto .plate.art img{padding:10px 12px 38px}
 .big .largePhoto .plate.art img{padding-bottom:42px}
+
+/* Keep controls below the artwork so they never cover a bill or tail. */
+#viewer:not(.photos) .round{top:auto;bottom:4px;transform:none;background:var(--tint);box-shadow:none;width:36px;height:36px}
+#viewer:not(.photos) .prev{left:10px}
+#viewer:not(.photos) .next{left:100px;right:auto}
+#viewer:not(.photos) .num{bottom:10px;left:46px;width:54px;line-height:24px;padding:0;background:none;color:var(--muted);text-align:center;font-size:.77rem;font-weight:600}
+#viewer:not(.photos) .sizeBadge{bottom:7px}
+#viewer:not(.photos) .plate img{padding-bottom:45px}
+#caption{padding:13px 16px 0;color:var(--green);font-size:.96rem}
+#caption div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#caption span{font-size:.86rem;white-space:nowrap;color:var(--muted);font-weight:550}
+#caption p{margin-top:3px;line-height:1.42;font-size:.92rem;color:#3e524c;text-wrap:pretty}
+#variants{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#d7dfd7 transparent;position:relative;padding:12px 16px 5px;gap:8px;align-items:stretch}
+#variants button{flex:0 0 109px;flex-direction:column;justify-content:flex-start;background:white;border:1px solid var(--line);border-radius:12px;gap:5px;padding:6px 4px 7px;font-size:.76rem;line-height:1.22;color:var(--muted)}
+#variants img{width:89px;height:50px;object-fit:contain}
+#variants [aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}
+#variants button:hover{border-color:var(--green)}
+.big #variants,.big #caption{display:none}
+@media(min-width:840px){
+ #variants{padding:12px 4px 6px}
+ #caption{padding:15px 4px 0}
+ #species:not(.big) .largePhoto .plate.art{height:clamp(250px,35vw,51dvh)}
+}
+@media(min-width:840px) and (max-height:690px){
+ .media{position:static}
+}
