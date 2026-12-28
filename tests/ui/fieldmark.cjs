@@ -67,8 +67,7 @@ function verifyBranches(rank,items){
   });
   assert.equal(ids.length,group.length);
   assert.equal(new Set(ids).size,group.length);
-  if(key==='Passeriformes'&&group.length===287)assert.deepEqual(ids.slice(0,4),[461,565,668,437]);
-  if(key==='Vireonidae'&&group.length===12)assert.deepEqual(ids.slice(0,4),[444,450,442,446]);
+  assert.deepEqual(ids,Array.from(group).sort(byGenusThenName).map(b=>b.i));
   assert(!row.textContent.includes('undefined'));
   assert.equal(row.getAttribute('href'),'#'+rank+'/'+key);
  }
@@ -91,6 +90,21 @@ for(const order of new Set(birds.map(b=>b.order))){
  }
  click('#trail a[href="#orders"]');
 }
+const plovers=birds.filter(b=>b.name.includes('Plover'));
+assert.equal(plovers.length,11);
+type('#query','plover');
+verifyBranches('order',plovers);
+enter('Charadriiformes');
+verifyBranches('family',plovers);
+type('#query','Snowy Plover');
+verifyBranches('family',plovers.filter(b=>b.name==='Snowy Plover'));
+type('#query','plovers');
+verifyBranches('family',plovers);
+type('#query','Charadriidae');
+verifyBranches('family',birds.filter(b=>b.family==='Charadriidae'));
+type('#query','');
+verifyBranches('family',birds.filter(b=>b.order==='Charadriiformes'));
+click('#trail a[href="#orders"]');
 type('#query','Hutton');
 verifyBranches('order',birds.filter(b=>b.name.includes('Hutton')));
 enter('Passeriformes');

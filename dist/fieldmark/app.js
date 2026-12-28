@@ -17,11 +17,9 @@ const labels={order:'Order',family:'Family',genus:'Genus'};
 let order='',family='',sample=false;
 let activeBird,photoIndex=0;
 const byID=new Map(birds.map(b=>[b.id,b]));
-const featured=[54,104,461,685,360,381,13,338,458,575,614,526,444,446,450,494,317,318,319,320,346,347,565,566];
 const byName=(a,b)=>a.name.localeCompare(b.name);
 const byGenus=(a,b)=>a.genus.localeCompare(b.genus)||byName(a,b);
-const sorted=birds.slice().sort(byName);
-const initial=featured.map(i=>birds[i]).concat(sorted.filter(b=>!featured.includes(b.i)));
+const sorted=birds.slice().sort(byGenus);
 const imageSrc=p=>p[3]||'../photos/'+p[0]+'.webp';
 const img=(b,j)=>`<img class="photo" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}">`;
 function sizeBadge(b){
@@ -37,25 +35,30 @@ function cover(b,index=0){
 }
 const name=b=>`<span class="speciesName">${esc(b.name)}</span><span class="latin">${esc(b.latin)}</span>`;
 const count=n=>n.toLocaleString('en-US')+' species';
-const searchData=birds.map(b=>[normalize(b.name),normalize([b.latin,...b.other].join(' ')),normalize([b.order,b.family,b.group,b.genus].join(' '))]);
+const searchData=birds.map(b=>({
+ common:normalize(b.name),
+ names:normalize([b.name,b.latin,b.genus,...b.other].join(' ')),
+ group:normalize([b.order,b.family,b.group].join(' '))
+}));
 function findBirds(){
- const q=normalize(query.value), terms=q.split(' ');
- if(!q&&!order&&!sample)return initial;
- const within=sample?[...guideIds].map(id=>byID.get(id)):sorted.filter(b=>(!order||b.order===order)&&(!family||b.family===family));
- if(family||sample)within.sort(byGenus);
+ const within=sorted.filter(b=>sample?guideIds.has(b.id):(!order||b.order===order)&&(!family||b.family===family));
+ const q=normalize(query.value);
  if(!q)return within;
- const ranks=b=>{
-  const [common,aliases,tax]=searchData[b.i];
-  if(common===q)return 0;
-  if(common.includes(q))return 1;
-  if(aliases.includes(q))return 2;
-  const s=[common,aliases,tax].join(' ');
-  return terms.every(t=>s.includes(t)||t.endsWith('s')&&s.includes(t.slice(0,-1)))?3:4;
- };
- const matches=within.filter(b=>ranks(b)<4).sort((a,b)=>ranks(a)-ranks(b));
- // Broad order descriptions should never add unrelated families to a species search.
- if(matches.length)return matches;
- return within.filter(b=>normalize(orderNames[b.order]).includes(q));
+ const terms=q.split(' ');
+ const matches=text=>terms.every(t=>text.includes(t)||(t.length>2&&t.endsWith('s')&&text.includes(t.slice(0,-1))));
+ // A common family label such as "Plovers and Lapwings" also describes
+ // species whose names do not contain "plover". Prefer individual matches.
+ const species=within.filter(b=>matches(searchData[b.i].names));
+ if(species.length){
+  if(!family&&!sample)return species;
+  const rank=({i})=>{
+   const {common,names}=searchData[i];
+   return common===q?0:common.includes(q)?1:names.includes(q)?2:3;
+  };
+  return species.sort((a,b)=>rank(a)-rank(b));
+ }
+ const groups=within.filter(({i})=>matches(searchData[i].names+' '+searchData[i].group));
+ return groups.length?groups:within.filter(b=>normalize(orderNames[b.order]).includes(q));
 }
 function card(b){
  return `<article class="card"><button class="cardMain" data-act="detail" data-i="${b.i}" aria-label="View ${esc(b.name)}">${cover(b)}<span class="cardText">${name(b)}</span><span class="extra">${esc(b.notes[0])}</span></button></article>`;
@@ -72,48 +75,12 @@ const orderNames={
  Piciformes:'Woodpeckers',Podicipediformes:'Grebes',Procellariiformes:'Albatrosses, shearwaters and petrels',
  Psittaciformes:'Parrots',Strigiformes:'Owls',Suliformes:'Cormorants, boobies, frigatebirds and allies'
 };
-// The guide uses stable checklist indices for hand-picked examples. Pick across
-// families for orders and across different field marks within larger families.
-const exampleChoices={
- Accipitriformes:[360,342,350,343], Apodiformes:[104,98,108,96],
- Charadriiformes:[123,242,211,147], Galliformes:[54,56,62,60],
- Gruiformes:[113,119,115,118], Passeriformes:[461,565,668,437],
- Pelecaniformes:[326,338,323,332], Procellariiformes:[267,299,276,282],
- Strigiformes:[366,363,370,365], Suliformes:[319,312,308,316],
- Anatidae:[23,9,45,13], Phasianidae:[56,60,62,63],
- Podicipedidae:[65,69,68,70], Columbidae:[75,80,76,79],
- Cuculidae:[82,84,81,83], Caprimulgidae:[88,86,92,87],
- Apodidae:[98,96,93,95], Trochilidae:[104,108,105,103],
- Rallidae:[119,118,115,117], Charadriidae:[131,127,139,133],
- Scolopacidae:[144,164,182,147], Alcidae:[195,211,209,197],
- Laridae:[242,221,225,239], Gaviidae:[259,256,258,260],
- Diomedeidae:[267,266,269,261], Hydrobatidae:[276,279,271,281],
- Procellariidae:[299,282,305,301], Sulidae:[312,315,314,311],
- Ardeidae:[338,332,334,335], Accipitridae:[360,350,347,343],
- Strigidae:[366,370,365,374], Picidae:[381,393,389,386],
- Falconidae:[398,401,396,399], Psittacidae:[407,403,405,406],
- Tyrannidae:[437,439,418,411], Vireonidae:[444,450,442,446],
- Corvidae:[461,466,458,465], Paridae:[472,471,470,469],
- Hirundinidae:[482,478,483,479], Phylloscopidae:[488,487,486,489],
- Troglodytidae:[508,514,506,512], Mimidae:[523,519,522,520],
- Turdidae:[526,537,532,527], Muscicapidae:[542,539,546,544],
- Motacillidae:[557,553,555,554], Fringillidae:[565,573,575,566],
- Calcariidae:[576,580,577,579], Passerellidae:[596,611,595,607],
- Icteridae:[627,632,622,634], Parulidae:[668,644,673,652],
- Cardinalidae:[689,685,691,690]
-};
-function examples(key,items){
- const ids=exampleChoices[key]||exampleChoices[items[0].family]||[];
- const preferred=ids.map(i=>birds[i]).filter(b=>items.includes(b));
- return [...new Set([...preferred,...items])];
-}
 function branchRow(rank,key,items){
  const isOrder=rank==='order';
  const common=isOrder?orderNames[key]:items[0].group;
- const samples=examples(key,items);
  return `<a href="#${rank}/${esc(key)}" class="branch" aria-label="${esc(key)} · ${esc(common)}" data-act="branch" data-key="${esc(key)}">
    <span class="branchTitle"><strong>${esc(key)}</strong><span>${esc(common)}</span></span>
-   <span class="samples">${samples.map(b=>`<span class="sample">${cover(b)}<span>${esc(b.name)}</span></span>`).join('')}</span>
+   <span class="samples">${items.map(b=>`<span class="sample">${cover(b)}<span>${esc(b.name)}</span></span>`).join('')}</span>
    ${icon('right')}
   </a>`;
 }
