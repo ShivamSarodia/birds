@@ -96,3 +96,23 @@ For an optional GBIF refresh, install `scripts/maps/refresh-requirements.txt` an
 ## Sources and publishing
 
 See [the license page](dist/licenses.html) for iNaturalist photo credits, California checklist data, AVONET measurements, GBIF, eBird, NOAA and Natural Earth sources. Local observation caches and candidate downloads stay out of Git. The Pages workflow uploads only `dist/`. The update ZIP and patch in the repository root predate subsequent GitHub fixes and should be kept as history.
+
+## Fieldmark encounter estimates
+
+The Location button opts in to on-device inference. GPS fixes are rounded to 0.01 degree, and a fixed California ZIP or coordinate pair can be used instead. The browser checks the local calendar every minute and device position every five minutes while visible, and checks upon return. BirdNET uses days 1–7, 8–14, 15–21 and 22–end of each month. Fieldmark reuses up to six local results within nine miles of their prediction coordinates in the current period. Turning location off clears those records. The separately cached model contains no location information.
+
+[BirdNET Geomodel v4.1](https://github.com/birdnet-team/geomodel/releases/tag/v4.1) runs in a worker. The score thresholds are 0.10 (unlikely below this) and 0.29 (rare up to this), corresponding to approximately 0.3% and 1% checklist frequency on the [published curve](https://birdnet-team.github.io/geomodel/model/scores/). These broad seasonal estimates do not incorporate local conditions or time of day. For Fieldmark’s combined Arctic/Kamchatka entry, use the higher of the two scores. American Egret uses the Great Egret model output. Other name changes are listed in the builder.
+
+The deployed files are already in Git. To regenerate from the published weights, use Python with numpy, onnx and onnxruntime. The builder checks the two release hashes, keeps only the required output rows, and stores dense matrices at half precision. It also generates a reference set covering 8 California locations and all 48 periods.
+
+```sh
+mkdir -p build/geo
+gh release download v4.1 -R birdnet-team/geomodel -D build/geo --clobber \
+  -p '*FP32.onnx' -p '*Labels.txt' -p LICENSE-MODELS.md -p ACCEPTABLE_USE.md
+gh api repos/birdnet-team/geomodel/contents/LICENSE?ref=v4.1 --jq .content | base64 --decode > build/geo/LICENSE
+curl -fsSL https://download.geonames.org/export/zip/US.zip -o build/geo/US.zip
+python scripts/build-geomodel.py
+node tests/geomodel.cjs
+```
+
+If the packed model changes, update its digest in `dist/fieldmark/geo/worker.js`, the worker URL and score cache version in `nearby.js`, and the script version in `index.html`. Verify browser behavior with Python Playwright and Chromium. Serve the site from `dist/` and run `python tests/fieldmark-location.py http://localhost:8088/fieldmark/` with the appropriate port, or supply the deployed HTTPS URL.

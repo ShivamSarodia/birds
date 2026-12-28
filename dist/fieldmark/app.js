@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const paths={
+ pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  star:'M12 2.5l3 6.1 6.7 1-4.85 4.72L18 21l-6-3.16L6 21l1.15-6.68L2.3 9.6l6.7-1z',
  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
  left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',
@@ -26,8 +27,9 @@ const img=(b,j)=>`<img class="photo" src="${esc(imageSrc(b.photos[j]))}" data-bi
 function sizeBadge(b){
  const inches=lengths[b.i];
  const level=1+[4,7,12,22].filter(n=>inches>n).length;
- const label='Approximate adult length, bill to tail: '+inches+' inches';
- return `<span class="sizeBadge" title="${label}" aria-label="${label}"><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}" style="height:${2+n*1.7}px"></i>`).join('')}</span>${inches}″</span>`;
+ const rate=nearby.rate(b.id);
+ const label='Approximate adult length, bill to tail: '+inches+' inches'+nearby.description(rate);
+ return `<span class="sizeBadge" data-bird-id="${b.id}" data-rate="${rate}" title="${label}" aria-label="${label}"><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}" style="height:${2+n*1.7}px"></i>`).join('')}</span>${inches}″</span>`;
 }
 function cover(b,index=0){
  const art=guideArt[b.id]?.[index];
@@ -280,12 +282,13 @@ function detail(b){
  </div>
  <div class="spread"><div class="media"><div id="viewer"></div><div id="caption" aria-live="polite"></div><div id="variants" role="group" aria-label="Illustration views"></div><div role="status" id="photoStatus"></div></div>
  <div class="profile"><div class="profileHeading"><div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><span class="latin">${esc(b.latin)}</span></div>${star('#bird/'+b.id)}</div>
- <div class="chips">${Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('')}</div>
+ <div class="chips">${Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('')}<button class="chip localRate" data-location data-id="${b.id}" aria-haspopup="dialog" hidden>${icon('pin')}<span></span></button></div>
  <div class="cue">${icon('eye')}<strong>${esc(b.notes[0])}</strong></div>
  ${['Head & bill','Body & wings','Behavior & voice','ID tips'].map((title,k)=>`<section><h4>${title}</h4><p>${esc(b.notes[k+1])}</p></section>`).join('')}
  <section><h4>Measurements</h4><dl><div><dt>Bill to tail</dt><dd>≈ ${lengths[b.i]} in</dd></div>${b.size?metrics.map((title,k)=>`<div><dt>${title}</dt><dd>${measure(b,k)}</dd></div>`).join(''):''}</dl></section>
  </div></div>`;
  picture();
+ nearby.profile();
  window.scrollTo(0,0);
  $('#birdName').focus({preventScroll:true});
 }
@@ -546,6 +549,7 @@ document.addEventListener('error',e=>{
  node.alt='Photo unavailable · '+b.name;
 },true);
 document.addEventListener('keydown',e=>{
+ if($('#locationDialog').open)return;
  if(activeBird){
   if(e.key==='Escape'){if(page.classList.contains('big'))expand();else closePage()}
   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}
@@ -556,3 +560,4 @@ query.oninput=()=>renderResults();
 query.onkeydown=e=>{if(e.key==='Enter'){query.blur();$('.toolbar').parentElement.scrollIntoView({block:'start'})}};
 window.addEventListener('popstate',route);
 route();
+nearby.start();
