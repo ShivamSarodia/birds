@@ -3,6 +3,9 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const paths={
+ settings:'M3 6h4m4 0h10M3 18h10m4 0h4M9 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4M15 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4M3 12h10m4 0h4m-6-2a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
+ map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
+ check:'M5 12l5 5L20 7',
  pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  star:'M12 2.5l3 6.1 6.7 1-4.85 4.72L18 21l-6-3.16L6 21l1.15-6.68L2.3 9.6l6.7-1z',
  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
@@ -31,8 +34,17 @@ function sizeBadge(b){
  const label='Approximate adult length, bill to tail: '+inches+' inches'+nearby.description(rate);
  return `<span class="sizeBadge" data-bird-id="${b.id}" data-rate="${rate}" title="${label}" aria-label="${label}"><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}" style="height:${2+n*1.7}px"></i>`).join('')}</span>${inches}″</span>`;
 }
+const inSeason=view=>nearby.month&&view.months?.includes(nearby.month);
+function viewsFor(b){
+ const views=guideArt[b.id]||[];
+ if(!nearby.month)return views;
+ // Prefer a whole adult over young birds, and never use a wing detail as a seasonal cover.
+ const matches=views.filter(v=>!v.view&&inSeason(v));
+ const best=matches.find(v=>v.age==='adult')||matches[0];
+ return !best||best===views[0]?views:[best,...views.filter(v=>v!==best)];
+}
 function cover(b,index=0){
- const art=guideArt[b.id]?.[index];
+ const art=viewsFor(b)[index];
  const src=art?'guide/'+art.file:imageSrc(b.photos[examplePhotos[b.i]||0]);
  return `<span class="plate ${art?'art':'snapshot'}"><img src="${esc(src)}" data-bird="${b.i}" alt="${esc(b.name)}${art?' · '+esc(art.label||'Illustration')+' · David Allen Sibley':''}" loading="lazy">${sizeBadge(b)}</span>`;
 }
@@ -44,7 +56,7 @@ const searchData=birds.map(b=>({
  group:normalize([b.order,b.family,b.group].join(' '))
 }));
 function findBirds(){
- const within=sorted.filter(b=>sample?guideIds.has(b.id):(!order||b.order===order)&&(!family||b.family===family));
+ const within=sorted.filter(b=>nearby.includes(b.id)&&(sample?guideIds.has(b.id):(!order||b.order===order)&&(!family||b.family===family)));
  const q=normalize(query.value);
  if(!q)return within;
  const terms=q.split(' ');
@@ -127,8 +139,8 @@ window.addEventListener('storage',event=>{
  syncStars();
  if(inFavorites())renderFavorites();
 });
-function favoriteRow(key){
- const {rank,title,bird,common}=entries.get(key);
+function favoriteRow(key,bird){
+ const {rank,title,common}=entries.get(key);
  const label=common?`<span class="speciesName">${esc(title)}</span><span class="common">${esc(common)}</span>`:name(bird);
  return `<article class="card"><a class="cardMain" href="${esc(key)}" data-act="branch">${cover(bird)}<span class="cardText">${label}</span><span class="rank">${rank}</span>${icon('right')}</a><button class="remove" data-act="removeFavorite" data-key="${esc(key)}" aria-label="Remove ${esc(title)} from favorites">Remove</button></article>`;
 }
@@ -164,14 +176,27 @@ $('#removal button').addEventListener('touchend',event=>{
  event.preventDefault();
  undoRemoval();
 },{passive:false});
+function filteredEmpty(message,detail=false){
+ if(nearby.unavailable)message=nearby.busy?'Checking local birds…':'Local estimates unavailable';
+ return `<div class="empty"><h2${detail?' id="birdName"':''}>${message}</h2><button class="outline" data-act="settings">Settings</button></div>`;
+}
 function renderFavorites(){
+ const visible=new Map();
+ for(const b of sorted){
+  if(!nearby.includes(b.id))continue;
+  for(const key of ['#bird/'+b.id,'#order/'+b.order,'#family/'+b.family]){
+   if(favorites.has(key)&&!visible.has(key))visible.set(key,b);
+  }
+ }
+ const keys=[...favorites].filter(k=>visible.has(k));
  document.title='Favorites · Fieldmark';
  $('#trail').innerHTML='<strong aria-current="page">Favorites</strong>';
- $('#total').textContent=favorites.size;
- $('#clearFavorites').hidden=!favorites.size;
+ $('#total').textContent=keys.length;
+ $('#clearFavorites').hidden=!keys.length;
  $('#levelName').hidden=true;
  collection.className='list favorites';
- collection.innerHTML=favorites.size?[...favorites].reverse().map(favoriteRow).join(''):
+ collection.innerHTML=keys.length?keys.reverse().map(k=>favoriteRow(k,visible.get(k))).join(''):
+  favorites.size?filteredEmpty('No favorites for this place and date'):
   `<div class="empty">${icon('star')}<h2>No favorites yet</h2><p>Tap the star beside an order, family, or species to save it here.</p></div>`;
 }
 function branchRow(rank,key,items){
@@ -212,11 +237,16 @@ function renderResults(){
  const description=family?birds.find(b=>b.family===family).group:orderNames[order];
  $('#levelName').textContent=description||'';
  $('#levelName').hidden=!description;
- collection.innerHTML=rows.join('')||'<div class="empty"><h2>No matches</h2><button class="outline" data-act="reset">Clear search</button></div>';
+ collection.innerHTML=rows.join('')||(normalize(query.value)&&!nearby.unavailable?
+  '<div class="empty"><h2>No matches</h2><button class="outline" data-act="reset">Clear search</button></div>':
+  filteredEmpty('No birds for this place and date'));
 }
 
 let showPhotos=false,artIndex=0;
 const calendar='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function seasonTag(view){
+ return inSeason(view)?'<span class="season">In season · '+calendar[nearby.month-1]+'</span>':'';
+}
 function variants(views){
  const strip=$('#variants'),caption=$('#caption');
  strip.hidden=showPhotos||views.length<2;
@@ -226,13 +256,13 @@ function variants(views){
  const months=current.months;
  const dates=months?calendar[months[0]-1]+(months.length>1?'–'+calendar[months.at(-1)-1]:''):'';
  const kind=current.label||'View '+(artIndex+1);
- caption.innerHTML='<div><strong>'+esc(kind)+'</strong>'+(dates?'<span>'+dates+'</span>':'')+'</div>'+
+ caption.innerHTML='<div><strong>'+esc(kind)+'</strong>'+seasonTag(current)+(dates?'<span>'+dates+'</span>':'')+'</div>'+
   (current.caption?'<p>'+esc(current.caption)+'</p>':'');
  if(strip.hidden)return;
  if(!strip.childElementCount){
   strip.innerHTML=views.map((v,i)=>{
    const label=v.label||'View '+(i+1);
-   return `<button data-act="variant" data-i="${i}" aria-label="${esc(label)}, ${i+1} of ${views.length}"><img loading="lazy" src="guide/${esc(v.file)}" alt=""><span>${esc(label)}</span></button>`;
+   return `<button data-act="variant" data-i="${i}" aria-label="${esc(label)}, ${i+1} of ${views.length}"><img loading="lazy" src="guide/${esc(v.file)}" alt=""><span>${esc(label)}</span>${seasonTag(v)}</button>`;
   }).join('');
  }
  for(const [i,button] of [...strip.children].entries())button.setAttribute('aria-pressed',String(i===artIndex));
@@ -240,7 +270,7 @@ function variants(views){
  strip.scrollLeft=selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2;
 }
 function picture(){
- const b=activeBird,viewer=$('#viewer'),views=guideArt[b.id]||[];
+ const b=activeBird,viewer=$('#viewer'),views=viewsFor(b);
  for(const button of all('.modes button'))button.setAttribute('aria-pressed',String((button.dataset.act==='photos')===showPhotos));
  viewer.classList.toggle('photos',showPhotos);
  const media=showPhotos?img(b,photoIndex)+sizeBadge(b):cover(b,artIndex);
@@ -282,7 +312,7 @@ function detail(b){
  </div>
  <div class="spread"><div class="media"><div id="viewer"></div><div id="caption" aria-live="polite"></div><div id="variants" role="group" aria-label="Illustration views"></div><div role="status" id="photoStatus"></div></div>
  <div class="profile"><div class="profileHeading"><div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><span class="latin">${esc(b.latin)}</span></div>${star('#bird/'+b.id)}</div>
- <div class="chips">${Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('')}<button class="chip localRate" data-location data-id="${b.id}" aria-haspopup="dialog" hidden>${icon('pin')}<span></span></button></div>
+ <div class="chips">${Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('')}<button class="chip localRate" data-act="settings" data-id="${b.id}" title="Settings" hidden>${icon('pin')}<span></span></button></div>
  <div class="cue">${icon('eye')}<strong>${esc(b.notes[0])}</strong></div>
  ${['Head & bill','Body & wings','Behavior & voice','ID tips'].map((title,k)=>`<section><h4>${title}</h4><p>${esc(b.notes[k+1])}</p></section>`).join('')}
  <section><h4>Measurements</h4><dl><div><dt>Bill to tail</dt><dd>≈ ${lengths[b.i]} in</dd></div>${b.size?metrics.map((title,k)=>`<div><dt>${title}</dt><dd>${measure(b,k)}</dd></div>`).join(''):''}</dl></section>
@@ -297,11 +327,30 @@ function route(){
  const hash=location.hash;
  const match=hash.match(/^#bird\/(\d+)$/);
  const bird=match&&byID.get(Number(match[1]));
- for(const el of all('header,#catalog,footer'))el.hidden=!!bird;
+ const settings=hash==='#settings';
+ for(const el of all('header,#catalog,footer'))el.hidden=!!bird||settings;
  page.hidden=!bird;
- if(bird){detail(bird);return}
+ if(!settings&&!$('#settings').hidden)nearby.leaveSettings();
+ $('#settings').hidden=!settings;
  page.replaceChildren();
  activeBird=null;
+ if(settings){
+  document.title='Settings · Fieldmark';
+  nearby.openSettings();
+  window.scrollTo(0,0);
+  $('#settingsTitle').focus({preventScroll:true});
+  return;
+ }
+ if(bird){
+  if(nearby.includes(bird.id))detail(bird);
+  else{
+   document.title=siteTitle;
+   page.className='';
+   page.innerHTML=`<div class="detailBar"><button data-act="close" aria-label="Back">${icon('left')}</button></div>`+
+     filteredEmpty('Outside this place and date',true);
+  }
+  return;
+ }
  document.title=siteTitle;
  sample=hash==='#sibley';
  const branch=hash.match(/^#(family|order)\/([A-Za-z]+)$/);
@@ -319,22 +368,28 @@ function route(){
  if(Number.isInteger(preview))collection.querySelector(`.sample[data-i="${preview}"]`)?.focus({preventScroll:true});
 }
 function navigate(hash,search='',preview){
- if(!activeBird){
+ if(page.hidden){
   const positions={};
   for(const strip of all('.samples.scrolled'))positions[strip.parentElement.dataset.key]=strip.scrollLeft;
   history.replaceState({...history.state,search:query.value,positions,preview},'',location.href);
  }
- history.pushState({search,fromList:hash.startsWith('#bird/'),fromCatalog:hash==='#favorites'},'',hash);
+ history.pushState({search,fromGuide:hash==='#settings',fromList:hash.startsWith('#bird/'),fromCatalog:hash==='#favorites'},'',hash);
  route();
- if(activeBird)return;
+ if(!page.hidden||hash==='#settings')return;
  const toolbar=$('.toolbar');
  toolbar.focus({preventScroll:true});
  if(inFavorites())window.scrollTo(0,0);
  else if(toolbar.parentElement.getBoundingClientRect().top<0)toolbar.parentElement.scrollIntoView({block:'start'});
 }
+function settingsBack(){
+ if(history.state?.fromGuide){history.back();return}
+ history.replaceState(null,'','#orders');
+ route();
+ window.scrollTo(0,0);
+}
 function closePage(){
  if(history.state?.fromList){history.back();return}
- history.replaceState(null,'','#family/'+activeBird.family);
+ history.replaceState(null,'',activeBird?'#family/'+activeBird.family:'#orders');
  route();
  window.scrollTo(0,0);
 }
@@ -344,7 +399,7 @@ function expand(){
  control.innerHTML=icon(big?'close':'expand');
  control.setAttribute('aria-label',big?'Fit image':'Expand image');
  $('.largePhoto').setAttribute('aria-pressed',String(big));
- if(!big&&!showPhotos)variants(guideArt[activeBird.id]);
+ if(!big&&!showPhotos)variants(viewsFor(activeBird));
  window.scrollTo(0,0);
 }
 const collection=$('#collection');
@@ -467,6 +522,8 @@ document.addEventListener('click',event=>{
  if(!e)return;
  const {act,key}=e.dataset,i=Number(e.dataset.i);
  switch(act){
+ case 'settings':navigate('#settings');break;
+ case 'settingsBack':settingsBack();break;
  case 'favorite':
   if(favorites.has(key))favorites.delete(key);
   else favorites.add(key);
@@ -478,7 +535,7 @@ document.addEventListener('click',event=>{
   break;
  case 'undoRemoval':undoRemoval();break;
  case 'clearFavorites':
-  if(favorites.size&&window.confirm('Clear all favorites? This cannot be undone.')){
+  if(favorites.size&&window.confirm(nearby.month?'Clear all favorites, including hidden ones? This cannot be undone.':'Clear all favorites? This cannot be undone.')){
    dismissRemoval();
    favorites.clear();
    saveFavorites();
@@ -549,7 +606,8 @@ document.addEventListener('error',e=>{
  node.alt='Photo unavailable · '+b.name;
 },true);
 document.addEventListener('keydown',e=>{
- if($('#locationDialog').open)return;
+ if(!$('#settings').hidden){if(e.key==='Escape')settingsBack();return}
+ if(!page.hidden&&!activeBird){if(e.key==='Escape')closePage();return}
  if(activeBird){
   if(e.key==='Escape'){if(page.classList.contains('big'))expand();else closePage()}
   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}
@@ -559,5 +617,9 @@ document.addEventListener('keydown',e=>{
 query.oninput=()=>renderResults();
 query.onkeydown=e=>{if(e.key==='Enter'){query.blur();$('.toolbar').parentElement.scrollIntoView({block:'start'})}};
 window.addEventListener('popstate',route);
+nearby.start(()=>{
+ if(location.hash==='#settings')return;
+ if(!page.hidden)route();
+ else renderResults();
+},settingsBack);
 route();
-nearby.start();

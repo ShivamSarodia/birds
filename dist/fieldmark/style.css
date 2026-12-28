@@ -301,43 +301,57 @@ dt,dd{margin:0}
 @media(prefers-reduced-motion:reduce){.favorites .cardMain{transition:none}}
 @media(max-width:365px){.favorites .card{--action:78px}}
 
-/* Location is optional. Keep the normal size key until a real prediction exists. */
+/* Place and time */
 #total{margin-right:auto}
-.locationButton{color:var(--green);font-size:.85rem;gap:4px;height:36px;min-width:36px;border-radius:12px;padding:0 9px;margin-block:-5px}
+.locationButton{color:var(--green);font-size:.85rem;gap:5px;height:36px;min-width:36px;border-radius:12px;padding:0 9px;margin-block:-5px}
 .locationButton .icon,.localRate .icon{width:18px;height:18px}
 .locationButton:hover,.locationButton[data-state=on]{background:var(--tint)}
 .locationButton[data-state=error]{color:#993e24;background:#fbeae1}
 .locationButton[data-state=busy]{color:var(--muted)}
-[data-rate=unlikely]{--rating-bg:#fba6a0;--rating-text:#791815}
-[data-rate=rare]{--rating-bg:#ffdf68;--rating-text:#5a4100}
-.sizeBadge:is([data-rate=unlikely],[data-rate=rare]),.localRate:is([data-rate=unlikely],[data-rate=rare]),.key{
- background:var(--rating-bg);color:var(--rating-text)
-}
-.sizeBadge[data-rate=unlikely]{background:#cf392f;color:#fff}
-.sizeBadge:is([data-rate=unlikely],[data-rate=rare]) .bars i{background:currentColor;opacity:.26}
-.sizeBadge:is([data-rate=unlikely],[data-rate=rare]) .bars i.filled{opacity:1}
 .localRate{font-weight:600}
-#locationDialog{border:none;background:var(--paper);border-radius:22px;padding:20px;color:var(--ink);width:min(410px,94vw);max-height:90dvh;box-shadow:0 16px 70px #101e2030;overscroll-behavior:contain}
-#locationDialog::backdrop{background:#1328219c}
-.locationHeading,#usePlace div,.legend div{display:flex;align-items:center;gap:9px}
-.locationHeading{justify-content:space-between}
-.locationHeading h2{font-size:1.65rem}
-#closeLocation{color:var(--green);height:38px;width:38px;border-radius:50%;background:var(--tint)}
-#geoStatus{color:var(--muted);font-size:.94rem;margin:6px 0 16px}
-#useDevice,#usePlace button{background:var(--green);color:white;border-radius:12px;height:44px;padding:0 14px;font-size:.95rem}
-#useDevice{width:100%;margin-bottom:14px}
-#usePlace label,.legend strong{display:block;font-weight:650;font-size:.9rem;margin-bottom:6px}
-#place{background:white;border:1px solid #b6c5bc;border-radius:12px;padding:8px 10px;height:44px;font-size:1rem;flex:1}
-#place:focus{outline:2px solid var(--green)}
-#geoError:not(:empty){font-size:.9rem;color:#932f20;margin-top:8px}
-.legend{border-top:1px solid var(--line);margin:18px 0 10px;padding-top:13px}
-.legend div{margin:7px 0;font-size:.94rem}
-.legend p,.privacy{color:var(--muted);font-size:.84rem;line-height:1.4}
-.key{min-width:62px;text-align:center;font-weight:700;padding:3px 6px;font-size:.78rem;border-radius:8px}
-.key[data-rate=unlikely]{background:#cf392f;color:white}
-#disableLocation{color:#923621;min-height:40px;font-size:.9rem;margin-top:8px}
+.key{min-width:66px;background:var(--tint);color:var(--green);text-align:center;font-weight:700;padding:3px 6px;font-size:.78rem;border-radius:8px}
+.sizeBadge[data-rate=rare],.localRate[data-rate=rare],.key[data-rate=rare]{background:#ffdf68;color:#5a4100}
+.sizeBadge[data-rate=rare] .bars i{background:currentColor;opacity:.26}
+.sizeBadge[data-rate=rare] .bars i.filled{opacity:1}
+#settings{max-width:510px;margin:0 auto;padding:env(safe-area-inset-top) 16px 36px;color:var(--ink)}
+.settingsHeading,.modeChoice,#usePlace h3,.legend div{display:flex;align-items:center;gap:10px}
+.settingsHeading{padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.settingsHeading button{width:44px;height:44px;color:var(--green);margin-left:-10px}
+#settingsTitle{font-size:1.75rem;outline:none}
+#settings h2{font-size:1.23rem;margin:0 0 10px}
+.modeList{display:grid;gap:8px}
+.modeChoice,#usePlace{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}
+.modeChoice{width:100%;text-align:left;justify-content:start;gap:13px;line-height:1.25;font-weight:650}
+.modeChoice>.icon{width:23px;height:23px;color:var(--green)}
+.modeChoice small{display:block;color:#50655e;font-weight:400;font-size:.84rem;margin-top:4px}
+.modeChoice[aria-pressed=true],#usePlace.active{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.modeChoice[aria-pressed=true]{background:#eaf2ea}
+.modeChoice>.icon:last-child,#usePlace h3 .icon{margin-left:auto;background:var(--green);color:white;width:21px;height:21px;padding:3px;border-radius:50%}
+.modeChoice:not([aria-pressed=true])>.icon:last-child,#usePlace:not(.active) h3 .icon{display:none}
+#usePlace{margin:12px 0}
+#usePlace h3{font:650 1rem/1.3 DM,Arial,sans-serif;letter-spacing:0}
+#usePlace label{display:block;min-width:0;font-weight:550;font-size:.87rem;margin:12px 0 0}
+#usePlace input{display:block;background:var(--paper);border:1px solid #c8d3cc;border-radius:10px;padding:7px 9px;height:43px;font-size:1rem;min-width:0;max-width:100%;font-weight:400;color:var(--ink);margin-top:4px}
+#usePlace input:focus{outline:2px solid var(--green)}
+.timeFields{display:grid;grid-template-columns:1.18fr 1fr;gap:9px}
+#usePlace button{width:100%;background:var(--green);color:white;border-radius:11px;height:44px;font-size:.95rem;margin-top:15px}
+#geoStatus,#geoError{font-size:.88rem;color:var(--green)}
+#geoError{color:#932f20}
+.legend{border-top:1px solid var(--line);margin:15px 0 10px;padding-top:14px;font-size:.92rem}
+.legend div{margin:7px 0}
+.legend p,.privacy{color:var(--muted);font-size:.84rem;line-height:1.42;margin-top:8px}
+#caption .season{display:inline-block;color:var(--green);background:var(--tint);padding:3px 7px;border-radius:6px;font:650 .74rem/1.3 DM,Arial,sans-serif;margin-right:5px}
+#caption div{gap:4px 8px;flex-wrap:wrap}
+#variants .season{font-weight:650;font-size:.69rem;color:var(--green)}
+.empty p+.outline,.empty .outline+.outline{margin:10px 4px 0}
 @media(max-width:630px){
  .toolbar:has(#trail a) .locationButton span,.toolbar:has(~ .favorites) .locationButton span{display:none}
  .toolbar:has(#trail a) .locationButton,.toolbar:has(~ .favorites) .locationButton{padding:0}
  .locationButton{font-size:.81rem}
+}
+@media(max-width:360px){
+ #settings{padding-inline:10px}
+ #usePlace{padding:11px}
+ #usePlace input{padding-inline:5px}
+ .modeChoice{gap:8px;padding:12px}
 }

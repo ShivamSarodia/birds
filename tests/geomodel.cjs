@@ -4,7 +4,8 @@ const {predict,unpack}=new Function('self',fs.readFileSync(prefix+'worker.js','u
 const model=unpack(fs.readFileSync(prefix+'birdnet-4.1-ca.bin').buffer);
 const [inputs,expected]=JSON.parse(fs.readFileSync('build/geo/reference.json'));
 let count=0,maximum=0,total=0,flips=0;
-const band=s=>s<.10?0:s<.29?1:2;
+const minimum=1/(1+9*Math.exp(-2.5*Math.log10(.0001/.003)));
+const band=s=>s<minimum?0:s<=Math.fround(.10)?1:2;
 for(const [i,row] of inputs.entries()){
  const scores=predict(model,...row);
  assert.equal(scores.length,expected[i].length);

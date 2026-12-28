@@ -4,7 +4,7 @@ const nearby=(()=>{
  const settingsKey='fieldmark.location.v1',cacheKey='fieldmark.scores.4.1.f0a2d36e';
  const miles=9,checkEvery=5*60*1000;
  const get=s=>document.querySelector(s);
- const dialog=get('#locationDialog'),button=get('#locationButton');
+ const button=get('#locationButton');
  const status=get('#geoStatus'),error=get('#geoError'),place=get('#place');
  const read=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
  let volatile=false;
@@ -21,11 +21,12 @@ const nearby=(()=>{
   return p?.mode==='device'||(p?.mode==='fixed'&&validPoint(p))?p:null;
  }
  // BirdNET uses 1–7, 8–14, 15–21 and 22–end of each local calendar month.
- function period(date=new Date()){
+ function period(p=choice){
+  const date=p?.mode==='fixed'&&p.date?new Date(p.date+'T12:00:00'):new Date();
   const month=date.getMonth(),part=Math.min(3,Math.floor((date.getDate()-1)/7));
   const week=month*4+part+1;
   const last=part===3?new Date(date.getFullYear(),month+1,0).getDate():7*(part+1);
-  return {week,key:date.getFullYear()+'-'+week,
+  return {month:month+1,week,key:date.getFullYear()+'-'+week,
    label:date.toLocaleString('en-US',{month:'long'})+' '+(part*7+1)+'–'+last};
  }
  function distance(a,b){
@@ -34,10 +35,14 @@ const nearby=(()=>{
    Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin((a.lon-b.lon)*rad/2)**2;
   return 7917.6*Math.asin(Math.min(1,Math.sqrt(d)));
  }
- const band=score=>score<.10?'unlikely':score<.29?'rare':'regular';
- const descriptions={unlikely:'Unlikely here',rare:'Rare here',regular:'Regular here'};
+ // BirdNET v4.1 rate-to-score curve. Anchor score 0.1 at 0.3% of checklists.
+ const minimum=1/(1+9*Math.exp(-2.5*Math.log10(.0001/.003)));
+ const includes=id=>!choice||!!scores&&scores[id]>=minimum;
+ const band=score=>score<=Math.fround(.10)?'rare':'regular';
+ const descriptions={rare:'Rare here',regular:'Regular here'};
  const validScores=s=>s&&birds.every(b=>Number.isFinite(s[b.id])&&s[b.id]>=0&&s[b.id]<=1);
  let choice=preference(),point=null,scores=null,historyCache=cached();
+ let changed,back,applying=false,month=null;
  let worker=null,timeout,serial=0,busy=false,lastCheck=0,lastPeriod='',zips;
  const rate=id=>scores&&Number.isFinite(scores[id])?band(scores[id]):'';
  const description=level=>level?' · '+descriptions[level]:'';
@@ -47,46 +52,48 @@ const nearby=(()=>{
   const level=rate(chip.dataset.id);
   chip.hidden=false;
   chip.dataset.rate=level;
-  chip.querySelector('span').textContent=descriptions[level]||'Location';
+  chip.querySelector('span').textContent=descriptions[level]||'Settings';
  }
  function paint(next){
-  if(scores===next)return;
+  const previous=scores;
   scores=next;
-  for(const badge of document.querySelectorAll('.sizeBadge[data-bird-id]')){
-   const level=rate(badge.dataset.birdId);
-   badge.dataset.rate=level;
-   badge.title=badge.title.split(' · ')[0]+description(level);
-   badge.setAttribute('aria-label',badge.title);
-  }
-  profile();
+  month=scores?period().month:null;
+  update();
+  if(previous!==scores||!scores)changed();
  }
  function update(message=''){
-  const current=period();
-  get('#period').textContent='Size colors · '+current.label;
-  get('#disableLocation').hidden=!choice&&!busy;
+  const fixed=choice?.mode==='fixed',live=choice?.mode==='device';
+  const name=live?'Here & now':fixed?choice.zip||'Custom':'Settings';
+  const location=choice?.zip?choice.city+' '+choice.zip:point?point.lat.toFixed(2)+', '+point.lon.toFixed(2):name;
   button.dataset.state=busy?'busy':scores?'on':choice?'error':'off';
-  const name=choice?.zip|| (choice?.mode==='device'?'Nearby':'Location');
   button.querySelector('span').textContent=busy?'Updating…':name;
-  const location=choice?.zip?choice.city+' '+choice.zip:point?point.lat.toFixed(2)+', '+point.lon.toFixed(2):'';
-  button.title=choice?'Location settings · '+(location||name):'Set location';
+  button.title=choice?'Settings · '+location+' · '+period().label:'Settings';
   button.setAttribute('aria-label',button.title);
-  status.textContent=message||(scores?location:'Set a location to color the size badges.');
+  status.textContent=message||(scores?location+' · '+period().label:choice?'Local estimates unavailable.':'');
   if(volatile)status.textContent+=' Browser storage unavailable. Changes may not persist.';
-  get('#useDevice').disabled=busy;
-  get('#usePlace button').disabled=busy;
-  profile();
+  get('#allCalifornia').setAttribute('aria-pressed',String(!choice));
+  get('#useDevice').setAttribute('aria-pressed',String(live));
+  get('#usePlace').classList.toggle('active',fixed);
+  get('#useDevice').disabled=get('#usePlace button').disabled=busy;
+ }
+ function openSettings(){
+  const now=new Date(),pad=n=>String(n).padStart(2,'0');
+  const fixed=choice?.mode==='fixed'?choice:null;
+  place.value=fixed?fixed.zip||fixed.lat+', '+fixed.lon:'';
+  get('#placeDate').value=fixed?.date||[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-');
+  get('#placeTime').value=fixed?.time||pad(now.getHours())+':'+pad(now.getMinutes());
+  if(!busy)update();
+ }
+ function leaveSettings(){
+  if(applying){cancel();update()}
+  if(!choice||scores)error.textContent='';
  }
  function cancel(){
   ++serial;
   clearTimeout(timeout);
   worker?.terminate();
   worker=null;
-  busy=false;
- }
- function select(next){
-  choice=next;
-  write(settingsKey,next);
-  refresh(true);
+  busy=applying=false;
  }
  function disable(){
   cancel();
@@ -97,7 +104,6 @@ const nearby=(()=>{
   place.value='';
   error.textContent='';
   paint(null);
-  update();
  }
  function devicePosition(){
   return new Promise((resolve,reject)=>{
@@ -120,51 +126,52 @@ const nearby=(()=>{
    worker.postMessage({lat:point.lat,lon:point.lon,week});
   });
  }
- async function refresh(manual=false){
+ async function refresh(next=choice,manual=false){
   cancel();
   const request=serial;
-  if(!choice){paint(null);update();return}
   busy=true;
+  applying=manual;
   error.textContent='';
-  if(manual||lastPeriod!==period().key){paint(null);point=null}
-  if(manual||!scores)update(choice.mode==='device'?'Finding your location…':'Checking local birds…');
+  if(manual||!scores)update(next.mode==='device'?'Finding your location…':'Checking local birds…');
+  let result;
   try{
-   const here=choice.mode==='device'?await devicePosition():choice;
+   const here=next.mode==='device'?await devicePosition():next;
    if(request!==serial)return;
-   point=here;
-   lastCheck=Date.now();
-   const current=period();
-   lastPeriod=current.key;
+   const current=period(next);
    // Compare with the inference anchor, never the last GPS fix. Small steps accumulate.
-   historyCache=historyCache.filter(p=>p?.period===current.key&&validPoint(p)&&validScores(p.scores));
-   const hit=historyCache.find(p=>distance(p,here)<miles);
-   if(hit)paint(hit.scores);
+   historyCache=historyCache.filter(p=>validPoint(p)&&validScores(p.scores));
+   const hit=historyCache.find(p=>p.period===current.key&&distance(p,here)<miles);
+   if(hit)result=hit.scores;
    else{
-    paint(null);
     update('Loading BirdNET and estimating local birds…');
-    const results=await runModel(here,current.week);
+    result=await runModel(here,current.week);
     if(request!==serial)return;
-    historyCache.unshift({lat:here.lat,lon:here.lon,period:current.key,scores:results});
+    historyCache.unshift({lat:here.lat,lon:here.lon,period:current.key,scores:result});
     historyCache.length=Math.min(historyCache.length,6);
     write(cacheKey,historyCache);
-    paint(results);
    }
-   if(manual&&dialog.open)dialog.close();
+   // Commit the setting only once we have usable results.
+   choice=next;
+   point=here;
+   if(manual)write(settingsKey,choice);
   }catch(err){
    if(request!==serial)return;
-   paint(null);
    error.textContent=err.message;
-   lastCheck=Date.now();
-   lastPeriod=period().key;
   }finally{
    if(request===serial){
     clearTimeout(timeout);
     worker?.terminate();
     worker=null;
-    busy=false;
-    update(scores?'':'Local estimates unavailable.');
+    busy=applying=false;
    }
   }
+  lastCheck=Date.now();
+  lastPeriod=period().key;
+  if(result){
+   paint(result);
+   if(manual)back();
+  }else if(manual)update();
+  else paint(null);
  }
  async function applyPlace(event){
   event.preventDefault();
@@ -172,11 +179,12 @@ const nearby=(()=>{
   error.textContent='';
   if(busy)return;
   const request=serial;
+  const select=p=>refresh({...p,date:get('#placeDate').value,time:get('#placeTime').value},true);
   if(/^\d{5}$/.test(value)){
    try{
     if(!zips)zips=await (await fetch('geo/ca-zip.json')).json();
    }catch{error.textContent='Couldn’t load ZIP codes. Try coordinates.';return}
-   if(request!==serial||!dialog.open||place.value.trim()!==value)return;
+   if(request!==serial||get('#settings').hidden||busy||place.value.trim()!==value)return;
    const entry=zips[value];
    if(!entry){error.textContent='Enter a California ZIP code or latitude and longitude.';return}
    const [city,lat,lon]=entry;
@@ -195,16 +203,11 @@ const nearby=(()=>{
   const due=Date.now()-lastCheck;
   if(lastPeriod!==period().key||(choice.mode==='device'&&due>=(returned?60000:checkEvery)))refresh();
  }
- function start(){
-  document.addEventListener('click',event=>{
-   if(!event.target.closest('[data-location]'))return;
-   place.value=choice?.mode==='fixed'?choice.zip||choice.lat+', '+choice.lon:'';
-   if(!busy)update();
-   dialog.showModal();
-  });
-  get('#closeLocation').onclick=()=>dialog.close();
-  get('#disableLocation').onclick=disable;
-  get('#useDevice').onclick=()=>select({mode:'device'});
+ function start(onChange,onBack){
+  changed=()=>{}; // A cached fixed location can resolve before the initial route renders.
+  back=onBack;
+  get('#allCalifornia').onclick=()=>{disable();back()};
+  get('#useDevice').onclick=()=>refresh({mode:'device'},true);
   get('#usePlace').onsubmit=applyPlace;
   document.addEventListener('visibilitychange',()=>check(true));
   window.addEventListener('pageshow',()=>check(true));
@@ -213,12 +216,17 @@ const nearby=(()=>{
    if(event.key!==settingsKey&&event.key!==null)return;
    choice=preference();
    historyCache=cached();
-   if(!choice)disable();
-   else refresh();
+   cancel();
+   point=null;
+   paint(null);
+   if(!get('#settings').hidden)openSettings();
+   if(choice)refresh();
   });
   window.addEventListener('online',()=>{if(choice&&!busy&&!scores)refresh()});
-  if(choice)refresh();
+  if(choice)refresh();else update();
+  changed=onChange;
   setInterval(check,60000);
  }
- return {start,rate,description,profile};
+ return {start,openSettings,leaveSettings,includes,rate,description,profile,
+  get month(){return month},get unavailable(){return !!choice&&!scores},get busy(){return busy}};
 })();

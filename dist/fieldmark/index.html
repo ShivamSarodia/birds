@@ -7,12 +7,12 @@
 <title>Fieldmark · Birds of California</title>
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <script defer src="birds.js"></script>
 <script defer src="variants.js?v=13"></script>
 <script defer src="guide.js?v=13"></script>
-<script defer src="nearby.js?v=1"></script>
-<script defer src="app.js?v=21"></script>
+<script defer src="nearby.js?v=2"></script>
+<script defer src="app.js?v=22"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -26,7 +26,7 @@
    <div class="toolbar" tabindex="-1">
     <nav id="trail" aria-label="Taxonomy"></nav>
     <span id="total" aria-live="polite"></span>
-    <button id="locationButton" class="locationButton" data-location aria-label="Set location" aria-haspopup="dialog"><i data-icon="pin"></i><span>Location</span></button>
+    <button id="locationButton" class="locationButton" data-act="settings" aria-label="Settings"><i data-icon="settings"></i><span>Settings</span></button>
     <button id="clearFavorites" data-act="clearFavorites" hidden>Clear all</button>
    </div>
    <div id="levelName" hidden></div>
@@ -37,23 +37,40 @@
 <main id="species" aria-labelledby="birdName" hidden></main>
 <div id="removal" hidden><span role="status"></span><button data-act="undoRemoval">Undo</button></div>
 <div id="storageWarning" role="status"></div>
-<dialog id="locationDialog" aria-labelledby="locationTitle">
- <div class="locationHeading"><h2 id="locationTitle">Local birds</h2><button id="closeLocation" aria-label="Close location settings" autofocus><i data-icon="close"></i></button></div>
- <p id="geoStatus" role="status"></p>
- <button id="useDevice"><i data-icon="pin"></i>Use my location</button>
+<main id="settings" aria-labelledby="settingsTitle" hidden>
+ <div class="settingsHeading">
+  <button id="settingsBack" data-act="settingsBack" aria-label="Back"><i data-icon="left"></i></button>
+  <h1 id="settingsTitle" tabindex="-1">Settings</h1>
+ </div>
+ <h2>Place and time</h2>
+ <div class="modeList">
+  <button id="allCalifornia" class="modeChoice">
+   <i data-icon="map"></i><span>All California<small>All birds, no local color coding</small></span><i data-icon="check"></i>
+  </button>
+  <button id="useDevice" class="modeChoice">
+   <i data-icon="pin"></i><span>Here &amp; now<small>Follow my location and today’s date</small></span><i data-icon="check"></i>
+  </button>
+ </div>
  <form id="usePlace">
+  <h3>Custom place and time <i data-icon="check"></i></h3>
   <label for="place">California ZIP code or coordinates</label>
-  <div><input id="place" placeholder="94114 or 37.76, -122.43" required autocomplete="off" spellcheck="false" maxlength="48"><button>Apply</button></div>
+  <input id="place" placeholder="94114 or 37.76, -122.43" required autocomplete="off" spellcheck="false" maxlength="48">
+  <div class="timeFields">
+   <label>Date<input type="date" id="placeDate" required min="0001-01-01" max="9999-12-31"></label>
+   <label>Local time<input type="time" id="placeTime" required></label>
+  </div>
+  <button type="submit">Use this place and time</button>
  </form>
+ <p id="geoStatus" role="status"></p>
  <p id="geoError" role="alert"></p>
  <div class="legend">
-  <strong id="period"></strong>
-  <div><span class="key" data-rate="unlikely">Red</span>Unlikely here</div>
-  <div><span class="key" data-rate="rare">Yellow</span>Rare here</div>
-  <p>BirdNET estimates how often local birders report a species. Red means under 0.3% of checklists and yellow means roughly 0.3–1%.</p>
+  <strong>Local checklist frequency</strong>
+  <div><span class="key" data-rate="rare">Yellow</span>0.01% to 0.3%</div>
+  <div><span class="key">Normal</span>Above 0.3%</div>
+  <p>Birds below 0.01% are hidden, including in Favorites. Saved birds stay saved.</p>
+  <p>BirdNET estimates vary by place and week. Time of day doesn’t affect the estimate. Illustrations follow the month when seasonal data is available.</p>
  </div>
- <p class="privacy">Your location stays in this browser. The model downloads once (9.5 MB). Device location refreshes while the guide is open.</p>
- <button id="disableLocation" hidden>Turn off and forget location</button>
-</dialog>
+ <p class="privacy">Location and estimates stay on this device. The first local search downloads a 9.5 MB model.</p>
+</main>
 </body>
 </html>

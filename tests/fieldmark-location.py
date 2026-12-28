@@ -21,49 +21,124 @@ def exercise(browser, url):
 
     def ready():
         page.wait_for_selector('#locationButton[data-state="on"]')
-        for band, color in [('unlikely', 'rgb(207, 57, 47)'), ('rare', 'rgb(255, 223, 104)')]:
-            badges = loc(f'.sample .sizeBadge[data-rate="{band}"]')
-            assert badges.count() > 0
-            assert badges.evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor===getComputedStyle(els[0]).backgroundColor)")
-            assert badges.first.evaluate("e=>getComputedStyle(e).backgroundColor") == color
+        assert loc('.sample .sizeBadge[data-rate=regular]').count()
+        assert not loc('[data-rate=unlikely]').count()
+        badges = loc('.sample .sizeBadge[data-rate=rare]')
+        assert badges.count()
+        assert badges.evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgb(255, 223, 104)')")
+
+    def settings():
+        loc('#locationButton').tap()
+        loc('#settingsTitle').wait_for()
 
     page.goto(url, wait_until="domcontentloaded")
     loc(".sample").first.wait_for()
-    assert not workers
-    loc("#locationButton").tap()
-    loc("#place").fill("94114")
-    loc("#usePlace button").tap()
+    assert not workers and loc('.sample').count() == 696
+    assert not loc('.sample [data-rate]:not([data-rate=""])').count()
+    page.evaluate("""localStorage.setItem('fieldmark.favorites.v1',JSON.stringify(
+        ['#bird/3950','#bird/3954','#family/Scolopacidae']))""")
+    page.reload(wait_until='domcontentloaded')
+    settings()
+    assert loc('#placeDate').input_value() == '2026-02-07'
+    assert loc('#placeTime').input_value() == '15:00'
+    loc('#place').fill('94114')
+    loc('#placeDate').fill('2026-12-28')
+    loc('#placeTime').fill('08:37')
+    loc('#usePlace button').tap()
     ready()
-    page.reload(wait_until="domcontentloaded")
+    assert loc('.sample').count() == 388
+    assert loc('.sample [data-rate=rare]').count() == 170
+    assert not loc('[href="#bird/3950"]').count()
+    assert loc('[href="#bird/3954"] img').get_attribute('src').endswith('147-01-0.webp')
+    page.reload(wait_until='domcontentloaded')
     ready()
     assert len(workers) == 1
-    loc("#locationButton").tap()
-    loc("#useDevice").tap()
-    loc("#locationDialog").wait_for(state="hidden")
+    page.goto(url+'#bird/3950', wait_until='domcontentloaded')
+    loc('#species .empty').wait_for()
+    assert not loc('#viewer').count()
+    loc('[data-act=close]').tap()
     ready()
+    loc('#query').fill('Hudsonian Godwit')
+    assert not loc('.sample').count()
+    loc('#query').fill('')
+    loc('#favoritesLink').tap()
+    assert loc('#collection .card').count() == 2
+    assert not loc('[href="#bird/3950"]').count()
+    loc('[href="#bird/3954"]').tap()
+    assert loc('#caption strong').inner_text() == 'Nonbreeding adult'
+    assert loc('#caption .season').inner_text() == 'In season · Dec'
+    assert loc('#variants .season').count() == 1
+    loc('#viewer .next').tap()
+    assert loc('#caption strong').inner_text() == 'Breeding adult'
+    assert not loc('#caption .season').count()
+    loc('.localRate').tap()
+    assert loc('#placeTime').input_value() == '08:37'
+    assert loc('#placeDate').input_value() == '2026-12-28'
+    loc('#placeDate').fill('2026-05-09')
+    loc('#usePlace button').tap()
+    loc('#settings').wait_for(state='hidden')
+    assert loc('#caption strong').inner_text() == 'Breeding adult'
+    assert loc('#caption .season').inner_text() == 'In season · May'
+    loc('[data-act=close]').tap()
+    loc('#browseLink').tap()
+    settings()
+    loc('#placeDate').fill('2026-02-07')
+    loc('#usePlace button').tap()
+    ready()
+    assert len(workers) == 3
+    settings()
+    loc("#useDevice").tap()
+    loc("#settings").wait_for(state="hidden")
+    ready()
+    assert loc('#locationButton span').inner_text() == 'Here & now'
     # Small steps accumulate from the last prediction. A return trip reuses the first.
     for lat, n in [(37.76004, 1), (37.83, 1), (37.91, 2), (37.76, 2)]:
         ctx.set_geolocation({"latitude": lat, "longitude": -122.43})
         page.reload(wait_until="domcontentloaded")
         ready()
-        assert len(workers) == n
+        assert len(workers) == n + 2
     page.clock.set_fixed_time(datetime(2026, 2, 8, 15, tzinfo=timezone.utc))
     page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
-    page.wait_for_function("document.querySelector('#period').textContent.includes('8–14')")
+    page.wait_for_function("document.querySelector('#locationButton').title.includes('8–14')")
     ready()
-    assert len(workers) == 3 and len(downloads) == 1
+    assert len(workers) == 5 and len(downloads) == 1
     loc('.sample:has([data-rate="rare"])').first.tap()
     assert loc('.localRate').inner_text() == 'Rare here'
     loc('[data-act=photos]').tap()
     assert loc('#viewer .sizeBadge').get_attribute('data-rate') == 'rare'
     loc('.localRate').tap()
-    loc('#disableLocation').tap()
+    loc('#allCalifornia').tap()
+    loc('#settings').wait_for(state='hidden')
+    loc('[data-act=close]').tap()
+    page.wait_for_selector('.sample')
+    assert loc('.sample').count() == 696
+    loc('#favoritesLink').tap()
+    assert loc('#collection .card').count() == 3
     assert not loc('.sizeBadge[data-rate="rare"]').count()
     assert page.evaluate("""!localStorage.getItem('fieldmark.location.v1') &&
         Object.keys(localStorage).every(k=>!k.startsWith('fieldmark.scores'))""")
+    # Exercise exact checklist boundaries separately from the model's natural output.
+    ids = page.evaluate('''() => {
+        const ids=birds.slice(0,4).map(b=>b.id);
+        const scores=Object.fromEntries(birds.map(b=>[b.id,0]));
+        const cutoff=1/(1+9*Math.exp(-2.5*Math.log10(.0001/.003)));
+        [cutoff-1e-9,cutoff,.1,.100001].forEach((s,i)=>scores[ids[i]]=s);
+        localStorage.setItem('fieldmark.location.v1',JSON.stringify({
+          mode:'fixed',lat:37.76,lon:-122.43,date:'2026-02-08',time:'07:00'}));
+        localStorage.setItem('fieldmark.scores.4.1.f0a2d36e',JSON.stringify([
+          {lat:37.76,lon:-122.43,period:'2026-6',scores}]));
+        return ids;
+    }''')
+    page.reload(wait_until='domcontentloaded')
+    loc('#browseLink').tap()
+    ready()
+    assert loc('.sample').count() == 3
+    assert not loc(f'.sample[href="#bird/{ids[0]}"]').count()
+    for bird, band in zip(ids[1:], ['rare', 'rare', 'regular']):
+        assert loc(f'.sample[href="#bird/{bird}"] .sizeBadge').get_attribute('data-rate') == band
     assert not errors, errors
     ctx.close()
-    print('PASS ZIP, GPS movement, reload, return trip, weekly rollover, colors and opt-out')
+    print('PASS thresholds, seasonal views, favorites, ZIP, GPS movement, reload, return trip, weekly rollover, colors and opt-out')
 
 
 if __name__ == '__main__':
