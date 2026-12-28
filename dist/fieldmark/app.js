@@ -3,7 +3,6 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const paths={
- info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v5m0-9v.4',
  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
  layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -317,13 +316,6 @@ function detail(b,position=0){
  <div class="tools"><button data-act="narrow" data-key="family" data-i="${b.i}" class="link">Browse ${esc(b.family)}</button></div></div>`);
  picture();
 }
-function about(){
- openModal('aboutModal',`<h2 id="modalTitle">About Fieldmark</h2><p>Explore the 696 species on California’s October 2026 checklist. It includes established introductions and rare visitors. Some birds have only a handful of state records.</p>
- <h3>Browsing birds</h3><p>In list view, choose an order and then a family to see its species. Select a name in the path above the list to go back.</p>
- <p>In grid view, turn on grouping to organize all matches by order. If every bird shares an order, the guide groups by family, then by genus. Birds in the same genus stay together in one list. Tap a group heading to fold or reopen it.</p>
- <p>Use several clues together. Age, sex, season, wear and lighting can all change what you see. Field notes describe tendencies, and some birds can’t be separated from a photo alone.</p>
- <p><a href="licenses.html" target="_blank" rel="noopener">Licenses</a></p>`);
-}
 // List navigation has one level per URL. Never infer a selection just because
 // one result remains. Grid filters stay separate from the current list path.
 let gridFilters={...emptyFilters},listHash='#orders';
@@ -379,7 +371,6 @@ document.addEventListener('click',event=>{
  if(!e)return;
  const {act,key,value}=e.dataset,i=Number(e.dataset.i);
  switch(act){
- case 'about':about();break;
  case 'detail':detail(birds[i]);break;
  case 'close':modal.close();break;
  case 'pick':pick(key);break;

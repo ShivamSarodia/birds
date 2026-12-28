@@ -42,7 +42,12 @@ function verify(rank,items){
 }
 assert.equal(w.location.hash,'');
 const clean=()=>assert.equal(all('#compare,#comparison,#tray,.plus,[data-act=groups],[data-act=toggle],[data-act=selectAll],.taxonAdd,[data-act=compare],#detailActions').length,0);
-clean();act('about');assert(!$('#modal').textContent.includes('Comparing birds'));act('close');
+clean();
+assert.equal(all('header #query').length,1);
+assert.equal(all('.hero,[data-act="about"],[href="coast.webp"]').length,0);
+assert($('footer a[href="licenses.html"]'));
+d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'/'}));
+assert.equal(d.activeElement,$('#query'));
 function verifyBranches(rank,items){
  const keys=[...new Set(items.map(b=>b[rank]))].sort((a,b)=>a.localeCompare(b));
  assert.deepEqual(all('.branch').map(a=>a.dataset.key),keys);
