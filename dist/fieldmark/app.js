@@ -76,7 +76,7 @@ function findBirds(scope={order,family,genus}){
  return groups.length?groups:within.filter(b=>normalize(orderNames[b.order]).includes(q));
 }
 function card(b){
- return `<article class="card"><button class="cardMain" data-act="detail" data-i="${b.i}" aria-label="View ${esc(b.name)}">${cover(b)}<span class="cardText">${name(b)}</span><span class="extra">${esc(b.notes[0])}</span></button>${star('#bird/'+b.id)}</article>`;
+ return `<article class="card"><button class="cardMain" data-act="detail" data-i="${b.i}" aria-label="View ${esc(b.name)}">${cover(b)}<span class="cardText">${name(b)}</span><span class="extra">${esc(fieldSummaries[b.id])}</span></button>${star('#bird/'+b.id)}</article>`;
 }
 const orderNames={
  Accipitriformes:'Hawks, eagles, kites and ospreys',Anseriformes:'Ducks, geese and swans',

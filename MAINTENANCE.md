@@ -47,7 +47,7 @@ A short left swipe or keyboard focus reveals the trash button on a favorite. Swi
 
 ### Species details
 
-`dist/fieldmark/profile.js` renders the profile. The stable checklist indices in `dist/fieldmark/field-notes.js` connect species to shared field settings, behavior notes, specific diagnostic marks and two lookalikes. The longer `fullProfiles` records override the shared notes. Preserve order in `data/fieldmark.json`. The profile uses the inverse BirdNET 4.1 score curve for estimated local checklist frequency. All California offers location setup instead of a number.
+`dist/fieldmark/profile.js` renders the profile. The stable checklist indices in `dist/fieldmark/field-notes.js` connect species to shared field settings, behavior notes, specific diagnostic marks and two lookalikes. Edit the one-sentence introductions in `fieldSummaries` by taxon ID. They appear in species profiles and desktop lists. Keep the shorter `notes[0]` headings for Baybird practice. The longer `fullProfiles` records override the other shared notes. Preserve order in `data/fieldmark.json`. The profile uses the inverse BirdNET 4.1 score curve for estimated local checklist frequency. All California offers location setup instead of a number.
 
 Order and family links use the existing browse routes. `#genus/Vireo` filters the family exactly by genus. Species links search the family for the common name. Comparison navigation may display the selected species even when its score is below the browse cutoff. It leaves the stored filters unchanged. The comparison sparkle shares the Favorites prompt formatter, passing only the two bird keys, and opens ChatGPT only on a click.
 

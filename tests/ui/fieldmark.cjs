@@ -160,7 +160,7 @@ assert($('#viewer .art img[src$="guide/17375.webp"]'));
 verifySize($('#viewer .sizeBadge'));
 act('photos');
 verifySize($('#viewer .sizeBadge'));
-assert($('.profile .cue'));
+assert.equal($('.profile .cue').textContent,$('.card .extra').textContent);
 assert.equal($('#birdName').textContent,$('.speciesName').textContent);
 assert.equal(all('.tile').length,4);
 act('expand');assert($('#zoom').open);
@@ -241,6 +241,16 @@ view('[data-act=art]').click();
 assert.equal(view('[data-act=art]').getAttribute('aria-pressed'),'true');
 const allCounts=plover.w.eval(`birds.map(b=>[galleryItems(b,6).length,b.photos.length+(guideArt[b.id]?.length||0)])`);
 for(const [actual,expected] of allCounts)assert.equal(actual,expected);
+const summaries=plover.w.eval('birds.map(b=>fieldProfile(b).summary)');
+assert.equal(new Set(summaries).size,birds.length);
+for(const b of birds){
+ const summary=summaries[b.i];
+ // A quoted call can contain punctuation, as in the Barred Owl’s “Who cooks for you?”
+ assert.match(summary.replace(/“[^”]*”/g,'call'),/^[A-Z][^.!?]+[.]$/,b.name);
+ assert.notEqual(summary,b.notes[0],b.name);
+}
+assert.match(summaries[126],/limpets/);
+assert.match(summaries[211],/burrows/);
 assert(plover.w.eval(`birds.every(b=>{
  const p=fieldProfile(b);
  return [p.summary,p.habitat,p.where,p.action,p.social,p.active,genusNames[b.genus],orderNames[b.order],b.group].every(Boolean)

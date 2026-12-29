@@ -33,8 +33,9 @@ function comparisonKey(i,j){
  return i<j?i+'/'+j:j+'/'+i;
 }
 function fieldProfile(b){
- if(fullProfiles[b.i])return fullProfiles[b.i];
- const [summary,head,body,action,tip]=b.notes;
+ const summary=fieldSummaries[b.id];
+ if(fullProfiles[b.i])return {...fullProfiles[b.i],summary};
+ const [,head,body,action,tip]=b.notes;
  const marks=[[1,'Head & bill',head],[1,'Body & wings',body],[2,'ID tip',tip]];
  const diagnostic=diagnosticMarks[b.i];
  if(diagnostic){
