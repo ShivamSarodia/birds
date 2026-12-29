@@ -49,8 +49,11 @@ def exercise(browser, url, width):
     loc('#zoom').wait_for(state='hidden')
     swipe(True)
     assert loc('[data-act=flight]').get_attribute('aria-pressed')=='true'
-    assert 'Flight' not in loc('.tile strong').all_text_contents()
-    assert 'Breeding male · Flight' in loc('.tile strong').all_text_contents()
+    assert 'Flight' not in loc('#viewer').inner_text()
+    assert 'Breeding male' in loc('.tile strong').all_text_contents()
+    loc('.tile').filter(has_text='Breeding male').first.tap()
+    assert loc('#caption strong').inner_text() == 'Breeding male'
+    loc('[data-act=collapse]').tap()
     swipe(True)
     assert loc('[data-act=photos]').get_attribute('aria-pressed')=='true'
     assert loc('.tile').count()==4

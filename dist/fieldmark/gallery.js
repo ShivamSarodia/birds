@@ -9,7 +9,8 @@ function monthRange(months){
 }
 function galleryItems(b,month){
  const art=viewsFor(b).map((view,i)=>({
-  ...view,alt:view.label||'Illustration '+(i+1),label:view.label==='Flight'?'':view.label,src:'guide/'+view.file,
+  ...view,alt:view.label||'Illustration '+(i+1),src:'guide/'+view.file,
+  label:view.view==='flight'?view.label.split(' · ').filter(part=>part!=='Flight').join(' · '):view.label,
   category:view.view==='flight'||/wing detail/i.test(view.label)?'flight':'art'
  }));
  // Dates can overlap. Keep the source order within each group of matches.
