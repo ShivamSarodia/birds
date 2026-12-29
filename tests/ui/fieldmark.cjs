@@ -265,6 +265,13 @@ assert(plover.w.eval(`birds.every(b=>{
   && !taxonomy(b).includes('undefined');
 })`));
 console.log('PASS gallery, profile, taxonomy and lookalike coverage for all 696 species.');
+const reviewedPair=plover.w.eval(`[
+ fieldProfile(birds[329]).similar.find(([i])=>i===332)[1],
+ fieldProfile(birds[332]).similar.find(([i])=>i===329)[1]
+]`);
+assert.equal(reviewedPair[0],reviewedPair[1]);
+assert.match(reviewedPair[0],/bill shape, feet and hunting posture/);
+assert.match(plover.w.eval('fieldProfile(birds[402]).marks[0][2]'),/adults and juveniles/i);
 assert(art[4793].find(v=>v.age==='juvenile').caption.includes('Two dark bands unique'));
 assert(!plover.errors.length);
 plover.w.close();

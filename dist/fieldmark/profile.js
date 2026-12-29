@@ -33,17 +33,19 @@ function comparisonKey(i,j){
 }
 function fieldProfile(b){
  const summary=fieldSummaries[b.id];
- if(fullProfiles[b.i])return {...fullProfiles[b.i],summary};
+ const custom=fullProfiles[b.i];
+ const alternatives=custom?.similar??lookalikes[b.i].map(j=>[j,birds[j].notes[1]]);
+ const similar=alternatives.map(([j,text])=>[j,pairTips[comparisonKey(b.i,j)]??text]);
+ if(custom)return {...custom,summary,similar};
  const [,head,body,action,tip]=b.notes;
  const marks=[[1,'Head & bill',head],[1,'Body & wings',body],[2,'ID tip',tip]];
  const diagnostic=diagnosticMarks[b.i];
  if(diagnostic){
   const [part,label,text]=diagnostic;
-  marks[part-1]=[0,label,text];
+  const [mark]=marks.splice(part-1,1);
+  marks.unshift([0,label,text??mark[2]]);
  }
- return {...fieldSettings.get(b.i),summary,marks,action:visibleActions[b.i]||action,
-  similar:lookalikes[b.i].map(j=>[j,pairTips[comparisonKey(b.i,j)]||birds[j].notes[1]])
- };
+ return {...fieldSettings.get(b.i),summary,marks,action:visibleActions[b.i]||action,similar};
 }
 function comparisonImage(b,other,large=false){
  const views=viewsFor(b);
@@ -82,8 +84,12 @@ function mountProfile(b,frequency){
   const j=+el.dataset.pair,other=birds[j];
   const pairText=n.similar.find(([index])=>index===j)[1];
   const custom=!!fullProfiles[b.i];
-  const tip=custom?'':pairTips[comparisonKey(b.i,j)];
-  const traits=bird=>`<p><b>${esc(bird.name)}</b> · ${esc(custom?(bird===b?n.marks[0][2]:pairText):bird.notes[1]+' '+bird.notes[2])}</p>`;
+  const tip=pairTips[comparisonKey(b.i,j)];
+  const traits=bird=>{
+   const marks=bird===b?n.marks:fieldProfile(bird).marks;
+   const text=custom?(bird===b?marks[0][2]:pairText):marks.slice(0,2).map(mark=>mark[2]).join(' ');
+   return `<p><b>${esc(bird.name)}</b> · ${esc(text)}</p>`;
+  };
   show('Tell them apart',`<div class="side">
    ${[b,other].map(x=>`<div>${comparisonImage(x,x===b?other:b,true)}<b>${esc(x.name)}</b></div>`).join('')}</div>
    ${tip?'<p>'+esc(tip)+'</p>':traits(b)+traits(other)}
