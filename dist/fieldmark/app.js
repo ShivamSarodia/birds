@@ -29,10 +29,9 @@ const imageSrc=p=>p[3]||'../photos/'+p[0]+'.webp';
 const img=(b,j)=>`<img class="photo" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}">`;
 function sizeBadge(b){
  const inches=lengths[b.i];
- const level=1+[4,7,12,22].filter(n=>inches>n).length;
  const rate=nearby.rate(b.id);
  const label='Approximate adult length, bill to tail: '+inches+' inches'+nearby.description(rate);
- return `<span class="sizeBadge" data-bird-id="${b.id}" data-rate="${rate}" title="${label}" aria-label="${label}"><span class="bars" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${n<=level?'filled':''}" style="height:${2+n*1.7}px"></i>`).join('')}</span>${inches}″</span>`;
+ return `<span class="sizeBadge" data-bird-id="${b.id}" data-rate="${rate}" title="${label}" aria-label="${label}">${inches}″</span>`;
 }
 const inSeason=view=>nearby.month&&view.months?.includes(nearby.month);
 function viewsFor(b){

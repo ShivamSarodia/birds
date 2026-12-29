@@ -64,6 +64,11 @@ assert.equal(all('.hero,[data-act="about"],[href="coast.webp"]').length,0);
 assert($('footer a[href="licenses.html"]'));
 d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'/'}));
 assert.equal(d.activeElement,$('#query'));
+function verifySize(badge){
+ const bird=birds.find(b=>b.id===Number(badge.dataset.birdId));
+ assert.equal(badge.textContent,lengths[bird.i]+'″');
+ assert.equal(badge.childElementCount,0);
+}
 function verifyBranches(rank,items){
  const keys=[...new Set(items.map(b=>b[rank]))].sort((a,b)=>a.localeCompare(b));
  assert.deepEqual(all('.branch').map(a=>a.dataset.key),keys);
@@ -81,7 +86,7 @@ function verifyBranches(rank,items){
    assert.equal(img.closest('a').dataset.act,'detail');
    assert.equal(img.closest('a').querySelector('.sampleName')?.textContent,rank==='family'?b.name:undefined);
    assert(img.src.includes(artIds.has(b.id)?'/guide/':'/photos/'));
-   assert(img.closest('.plate').querySelector('.sizeBadge'));
+   verifySize(img.closest('.plate').querySelector('.sizeBadge'));
    return b.i;
   });
   assert.equal(ids.length,group.length);
@@ -136,8 +141,9 @@ act('detail');clean();
 assert(!$('#species').hidden && $('#catalog').hidden);
 assert(w.location.hash.startsWith('#bird/'));
 assert($('#viewer .art img').src.endsWith('guide/17375.webp'));
-assert.equal($('#viewer .sizeBadge i').parentNode.children.length,5);
+verifySize($('#viewer .sizeBadge'));
 act('photos');
+verifySize($('#viewer .sizeBadge'));
 assert($('.profile .cue'));
 assert.equal($('#birdName').textContent,$('.speciesName').textContent);
 act('next');assert.equal($('.num').textContent,'2 / 4');
