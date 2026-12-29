@@ -60,7 +60,7 @@ function galleryImage(b,item,eager){
  const photo=item.category==='photos',src=item.src;
  const preview=!photo||(!guideIds.has(b.id)&&item.photo===0);
  const alt=esc(b.name+' · '+item.alt+(photo?'':' · David Allen Sibley'));
- return `<span class="frame ${photo?'snapshot':'art'}"><img class="${photo?'photo':'illustration'}" src="${esc(src)}" ${preview?'data-preview="thumbs/320/'+esc(src.replace(/^\.\.\//,''))+'"':''} ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} alt="${alt}">${sizeBadge(b)}</span>`;
+ return `<span class="frame ${photo?'snapshot':'art'}"><img class="${photo?'photo':'illustration'}" src="${esc(src)}" ${preview?'data-preview="thumbs/320/'+esc(src.replace(/^\.\.\//,''))+'"':''} ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} alt="${alt}"></span>`;
 }
 function prepareGalleryImages(root){
  for(const img of root.querySelectorAll('img[data-preview]')){

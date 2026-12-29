@@ -175,10 +175,13 @@ footer.wrap{flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding:15p
 .detailBar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;position:sticky;top:0;z-index:3;max-width:1200px;background:white;margin:auto;text-align:center;padding:calc(11px + env(safe-area-inset-top)) 8px 8px}
 .detailBar>button{width:44px;height:44px;color:var(--green);font-size:1.2rem}
 #birdName{outline:none;color:#183b31;font-size:clamp(1.38rem,6.4vw,1.88rem);text-wrap:balance;overflow-wrap:anywhere}
-.scientific{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:2px}
+.scientific{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 7px;margin-top:2px}
 .detailBar .latin{font-size:.89rem;margin:0;overflow-wrap:anywhere}
 .scientific .localRate{flex:none;min-width:44px;min-height:34px;margin:-5px 0;border-radius:20px}
-.scientific .percent{min-width:44px;padding:4px 9px;border-radius:20px;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;color:#195740;background:#e3f2e6}
+.measurements{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.scientific .percent,.scientific .sizeBadge{padding:4px 9px;border-radius:20px;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.scientific .sizeBadge{position:static;background:#edf2eb;color:#304d43;box-shadow:none;letter-spacing:normal}
+.scientific .percent{min-width:44px;color:#195740;background:#e3f2e6}
 .localRate[data-band=yellow] .percent{color:#5a4100;background:#ffdf68}
 .localRate[data-band=red] .percent{color:#92231e;background:#ffd9d6}
 .spread{max-width:1200px;margin:auto}
@@ -195,7 +198,6 @@ footer.wrap{flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding:15p
 .tile:last-child:nth-child(odd){grid-column:1/-1}
 .tile:last-child:nth-child(odd) .frame{height:52cqw}
 .tile:only-child .frame{height:min(70cqw,45dvh)}
-.frame .sizeBadge{bottom:2px;right:2px;font-size:.75rem;padding:3px 7px}
 .season{display:inline-flex;align-items:center;gap:3px;border-radius:7px;padding:3px 7px;line-height:1.28;color:var(--muted);font-size:clamp(.7rem,3.1cqw,.81rem);font-weight:500}
 .season[data-match=true],.months [data-state=yes]{color:#195740;background:#e3f2e6}
 .season[data-match=false],.months [data-state=no],.months [data-state=observed]{color:#55595c;background:#eff0f1}
@@ -225,7 +227,6 @@ html:has(#zoom[open]){overflow:hidden}
 .slide{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
 .slide .frame{height:100%;margin:0}
 .slide .illustration{padding:6px 12px}
-.slide .sizeBadge{font-size:1rem;bottom:10px;right:12px;padding:5px 10px}
 .slide .photo{background:#192f2a}
 .imageNav{background:var(--paper);padding-block:12px 18px;border-top:1px solid var(--line)}
 #caption{line-height:1.28;overflow:auto;max-height:32dvh;font-size:1rem}

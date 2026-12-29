@@ -135,7 +135,10 @@ def exercise(browser, url):
     loc('.sample:has([data-rate="rare"])').first.tap()
     assert 0.01 <= float(loc('.localRate .percent').inner_text().rstrip('%')) <= 0.3
     loc('[data-act=photos]').tap()
-    assert loc('#viewer .sizeBadge').first.get_attribute('data-rate') == 'rare'
+    assert not loc('#viewer .sizeBadge').count()
+    assert loc('.scientific .localRate + .sizeBadge').inner_text().endswith('″')
+    assert loc('.scientific .sizeBadge').get_attribute('data-rate') == ''
+    assert loc('.scientific .localRate').get_attribute('data-band') == 'red'
     loc('.localRate').tap()
     loc('#allCalifornia').tap()
     loc('#settings').wait_for(state='hidden')
@@ -152,6 +155,7 @@ def exercise(browser, url):
     page.goto(url+'#bird/4885', wait_until='domcontentloaded')
     loc('.profile .localRate').wait_for()
     assert not loc('.scientific .percent').count()
+    assert loc('.scientific .sizeBadge').inner_text().endswith('″')
     for pct, expected, color in [
         (0.0251, '0.025%', 'rgb(255, 217, 214)'), (0.99, '0.99%', 'rgb(255, 217, 214)'),
         (0.999, '<1.0%', 'rgb(255, 217, 214)'), (1, '1.0%', 'rgb(255, 223, 104)'),

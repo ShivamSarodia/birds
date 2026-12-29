@@ -28,9 +28,8 @@ const byName=(a,b)=>a.name.localeCompare(b.name);
 const byGenus=(a,b)=>a.genus.localeCompare(b.genus)||byName(a,b);
 const sorted=birds.slice().sort(byGenus);
 const imageSrc=p=>p[3]||'../photos/'+p[0]+'.webp';
-function sizeBadge(b){
+function sizeBadge(b,rate=""){
  const inches=lengths[b.i];
- const rate=nearby.rate(b.id);
  const label='Approximate adult length, bill to tail: '+inches+' inches'+nearby.description(rate);
  return `<span class="sizeBadge" data-bird-id="${b.id}" data-rate="${rate}" title="${label}" aria-label="${label}">${inches}″</span>`;
 }
@@ -46,7 +45,7 @@ function viewsFor(b){
 function cover(b,index=0,full=false){
  const art=viewsFor(b)[index];
  const src=art?'guide/'+art.file:imageSrc(b.photos[examplePhotos[b.i]||0]);
- return `<span class="plate ${art?'art':'snapshot'}"><img ${previews.source(src,full)} data-bird="${b.i}" alt="${esc(b.name)}${art?' · '+esc(art.label||'Illustration')+' · David Allen Sibley':''}" ${full?'loading="eager" fetchpriority="high"':'loading="lazy"'}>${sizeBadge(b)}</span>`;
+ return `<span class="plate ${art?'art':'snapshot'}"><img ${previews.source(src,full)} data-bird="${b.i}" alt="${esc(b.name)}${art?' · '+esc(art.label||'Illustration')+' · David Allen Sibley':''}" ${full?'loading="eager" fetchpriority="high"':'loading="lazy"'}>${sizeBadge(b,nearby.rate(b.id))}</span>`;
 }
 const name=b=>`<span class="speciesName">${esc(b.name)}</span><span class="latin">${esc(b.latin)}</span>`;
 const count=n=>n.toLocaleString('en-US')+' species';
@@ -318,7 +317,7 @@ function detail(b){
  const frequency=nearby.frequency(b.id);
  page.innerHTML=`<div class="detailBar">
   <button data-act="close" aria-label="Back">${icon('left')}</button>
-  <div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><div class="scientific"><span class="latin">${esc(b.latin)}</span>${frequency?frequencyPill(frequency):''}</div></div>
+  <div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><div class="scientific"><span class="latin">${esc(b.latin)}</span><span class="measurements">${frequency?frequencyPill(frequency):''}${sizeBadge(b)}</span></div></div>
   ${star('#bird/'+b.id)}
  </div>
  <div class="spread"><div class="media"></div>

@@ -24,6 +24,7 @@ def exercise(browser, url, width):
         loc("#zoom[open]").wait_for()
         assert loc('.num').inner_text() == f'{i+1} / 11'
         assert loc('#slides').evaluate('(s,i)=>Math.abs(s.scrollLeft-s.clientWidth*i)<2', i)
+        assert not loc('#slides .sizeBadge').count()
         assert loc('#slides img').count() <= 3
         loc(f'.slide[data-index="{i}"] img').wait_for()
 
@@ -64,7 +65,9 @@ def exercise(browser, url, width):
     assert loc('.tile strong').all_text_contents().count('Breeding male')>=1
     assert loc('.observed[data-match=true]').count()==0
     assert loc(".tile:has(.season:not(.observed)) .observed").count()==0
-    assert loc('.tile').last.inner_text().strip().endswith('″')
+    assert loc('.tile').last.inner_text().strip() == ''
+    assert loc('.detailBar .sizeBadge').inner_text().endswith('″')
+    assert not loc('#viewer .sizeBadge').count()
     assert 'Photo ' not in loc('#viewer').inner_text()
     gray = 'rgb(239, 240, 241)'
     other = loc('.observed[data-match=false]')
