@@ -17,6 +17,7 @@ def exercise(browser, url, width):
     loc = page.locator
     loc('.favorites').wait_for()
     assert loc('#askFavorites').is_disabled()
+    assert loc('#askFavorites svg path').evaluate("p=>p.getAttribute('d')===paths.sparkle && !!paths.sparkle")
     client = page.context.new_cdp_session(page)
     keys = ['#order/Charadriiformes', '#family/Charadriidae', '#bird/1505663']
 

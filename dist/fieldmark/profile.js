@@ -5,8 +5,7 @@ const profileIcons={
  action:'M2 15q8-14 18-10-5 9-12 11M2 20q4-7 13-11M11 11V6m-3 8h4',
  social:'M2 6q4 0 6 4 2-4 6-4m-4 8q4 0 6 4 2-4 6-4',
  active:'M2 17h20M5 20h14M6 17a6 6 0 1 1 12 0M12 7V3M5 10L2 7m17 3 3-3',
- info:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M12 11v5m0-9v.2',
- sparkle:'M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM19 2v6M16 5h6M20 17v4M18 19h4'
+ info:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M12 11v5m0-9v.2'
 };
 const fieldLabels={habitat:'Habitat',where:'Where to look',action:'Behavior',social:'Social habits',active:'When to watch'};
 const confidence=['Diagnostic','Strong clue','Note this'];
