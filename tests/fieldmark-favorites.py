@@ -53,8 +53,8 @@ def exercise(browser, url, width):
             page.mouse.move(x-dx, y+dy, steps=10)
             # Motion slows while the bin is exposed, then catches up past the threshold.
             if dx>0:
-                offset = loc('.card').first.evaluate("r=>-parseFloat(r.style.getPropertyValue('--offset'))")
-                assert (66<offset<dx) if dx==90 else offset==dx
+                offset = loc('.card').first.evaluate("r=>parseFloat(r.style.getPropertyValue('--slide'))")
+                assert (46<offset<dx) if dx==72 else offset==dx
             page.mouse.up()
         page.wait_for_timeout(230)
 
@@ -63,12 +63,16 @@ def exercise(browser, url, width):
     text = prompt()
     assert 'current time' not in text and text.count('\n- ') == 3
     assert 'Species: Snowy Plover' in text and 'Family: Charadriidae' in text and 'Order: Charadriiformes' in text
+    loc('.remove').first.tap()
+    assert saved() == keys[:-1]
+    loc('#removal button').tap()
+    assert saved() == keys
     if mobile:
         drag(180, cancel=True)
         assert saved() == keys and not loc('.swiping').count()
-    drag(90)
+    drag(72)
     trash = loc('.revealed .remove')
-    assert '🗑' in trash.inner_text() and 'Snowy Plover' in trash.get_attribute('aria-label')
+    assert trash.locator('svg').count() == 1 and 'Snowy Plover' in trash.get_attribute('aria-label')
     assert saved() == keys
     trash.tap()
     loc('#removal').wait_for()
@@ -81,6 +85,26 @@ def exercise(browser, url, width):
     assert 'Snowy Plover' not in prompt()
     loc('#removal button').tap()
     assert saved() == keys
+    if mobile:
+        # Safari can interrupt pointer tracking without ending the touch.
+        # A stale lift coordinate must not unwind a completed drag.
+        loc('.cardMain').first.evaluate("""target=>{
+          const emit=(type,x)=>{
+            const t={clientX:x,clientY:130,identifier:1};
+            const touches=type==='touchend'?[]:[t];
+            target.dispatchEvent(Object.assign(new Event(type,{bubbles:true,cancelable:true}),
+              {touches,changedTouches:[t]}));
+          };
+          emit('touchstart',250);
+          emit('touchmove',219);
+          target.dispatchEvent(new PointerEvent('pointercancel',{bubbles:true,pointerType:'touch',pointerId:1}));
+          emit('touchmove',95);
+          emit('touchend',250);
+        }""")
+        assert saved() == keys[:-1]
+        page.reload(wait_until='domcontentloaded')
+        loc('.favorites').wait_for()
+        assert saved() == keys[:-1] and loc('.card').count() == 2
     many = page.evaluate("birds.slice(0,45).map(b=>'#bird/'+b.id)")
     seed(many)
     assert loc('.card').count() < len(many)

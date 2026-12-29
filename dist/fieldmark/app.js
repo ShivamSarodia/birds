@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const paths={
+ trash:'M3.5 6h17M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7',
  question:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9.3 9a2.8 2.8 0 1 1 4.2 2.5Q12 12.3 12 14m0 3v.1',
  settings:'M3 6h4m4 0h10M3 18h10m4 0h4M9 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4M15 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4M3 12h10m4 0h4m-6-2a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
  map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
@@ -142,7 +143,7 @@ window.addEventListener('storage',event=>{
 function favoriteRow(key,bird){
  const {rank,title,common}=entries.get(key);
  const label=common?`<span class="speciesName">${esc(title)}</span><span class="common">${esc(common)}</span>`:name(bird);
- return `<article class="card"><a class="cardMain" draggable="false" href="${esc(key)}" data-act="branch">${cover(bird)}<span class="cardText">${label}</span><span class="rank">${rank}</span>${icon('right')}</a><button class="remove" data-act="removeFavorite" data-key="${esc(key)}" aria-label="Remove ${esc(title)} from favorites"><span aria-hidden="true">🗑️</span></button></article>`;
+ return `<article class="card"><a class="cardMain" draggable="false" href="${esc(key)}" data-act="branch">${cover(bird)}<span class="cardText">${label}</span><span class="rank">${rank}</span></a><button class="remove" data-act="removeFavorite" data-key="${esc(key)}" aria-label="Remove ${esc(title)} from favorites">${icon('trash')}</button></article>`;
 }
 let removed,undoTimer;
 function dismissRemoval(){
@@ -171,7 +172,7 @@ function undoRemoval(){
 // Mobile browsers may suppress the next click after a fast drag. Accept a
 // single touch ending on the same control, and cancel its synthetic click.
 document.addEventListener('touchend',event=>{
- const button=event.target.closest('#askFavorites,#removal button,.favorites .remove');
+ const button=event.target.closest('#askFavorites,#removal button');
  if(!button||event.touches.length||event.changedTouches.length!==1)return;
  const {clientX,clientY}=event.changedTouches[0];
  if(!button.contains(document.elementFromPoint(clientX,clientY)))return;
@@ -455,67 +456,99 @@ function expand(){
 }
 const collection=$('#collection');
 
-// Only claim a gesture once its direction is clear. Let the browser handle
-// vertical scrolling, and keep ordinary taps on the profile link.
+// Touch and mouse share the drag physics, but use separate event streams.
+// A browser can cancel pointer events while the finger is still on the row.
 let swipe=null,swiped=false;
 function closeRevealed(){
  collection.querySelector('.revealed')?.classList.remove('revealed');
 }
-document.addEventListener('pointerdown',event=>{
- if(!event.isPrimary||event.button!==0)return;
+function beginSwipe(target,x,y,id,touch){
  swiped=false;
- const row=event.target.closest('.favorites .card');
+ const row=target.closest('.favorites .card');
  if(!row?.classList.contains('revealed'))closeRevealed();
- if(!row||!event.target.closest('.cardMain'))return;
- const action=row.querySelector('.remove').offsetWidth;
- swipe={row,id:event.pointerId,x:event.clientX,y:event.clientY,action,
+ if(!row)return;
+ const button=row.querySelector('.remove');
+ const action=parseFloat(getComputedStyle(row).getPropertyValue('--action'));
+ swipe={row,x,y,id,touch,action,key:button.dataset.key,button,
   start:row.classList.contains('revealed')?action:0,
-  threshold:Math.min(138,Math.max(102,row.clientWidth*.33))};
-});
-function trackSwipe(event){
- if(!swipe||event.pointerId!==swipe.id)return;
+  threshold:Math.min(120,Math.max(90,row.clientWidth*.27))};
+}
+function moveSwipe(clientX,clientY){
  const {row,x,y,start,threshold,action}=swipe;
- const dx=x-event.clientX,dy=Math.abs(y-event.clientY);
+ const dx=x-clientX,dy=Math.abs(y-clientY);
  if(!swipe.moving){
-  if(Math.max(Math.abs(dx),dy)<8)return;
-  if(Math.abs(dx)<dy*1.2){swipe=null;return}
+  if(Math.max(Math.abs(dx),dy)<6)return;
+  if(Math.abs(dx)<=dy){swipe=null;return}
   swiped=swipe.moving=true;
-  if(event.type==='pointermove')row.setPointerCapture(event.pointerId);
   row.classList.add('swiping');
  }
- // Resist once the bin is exposed, then release the resistance in one step.
- // A small reverse movement while lifting a finger should not undo that step.
+ // Slow the row after exposing the action. Release resistance at the
+ // threshold and tolerate a little recoil as the finger lifts.
  const distance=swipe.distance=Math.max(0,start+dx);
- swipe.armed=distance>=threshold-(swipe.armed?16:0);
+ swipe.armed=distance>=threshold-(swipe.armed?22:0);
  const offset=swipe.armed||distance<=action?distance:action+(distance-action)*.32;
- row.style.setProperty('--offset',-Math.min(offset,row.clientWidth)+'px');
+ row.style.setProperty('--slide',Math.min(offset,row.clientWidth)+'px');
  row.classList.toggle('armed',swipe.armed);
 }
-function finishSwipe(event){
- if(!swipe||event.pointerId!==swipe.id)return;
- // Fast swipes can have a final position beyond the last pointermove.
- if(event.type==='pointerup')trackSwipe(event);
- if(!swipe)return;
- const {row,distance,armed,moving}=swipe;
+function finishSwipe(cancelled=false){
+ const gesture=swipe;
  swipe=null;
- if(!moving)return;
- if(event.type==='pointerup'&&armed){
-  // Keep the original touch target through touchend. Never animate back to zero.
-  requestAnimationFrame(()=>{if(row.isConnected)removeFavorite(row.querySelector('.remove').dataset.key)});
+ if(!gesture?.moving)return;
+ const {row,distance,armed,key}=gesture;
+ if(!cancelled&&armed){
+  removeFavorite(key);
   return;
  }
  row.classList.remove('swiping','armed');
- row.style.removeProperty('--offset');
- if(event.type==='pointerup')row.classList.toggle('revealed',distance>=30);
+ row.style.removeProperty('--slide');
+ if(!cancelled)row.classList.toggle('revealed',distance>=24);
 }
-document.addEventListener('pointermove',trackSwipe);
-document.addEventListener('pointerup',finishSwipe);
-document.addEventListener('pointercancel',finishSwipe);
-collection.addEventListener('focusin',event=>{
- if(event.target.matches('.remove')){
-  closeRevealed();
-  event.target.closest('.card').classList.add('revealed');
- }
+
+document.addEventListener('touchstart',event=>{
+ if(event.touches.length!==1){finishSwipe(true);return}
+ const t=event.touches[0];
+ beginSwipe(event.target,t.clientX,t.clientY,t.identifier,true);
+},{passive:true});
+collection.addEventListener('touchmove',event=>{
+ if(!swipe?.touch)return;
+ const t=event.touches[0];
+ if(event.touches.length!==1||t.identifier!==swipe.id){finishSwipe(true);return}
+ moveSwipe(t.clientX,t.clientY);
+ if(swipe?.moving&&event.cancelable)event.preventDefault();
+},{passive:false});
+collection.addEventListener('touchend',event=>{
+ if(!swipe?.touch)return;
+ const t=event.changedTouches[0];
+ if(!t||t.identifier!==swipe.id||event.touches.length){finishSwipe(true);return}
+ // Allow a quick flick to finish on release, but don't let a stale lift
+ // coordinate undo the last drag. Moving back before release still cancels.
+ if(!swipe.moving||swipe.start+swipe.x-t.clientX>swipe.distance)moveSwipe(t.clientX,t.clientY);
+ if(!swipe)return;
+ const {moving,button,key}=swipe;
+ const tapped=!moving&&button.contains(event.target)&&button.contains(document.elementFromPoint(t.clientX,t.clientY));
+ if((moving||tapped)&&event.cancelable)event.preventDefault();
+ finishSwipe();
+ if(tapped)removeFavorite(key);
+},{passive:false});
+collection.addEventListener('touchcancel',()=>finishSwipe(true));
+
+document.addEventListener('pointerdown',event=>{
+ if(!event.isPrimary||event.button!==0||event.pointerType==='touch'&&'ontouchstart' in window)return;
+ beginSwipe(event.target,event.clientX,event.clientY,event.pointerId,false);
+});
+document.addEventListener('pointermove',event=>{
+ if(!swipe||swipe.touch||event.pointerId!==swipe.id)return;
+ const moving=swipe.moving;
+ moveSwipe(event.clientX,event.clientY);
+ if(!moving&&swipe?.moving)swipe.row.setPointerCapture(event.pointerId);
+});
+document.addEventListener('pointerup',event=>{
+ if(!swipe||swipe.touch||event.pointerId!==swipe.id)return;
+ moveSwipe(event.clientX,event.clientY);
+ finishSwipe();
+});
+document.addEventListener('pointercancel',event=>{
+ if(swipe&&!swipe.touch&&event.pointerId===swipe.id)finishSwipe(true);
 });
 collection.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&event.target.closest('.favorites')){

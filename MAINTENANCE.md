@@ -43,7 +43,7 @@ Browsing starts at `#orders` under Aves. The compact heading shows the current s
 
 The full 696-species catalog lives in `data/fieldmark.json`. Its photo choices are independent of the game's clues. For changes to species notes or measurements, also check the regenerated Practice guides. Preserve every local photo that either app references.
 
-Favorites shows a trash button on a short left drag. Continuing past the resistance point and releasing removes the item. The question mark opens a ChatGPT link only on demand. Its query contains the full saved set, including any hidden favorites, plus the active ZIP location or rounded coordinates when available. The browser tests intercept this link before it leaves the page.
+Each favorite has a trash button. A short left swipe expands it. Swiping past the resistance point and releasing removes the item. Track touch gestures through touchend because mobile browsers can cancel pointer tracking mid-drag. The question mark opens a ChatGPT link only on demand. Its query contains the full saved set, including any hidden favorites, plus the active ZIP location or rounded coordinates when available. The browser tests intercept this link before it leaves the page.
 
 ### Responsive Fieldmark previews
 
