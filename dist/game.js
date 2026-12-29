@@ -771,7 +771,7 @@ async function loadGuide(file){
   }
   return guides.get(file);
 }
-const fieldmarkUrl=id=>'fieldmark/#bird/'+id;
+const fieldmarkUrl=id=>'https://shivamsarodia.github.io/fieldmark/#bird/'+id;
 async function openGuess(g){
   const photos=referencePhotos(g);
   modal(g.name,`

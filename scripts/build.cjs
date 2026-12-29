@@ -67,25 +67,7 @@ for (const [i,b] of roster.entries()) {
 write('photo-bank.js','// Additional licensed iNaturalist photos by taxon ID. The original four stay in the checklist.\nconst extraPhotos={'+parts.join(',\n')+'};\n');
 const template = fs.readFileSync(path.join(__dirname,'photos/review.template.js'),'utf8');
 write('photo-review.js',template.replace('// INSERT REVIEW ROWS',rows.join('\n')));
-// The guide and Practice lessons share the same notes and stable checklist indices.
-const guide = input('fieldmark');
-assert.equal(guide.length,696);
-const guideIds = new Set(guide.map(b=>b.id));
-assert.equal(guideIds.size,guide.length);
-for (const bird of roster) assert(guideIds.has(bird.id),bird.name+' missing in Fieldmark');
-for (const [i,b] of guide.entries()) {
-  assert.equal(b.i,i,b.name);
-  assert.equal(b.notes.length,5,b.name);
-  assert.equal(b.photos.length,4,b.name);
-  for (const [id,author,license,url] of b.photos) {
-    assert(id && author && license,'Missing photo metadata for '+b.name);
-    if (url) assert(url.startsWith('https://inaturalist-open-data.s3.amazonaws.com/photos/'+id+'/'),url);
-    else assert(fs.existsSync(path.join(root,'dist/photos',id+'.webp')),b.name+' missing local photo '+id);
-  }
-}
-fs.mkdirSync(path.join(out,'fieldmark'),{recursive:true});
-write('fieldmark/birds.js','const birds=[\n'+guide.map(b=>JSON.stringify(b)).join(',\n')+'\n];\n');
-const files=['fieldmark/birds.js','birds.js','emeryville.js','fieldmark.json','emeryville-guide.json','photo-bank.js','photo-review.js'];
+const files=['birds.js','emeryville.js','fieldmark.json','emeryville-guide.json','photo-bank.js','photo-review.js'];
 const changed = files.filter(file=>read(file)!==fs.readFileSync(path.join(root,'dist',file),'utf8'));
 console.log('Staged',files.length,'files in build/generated for',roster.length,'species and',seen.size,'photos.');
 if (changed.length) {

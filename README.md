@@ -1,8 +1,8 @@
-# Baybird and Fieldmark
+# Baybird
 
-[Play Baybird](https://shivamsarodia.github.io/birds/) · [Browse Fieldmark](https://shivamsarodia.github.io/birds/fieldmark/)
+[Play Baybird](https://shivamsarodia.github.io/birds/) · [Browse Fieldmark](https://shivamsarodia.github.io/fieldmark/)
 
-Fieldmark covers all 696 species on the California checklist. Both apps deploy together. Baybird links to species profiles using relative URLs such as [Snow Goose](https://shivamsarodia.github.io/birds/fieldmark/#bird/558426).
+[Fieldmark](https://github.com/ShivamSarodia/fieldmark) is maintained and deployed separately. Baybird links to species profiles such as [Snow Goose](https://shivamsarodia.github.io/fieldmark/#bird/558426).
 
 Identify a California bird in six guesses from four photos. The Daily bird changes at 4 a.m. Pacific time. Practice keeps separate shuffled cycles for 286 California birds and 117 birds from Emeryville at low tide.
 
@@ -18,7 +18,7 @@ The complete static application lives in [dist](dist). No build step is required
 python3 -m http.server 3000 --directory dist
 ```
 
-Open [Baybird](http://localhost:3000/) or [Fieldmark](http://localhost:3000/fieldmark/). Some photographs load from iNaturalist Open Data, so the full game requires an internet connection. [Photo and data credits](dist/licenses.html) are also available from the game's help screen.
+Open [Baybird](http://localhost:3000/). Some photographs load from iNaturalist Open Data, so the full game requires an internet connection. [Photo and data credits](dist/licenses.html) are also available from the game's help screen.
 
 ## Verify changes
 
