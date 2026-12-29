@@ -38,21 +38,20 @@ const nearby=(()=>{
  // BirdNET v4.1 rate-to-score curve. Anchor score 0.1 at 0.3% of checklists.
  const minimum=1/(1+9*Math.exp(-2.5*Math.log10(.0001/.003)));
  const includes=id=>!choice||!!scores&&scores[id]>=minimum;
- const band=score=>score<=Math.fround(.10)?'rare':'regular';
- const descriptions={rare:'Rare here',regular:'Regular here'};
+ const band=percent=>percent<1?'red':percent<5?'yellow':'green';
+ const descriptions={red:'Under 1%',yellow:'1% to under 5%',green:'5% or more'};
  const validScores=s=>s&&birds.every(b=>Number.isFinite(s[b.id])&&s[b.id]>=0&&s[b.id]<=1);
  let choice=preference(),point=null,scores=null,historyCache=cached();
  let changed,back,applying=false,month=null;
  let worker=null,timeout,serial=0,busy=false,lastCheck=0,lastPeriod='',zips;
- const rate=id=>scores&&Number.isFinite(scores[id])?band(scores[id]):'';
- const description=level=>level?' · '+descriptions[level]:'';
  // Invert the published BirdNET 4.1 score curve to recover estimated
  // checklist frequency. A score itself is not a percentage.
+ const percentForScore=score=>Math.min(100,.3*10**(Math.log(9*score/(1-score))/2.5));
+ const rate=id=>scores&&Number.isFinite(scores[id])?band(percentForScore(scores[id])):'';
+ const description=level=>level?' · '+descriptions[level]+' of local checklists':'';
  function frequency(id){
   if(!scores)return null;
-  const score=scores[id];
-  const percent=.3*10**(Math.log(9*score/(1-score))/2.5);
-  return {percent:Math.min(100,percent),place:choice.zip||locationLabel(),period:period().label};
+  return {percent:percentForScore(scores[id]),place:choice.zip||locationLabel(),period:period().label};
  }
  function paint(next){
   const previous=scores;
@@ -231,7 +230,7 @@ const nearby=(()=>{
   changed=onChange;
   setInterval(check,60000);
  }
- return {start,openSettings,leaveSettings,includes,rate,description,frequency,
+ return {start,openSettings,leaveSettings,includes,rate,description,frequency,band,
   get activeLocation(){return choice&&scores?locationLabel():''},
   get month(){return month},get unavailable(){return !!choice&&!scores},get busy(){return busy}};
 })();

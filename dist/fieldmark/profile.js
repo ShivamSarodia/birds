@@ -15,7 +15,7 @@ function clueRank(level){
 }
 const percentFormat=new Intl.NumberFormat('en-US',{minimumSignificantDigits:2,maximumSignificantDigits:2});
 function frequencyPill({percent,place,period}){
- const band=percent<1?'red':percent<5?'yellow':'green';
+ const band=nearby.band(percent);
  let value=percentFormat.format(percent);
  // Keep rounding from suggesting that a lower-band estimate reached the cutoff.
  if(percent<.01)value='<0.01';

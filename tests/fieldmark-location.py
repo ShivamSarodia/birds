@@ -24,14 +24,16 @@ def exercise(browser, url):
     def total():
         return loc('.samples').evaluate_all("rows=>rows.reduce((n,s)=>n+Number(s.dataset.count),0)")
 
+    def colors(el):
+        return el.evaluate("e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor]")
+
     def ready():
         page.wait_for_selector('#locationButton[data-state="on"]')
-        page.wait_for_selector('.sample .sizeBadge[data-rate=regular]')
-        page.wait_for_selector('.sample .sizeBadge[data-rate=rare]')
-        assert not loc('[data-rate=unlikely]').count()
-        badges = loc('.sample .sizeBadge[data-rate=rare]')
-        assert badges.count()
-        assert badges.evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgb(255, 223, 104)')")
+        page.wait_for_selector('.sample .sizeBadge[data-rate=red]')
+        assert loc('.sample .sizeBadge').evaluate_all("""els=>els.every(e=>{
+            const pct=nearby.frequency(e.dataset.birdId).percent;
+            return e.dataset.rate===(pct<1?'red':pct<5?'yellow':'green');
+        })""")
 
     def settings():
         loc('#locationButton').tap()
@@ -53,7 +55,10 @@ def exercise(browser, url):
     loc('#usePlace button').tap()
     ready()
     assert total() == 388
-    assert page.evaluate("findBirds().filter(b=>nearby.rate(b.id)==='rare').length") == 170
+    assert page.evaluate("""findBirds().every(b=>{
+        const pct=nearby.frequency(b.id).percent;
+        return nearby.rate(b.id)===(pct<1?'red':pct<5?'yellow':'green');
+    })""")
     loc('#searchButton').tap()
     loc('#query').fill('godwit')
     assert not loc('[href="#bird/3950"]').count()
@@ -132,8 +137,11 @@ def exercise(browser, url):
     page.wait_for_function("document.querySelector('#locationButton').title.includes('8–14')")
     ready()
     assert len(workers) == 5 and len(downloads) == 1
-    loc('.sample:has([data-rate="rare"])').first.tap()
-    assert 0.01 <= float(loc('.localRate .percent').inner_text().rstrip('%')) <= 0.3
+    red=loc('.sample .sizeBadge[data-rate="red"]').first
+    thumbnail_colors=colors(red)
+    loc('.sample:has(.sizeBadge[data-rate=red])').first.tap()
+    assert colors(loc('.localRate .percent')) == thumbnail_colors
+    assert 0.01 <= float(loc('.localRate .percent').inner_text().strip('<%')) <= 1
     loc('[data-act=photos]').tap()
     assert not loc('#viewer .sizeBadge').count()
     assert loc('.scientific .localRate + .sizeBadge').inner_text().endswith('″')
@@ -148,7 +156,7 @@ def exercise(browser, url):
     loc('#favoritesLink').tap()
     assert loc('#collection .card').count() == 3
     assert 'I’m near' not in page.evaluate('favoritesPrompt()')
-    assert not loc('.sizeBadge[data-rate="rare"]').count()
+    assert not loc('.sizeBadge:not([data-rate=""])').count()
     assert page.evaluate("""!localStorage.getItem('fieldmark.location.v1') &&
         Object.keys(localStorage).every(k=>!k.startsWith('fieldmark.scores'))""")
     # Exercise the detail pill independently of the browse filter thresholds.
@@ -156,6 +164,7 @@ def exercise(browser, url):
     loc('.profile .localRate').wait_for()
     assert not loc('.scientific .percent').count()
     assert loc('.scientific .sizeBadge').inner_text().endswith('″')
+    palette = {}
     for pct, expected, color in [
         (0.0251, '0.025%', 'rgb(255, 217, 214)'), (0.99, '0.99%', 'rgb(255, 217, 214)'),
         (0.999, '<1.0%', 'rgb(255, 217, 214)'), (1, '1.0%', 'rgb(255, 223, 104)'),
@@ -165,14 +174,18 @@ def exercise(browser, url):
             '<span class="latin">Recurvirostra americana</span>'+frequencyPill({percent,place:'94114',period:'Feb 8–14'})""",pct)
         pill=loc('.scientific .latin + .localRate .percent')
         assert pill.inner_text()==expected
-        assert pill.evaluate('e=>getComputedStyle(e).backgroundColor')==color
+        nearby_band = loc('.scientific .localRate').get_attribute('data-band')
+        palette[nearby_band] = colors(pill)
+        assert palette[nearby_band][1] == color
+        assert colors(loc(f'.legend .key[data-rate="{nearby_band}"]')) == palette[nearby_band]
     page.goto(url+'#favorites',wait_until='domcontentloaded')
     # Exercise exact checklist boundaries separately from the model's natural output.
     ids = page.evaluate('''() => {
         const ids=birds.slice(0,4).map(b=>b.id);
         const scores=Object.fromEntries(birds.map(b=>[b.id,0]));
         const cutoff=1/(1+9*Math.exp(-2.5*Math.log10(.0001/.003)));
-        [cutoff-1e-9,cutoff,.1,.100001].forEach((s,i)=>scores[ids[i]]=s);
+        const score=pct=>1/(1+9*Math.exp(-2.5*Math.log10(pct/.3)));
+        [cutoff-1e-9,cutoff,score(1),score(5)].forEach((s,i)=>scores[ids[i]]=s);
         localStorage.setItem('fieldmark.location.v1',JSON.stringify({
           mode:'fixed',lat:37.76,lon:-122.43,date:'2026-02-08',time:'07:00'}));
         localStorage.setItem('fieldmark.scores.4.1.f0a2d36e',JSON.stringify([
@@ -185,8 +198,10 @@ def exercise(browser, url):
     page.wait_for_selector('.sample[data-index="2"]')
     assert total() == 3
     assert not loc(f'.sample[href="#bird/{ids[0]}"]').count()
-    for bird, band in zip(ids[1:], ['rare', 'rare', 'regular']):
-        assert loc(f'.sample[href="#bird/{bird}"] .sizeBadge').get_attribute('data-rate') == band
+    for bird, band in zip(ids[1:], ['red', 'yellow', 'green']):
+        badge=loc(f'.sample[href="#bird/{bird}"] .sizeBadge')
+        assert badge.get_attribute('data-rate') == band
+        assert colors(badge) == palette[band]
     # A deliberate comparison jump can view a hidden species without
     # adding it back to the filtered checklist or disabling the model.
     loc(f'.sample[href="#bird/{ids[1]}"]').tap()

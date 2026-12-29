@@ -12,16 +12,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 <script defer src="birds.js"></script>
 <script defer src="variants.js?v=13"></script>
 <script defer src="guide.js?v=13"></script>
-<script defer src="nearby.js?v=4"></script>
+<script defer src="nearby.js?v=5"></script>
 <script defer src="previews.js?v=1"></script>
 <script defer src="photo-details.js?v=1"></script>
 <script defer src="gallery.js?v=5"></script>
 <script defer src="field-notes.js?v=2"></script>
-<script defer src="profile.js?v=3"></script>
+<script defer src="profile.js?v=4"></script>
 <script defer src="app.js?v=37"></script>
 </head>
 <body>
@@ -81,8 +81,9 @@
  <p id="geoError" role="alert"></p>
  <div class="legend">
   <strong>Local checklist frequency</strong>
-  <div><span class="key" data-rate="rare">Yellow</span>0.01% to 0.3%</div>
-  <div><span class="key">Normal</span>Above 0.3%</div>
+  <div><span class="key" data-rate="red">Red</span>Below 1%</div>
+  <div><span class="key" data-rate="yellow">Yellow</span>1% to under 5%</div>
+  <div><span class="key" data-rate="green">Green</span>5% or more</div>
   <p>Birds below 0.01% are hidden, including in Favorites. Saved birds stay saved.</p>
   <p>BirdNET estimates vary by place and week. Time of day doesn’t affect the estimate. Illustrations follow the month when seasonal data is available.</p>
  </div>
