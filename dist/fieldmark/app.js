@@ -216,7 +216,6 @@ function renderFavorites(){
  const keys=[...favorites].filter(k=>visible.has(k));
  document.title='Favorites · Fieldmark';
  $('#total').textContent=keys.length;
- $('#clearFavorites').hidden=!keys.length;
  $('#askFavorites').disabled=!favorites.size||(nearby.unavailable&&nearby.busy);
  collection.className='list favorites';
  if(keys.length)return previews.list(collection,keys.reverse(),k=>favoriteRow(k,visible.get(k)));
@@ -274,7 +273,6 @@ function renderHeading({order,family,genus}){
 function renderResults(restore){
  if(inFavorites()){renderHeading({});renderFavorites();return}
  previews.reset();
- $('#clearFavorites').hidden=true;
  const searching=!!normalize(query.value);
  let scope={order,family,genus};
  let results=findBirds(scope);
@@ -573,14 +571,6 @@ document.addEventListener('click',event=>{
   break;
  case 'undoRemoval':undoRemoval();break;
  case 'askFavorites':askFavorites();break;
- case 'clearFavorites':
-  if(favorites.size&&window.confirm(nearby.month?'Clear all favorites, including hidden ones? This cannot be undone.':'Clear all favorites? This cannot be undone.')){
-   dismissRemoval();
-   favorites.clear();
-   saveFavorites();
-   $('.toolbar').focus();
-  }
-  break;
  case 'browse':
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();

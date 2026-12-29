@@ -249,7 +249,6 @@ html:has(#zoom[open]){overflow:hidden}
 .cardMain{min-width:0}
 .card>.star{margin-right:10px}
 #askFavorites{margin-right:6px}
-#clearFavorites{color:#99462f;min-height:42px;margin:-6px 7px -6px 0;font-size:.93rem}
 .favorites .cardMain{color:inherit;text-decoration:none}
 .favorites .common{display:block;font-size:.94rem;color:var(--muted);line-height:1.3;margin-top:3px}
 .favorites .rank{font-size:.83rem;color:var(--green);font-weight:600;background:var(--tint);padding:3px 9px;border-radius:7px}
@@ -264,7 +263,6 @@ html:has(#zoom[open]){overflow:hidden}
  .favorites .cardMain{gap:8px;padding-right:9px}
  .favorites .common{font-size:.82rem}
  .favorites .rank{font-size:.75rem;padding:2px 6px}
- #clearFavorites{font-size:.87rem;margin-block:-9px}
 }
 @media(max-width:365px){
  .favorites .plate{width:71px}
