@@ -21,7 +21,7 @@ all('[data-icon]').forEach(e=>e.outerHTML=icon(e.dataset.icon));
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const page=$('#species'),query=$('#query');
 const labels={order:'Order',family:'Family',genus:'Genus'};
-let order='',family='',sample=false;
+let order='',family='',genus='',sample=false;
 let activeBird;
 const byID=new Map(birds.map(b=>[b.id,b]));
 const byName=(a,b)=>a.name.localeCompare(b.name);
@@ -55,8 +55,8 @@ const searchData=birds.map(b=>({
  names:normalize([b.name,b.latin,b.genus,...b.other].join(' ')),
  group:normalize([b.order,b.family,b.group].join(' '))
 }));
-function findBirds(scope={order,family}){
- const within=sorted.filter(b=>nearby.includes(b.id)&&(sample?guideIds.has(b.id):(!scope.order||b.order===scope.order)&&(!scope.family||b.family===scope.family)));
+function findBirds(scope={order,family,genus}){
+ const within=sorted.filter(b=>nearby.includes(b.id)&&(sample?guideIds.has(b.id):(!scope.order||b.order===scope.order)&&(!scope.family||b.family===scope.family)&&(!scope.genus||b.genus===scope.genus)));
  const q=normalize(query.value);
  if(!q)return within;
  const terms=q.split(' ');
@@ -182,7 +182,7 @@ function filteredEmpty(message,detail=false){
  if(nearby.unavailable)message=nearby.busy?'Checking local birds…':'Local estimates unavailable';
  return `<div class="empty"><h2${detail?' id="birdName"':''}>${message}</h2><button class="outline" data-act="settings">Settings</button></div>`;
 }
-function favoritesPrompt(){
+function favoritesPrompt(keys=[...favorites].reverse()){
  let text='I’m trying to identify a bird. I’m considering the possibilities listed below.';
  const place=nearby.activeLocation;
  if(place)text+=' I’m near '+place+' right now.';
@@ -190,7 +190,7 @@ function favoritesPrompt(){
  text+='\n\nWhat other species, if any, should I consider, and how can I rule them in or out?';
  // The saved set includes filtered and offscreen rows. A saved group represents
  // the taxon itself, not its example bird or all of its descendants.
- const items=[...favorites].reverse().map(key=>{
+ const items=keys.map(key=>{
   const {rank,title,bird,common}=entries.get(key);
   return '- '+rank+': '+title+' ('+(common||bird.latin)+')';
  });
@@ -198,8 +198,11 @@ function favoritesPrompt(){
 }
 function askFavorites(){
  if(!inFavorites()||!favorites.size)return;
+ askIdentification();
+}
+function askIdentification(keys){
  const url=new URL('https://chatgpt.com/');
- url.searchParams.set('q',favoritesPrompt());
+ url.searchParams.set('q',favoritesPrompt(keys));
  window.open(url.href,'_blank','noopener,noreferrer');
 }
 function renderFavorites(){
@@ -251,22 +254,22 @@ function closeSearch(){
  }
  $('#searchButton').focus({preventScroll:true});
 }
-function renderHeading({order,family}){
+function renderHeading({order,family,genus}){
  const saved=inFavorites();
- const title=saved?'Favorites':sample?'Sibley':family||order||'Aves';
+ const title=saved?'Favorites':sample?'Sibley':genus||family||order||'Aves';
  const key=family?'#family/'+family:order?'#order/'+order:'';
- const rank=family?'Family':order?'Order':'Class';
- const common=family==='Vireonidae'?'Vireos':key?entries.get(key).common:'Birds';
+ const rank=genus?'Genus':family?'Family':order?'Order':'Class';
+ const common=genus?genusNames[genus]:family==='Vireonidae'?'Vireos':key?entries.get(key).common:'Birds';
  $('#levelTitle').textContent=title;
  $('#levelTitle').classList.toggle('long',title.length>14);
- $('#groupStar').innerHTML=key?star(key):'';
+ $('#groupStar').innerHTML=key&&!genus?star(key):'';
  $('#levelName').textContent=saved||sample?'':common;
  $('#levelRank').textContent=saved||sample?'':rank;
  $('#searchButton').hidden=$('#favoritesLink').hidden=$('#trail').hidden=saved;
  $('#askFavorites').hidden=$('#browseLink').hidden=!saved;
- const parent=family?'#order/'+order:'#orders';
+ const parent=genus?'#family/'+family:family?'#order/'+order:'#orders';
  $('#trail').innerHTML=key||sample?
-  `<a href="${parent}" data-act="branch" aria-label="Back to ${family?esc(order):'Aves'}">${icon('left')}</a>`:
+  `<a href="${parent}" data-act="branch" aria-label="Back to ${genus?esc(family):family?esc(order):'Aves'}">${icon('left')}</a>`:
   '<a class="brand" href="#orders" data-act="branch" aria-label="Fieldmark home"><img src="mark.svg" alt=""></a>';
 }
 function renderResults(restore){
@@ -274,7 +277,7 @@ function renderResults(restore){
  previews.reset();
  $('#clearFavorites').hidden=true;
  const searching=!!normalize(query.value);
- let scope={order,family};
+ let scope={order,family,genus};
  let results=findBirds(scope);
  // Broaden only this result set. Clearing the query restores the current route.
  if(order&&searching&&!results.length){
@@ -309,29 +312,18 @@ function renderResults(restore){
 }
 
 const siteTitle=document.title;
-const metrics=['Body mass','Bill length','Tail length','Folded wing'];
-const measure=(b,k)=>b.size?b.size[k]+(k?' mm':' g'):'—';
 function detail(b){
  activeBird=b;
  document.title=b.name+' · Fieldmark';
- const info=(title,body)=>`<details><summary>${title}${icon('right')}</summary>${body}</details>`;
- const measures=`<dl><div><dt>Bill to tail</dt><dd>≈ ${lengths[b.i]} in</dd></div>${b.size?metrics.map((title,k)=>`<div><dt>${title}</dt><dd>${measure(b,k)}</dd></div>`).join(''):''}</dl>`;
- const taxonomy=Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('');
  page.innerHTML=`<div class="detailBar">
   <button data-act="close" aria-label="Back">${icon('left')}</button>
   <div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><span class="latin">${esc(b.latin)}</span></div>
   ${star('#bird/'+b.id)}
  </div>
  <div class="spread"><div class="media"></div>
- <div class="profile">
-  <h2 class="cue">${esc(b.notes[0])}</h2><p>${esc(b.notes[4])}</p>
-  <button class="chip localRate" data-act="settings" data-id="${b.id}" title="Settings" hidden>${icon('pin')}<span></span></button>
-  ${['Behavior & voice','Head & bill','Body & wings'].map((title,k)=>info(title,'<p>'+esc(b.notes[[3,1,2][k]])+'</p>')).join('')}
-  ${info('Measurements',measures)}
-  ${info('Taxonomy','<div class="chips">'+taxonomy+'</div>')}
- </div></div>`;
+ <div class="profile"></div></div>`;
  mountGallery(b);
- nearby.profile();
+ mountProfile(b);
  window.scrollTo(0,0);
  $('#birdName').focus({preventScroll:true});
 }
@@ -356,7 +348,7 @@ function route(){
   return;
  }
  if(bird){
-  if(nearby.includes(bird.id))detail(bird);
+  if(nearby.includes(bird.id)||history.state?.comparison===bird.id)detail(bird);
   else{
    document.title=siteTitle;
    page.className='';
@@ -367,22 +359,23 @@ function route(){
  }
  document.title=siteTitle;
  sample=hash==='#sibley';
- const branch=hash.match(/^#(family|order)\/([A-Za-z]+)$/);
+ const branch=hash.match(/^#(family|order|genus)\/([A-Za-z]+)$/);
  const selected=branch&&birds.find(b=>b[branch[1]]===branch[2]);
  order=selected?.order||'';
- family=branch?.[1]==='family' ? selected?.family||'' : '';
+ genus=branch?.[1]==='genus'?selected?.genus||'':'';
+ family=genus||branch?.[1]==='family'?selected?.family||'':'';
  if(hash&&!sample&&!selected&&!inFavorites()&&hash!=='#orders')history.replaceState(null,'',location.pathname+location.search);
  query.value=history.state?.search||'';
  setSearch(!inFavorites()&&!!query.value);
  renderResults(history.state);
 }
-function navigate(hash,search='',preview){
+function navigate(hash,search='',preview,comparison){
  if(page.hidden){
   const positions={};
   for(const strip of all('.samples'))if(strip.scrollLeft)positions[strip.parentElement.dataset.key]=strip.scrollLeft/previews.step(strip);
   history.replaceState({...history.state,search:query.value,positions,preview},'',location.href);
  }
- history.pushState({search,fromGuide:hash==='#settings',fromList:hash.startsWith('#bird/'),fromCatalog:hash==='#favorites'},'',hash);
+ history.pushState({search,comparison,fromGuide:hash==='#settings',fromList:hash.startsWith('#bird/'),fromCatalog:hash==='#favorites'},'',hash);
  route();
  if(!page.hidden||hash==='#settings')return;
  $('.toolbar').focus({preventScroll:true});
@@ -602,7 +595,8 @@ document.addEventListener('click',event=>{
  case 'close':closePage();break;
  case 'narrow':{
   const b=birds[i];
-  navigate(key==='order'?'#order/'+b.order:'#family/'+b.family,key==='genus'?b.genus:'');
+  if(key==='species')navigate('#family/'+b.family,b.name);
+  else navigate('#'+key+'/'+b[key]);
   break;
  }
  case 'reset':query.value='';renderResults();break;
@@ -637,7 +631,7 @@ document.addEventListener('error',e=>{
 document.addEventListener('keydown',e=>{
  if(!$('#settings').hidden){if(e.key==='Escape')settingsBack();return}
  if(!page.hidden&&!activeBird){if(e.key==='Escape')closePage();return}
- if(activeBird&&e.key==='Escape'&&!$('#zoom')?.open)closePage();
+ if(activeBird&&e.key==='Escape'&&!page.querySelector('dialog[open]'))closePage();
  if(activeBird||inFavorites())return;
  if(e.key==='Escape'&&!$('#searchRow').hidden){e.preventDefault();closeSearch()}
  if(e.key==='/'&&document.activeElement!==query&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openSearch()}

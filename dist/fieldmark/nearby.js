@@ -46,13 +46,13 @@ const nearby=(()=>{
  let worker=null,timeout,serial=0,busy=false,lastCheck=0,lastPeriod='',zips;
  const rate=id=>scores&&Number.isFinite(scores[id])?band(scores[id]):'';
  const description=level=>level?' · '+descriptions[level]:'';
- function profile(){
-  const chip=get('.localRate');
-  if(!chip)return;
-  const level=rate(chip.dataset.id);
-  chip.hidden=false;
-  chip.dataset.rate=level;
-  chip.querySelector('span').textContent=descriptions[level]||'Settings';
+ // Invert the published BirdNET 4.1 score curve to recover estimated
+ // checklist frequency. A score itself is not a percentage.
+ function frequency(id){
+  if(!scores)return null;
+  const score=scores[id];
+  const percent=.3*10**(Math.log(9*score/(1-score))/2.5);
+  return {percent:Math.min(100,percent),place:choice.zip||locationLabel(),period:period().label};
  }
  function paint(next){
   const previous=scores;
@@ -231,7 +231,7 @@ const nearby=(()=>{
   changed=onChange;
   setInterval(check,60000);
  }
- return {start,openSettings,leaveSettings,includes,rate,description,profile,
+ return {start,openSettings,leaveSettings,includes,rate,description,frequency,
   get activeLocation(){return choice&&scores?locationLabel():''},
   get month(){return month},get unavailable(){return !!choice&&!scores},get busy(){return busy}};
 })();

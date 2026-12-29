@@ -82,6 +82,14 @@ def exercise(browser, url):
     assert not loc('[href="#bird/3950"]').count()
     loc('[href="#bird/3954"]').tap()
     assert loc('.tile strong').first.inner_text() == 'Nonbreeding adult'
+    assert '94114' in loc('.localRate').inner_text()
+    assert 0 < float(loc('.percent').inner_text().rstrip('%')) <= 100
+    loc('.other').first.tap()
+    loc('.askPair').tap()
+    pair_prompt = page.evaluate("new URL(window.link).searchParams.get('q')")
+    assert 'San Francisco, CA 94114' in pair_prompt and pair_prompt.count('- Species:')==2
+    assert 'Marbled Godwit' in pair_prompt and 'Family:' not in pair_prompt
+    loc('.dismiss').tap()
     assert loc('.tile .season[data-match=true]').count() == 1
     assert loc('.tile .season[data-match=false]').count() == 2
     loc('.tile').first.tap()
@@ -124,7 +132,7 @@ def exercise(browser, url):
     ready()
     assert len(workers) == 5 and len(downloads) == 1
     loc('.sample:has([data-rate="rare"])').first.tap()
-    assert loc('.localRate').inner_text() == 'Rare here'
+    assert 0.01 <= float(loc('.localRate .percent').inner_text().rstrip('%')) <= 0.3
     loc('[data-act=photos]').tap()
     assert loc('#viewer .sizeBadge').first.get_attribute('data-rate') == 'rare'
     loc('.localRate').tap()
@@ -159,6 +167,18 @@ def exercise(browser, url):
     assert not loc(f'.sample[href="#bird/{ids[0]}"]').count()
     for bird, band in zip(ids[1:], ['rare', 'rare', 'regular']):
         assert loc(f'.sample[href="#bird/{bird}"] .sizeBadge').get_attribute('data-rate') == band
+    # A deliberate comparison jump can view a hidden species without
+    # adding it back to the filtered checklist or disabling the model.
+    loc(f'.sample[href="#bird/{ids[1]}"]').tap()
+    loc('.other').first.tap()
+    loc('.viewBird').tap()
+    assert loc('#birdName').inner_text()=='Black-bellied Whistling-Duck'
+    assert loc('.percent').inner_text()=='<0.01%'
+    loc('[data-act=close]').tap()
+    page.wait_for_url('**/#bird/'+str(ids[1]))
+    loc('[data-act=close]').tap()
+    ready()
+    assert total()==3
     assert not errors, errors
     ctx.close()
     print('PASS thresholds, seasonal views, favorites, ZIP, GPS movement, reload, return trip, weekly rollover, colors and opt-out')

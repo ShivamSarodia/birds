@@ -36,7 +36,7 @@ function timing(item,month){
   const match=item.months.includes(month);
   tags.push(`<span class="season" data-match="${match}">${match?'In season':'Off season'} · ${monthRange(item.months)}</span>`);
  }
- if(item.month){
+ else if(item.month){
   const same=item.month===month;
   tags.push(`<span class="season observed" data-match="${same}">${same?icon('check'):''}Seen in ${monthNames[item.month-1]}</span>`);
  }

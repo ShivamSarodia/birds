@@ -45,9 +45,17 @@ The full 696-species catalog lives in `data/fieldmark.json`. Its photo choices a
 
 A short left swipe or keyboard focus reveals the trash button on a favorite. Swiping past the resistance point and releasing removes the item. Track touch gestures through touchend because mobile browsers can cancel pointer tracking mid-drag. The question mark opens a ChatGPT link only on demand. Its query contains the full saved set, including any hidden favorites, plus the active ZIP location or rounded coordinates when available. The browser tests intercept this link before it leaves the page.
 
+### Species details
+
+`dist/fieldmark/profile.js` renders the profile. The stable checklist indices in `dist/fieldmark/field-notes.js` connect species to shared field settings, behavior notes, specific diagnostic marks and two lookalikes. The longer `fullProfiles` records override the shared notes. Preserve order in `data/fieldmark.json`. The profile uses the inverse BirdNET 4.1 score curve for estimated local checklist frequency. All California offers location setup instead of a number.
+
+Order and family links use the existing browse routes. `#genus/Vireo` filters the family exactly by genus. Species links search the family for the common name. Comparison navigation may display the selected species even when its score is below the browse cutoff. It leaves the stored filters unchanged. The comparison sparkle shares the Favorites prompt formatter, passing only the two bird keys, and opens ChatGPT only on a click.
+
+Check with `python tests/fieldmark-profiles.py http://localhost:8088/fieldmark/`, the location and gallery tests, and `node tests/ui/fieldmark.cjs` for data coverage.
+
 ### Species gallery and photo metadata
 
-`dist/fieldmark/gallery.js` groups the illustrations and photos. The profile checks the month in Settings, falling back to the device month. The calendar distinguishes a known plumage range from a single observation. Unknown months stay neutral.
+`dist/fieldmark/gallery.js` groups the illustrations and photos. The profile checks the month in Settings, falling back to the device month. The calendar distinguishes a known plumage range from a single observation. Known ranges take precedence over observation labels. Unknown dates stay unlabeled.
 
 - `data/fieldmark-observations.json` keys public iNaturalist observations by exact photo ID. To verify a record, request its `obs` ID from the iNaturalist observations API. Confirm the photo ID and species (including subspecies with that species as an ancestor). Use only `observed_on_details.month` and unambiguous, undisputed life stage and sex annotations. Omit ambiguous traits in group shots. File dates and upload dates are unsuitable.
 - `data/fieldmark-plumages.json` contains appearance tags reviewed from individual photos. Breeding refers to visible plumage. Never deduce breeding from a sighting date. Only transfer guide months to a photo with a matching reviewed plumage or juvenile stage, one unambiguous range and no contradictory observation month.

@@ -168,8 +168,8 @@ const firstPhotoNumber=Number($('.num').textContent.split(' ')[0]);
 act('next');assert.equal(Number($('.num').textContent.split(' ')[0]),firstPhotoNumber+1);
 act('prev');assert.equal(Number($('.num').textContent.split(' ')[0]),firstPhotoNumber);
 act('collapse');assert(!$('#zoom').open);
-$('.chips').closest('details').open=true;
-click('.chip[data-key="family"]');
+assert.equal(all('.profile .taxon').length,4);
+click('.taxon[data-key="family"]');
 assert($('#species').hidden);
 assert.equal(all('.cardMain').length,12);
 type('#query','plover');
@@ -241,7 +241,15 @@ view('[data-act=art]').click();
 assert.equal(view('[data-act=art]').getAttribute('aria-pressed'),'true');
 const allCounts=plover.w.eval(`birds.map(b=>[galleryItems(b,6).length,b.photos.length+(guideArt[b.id]?.length||0)])`);
 for(const [actual,expected] of allCounts)assert.equal(actual,expected);
-console.log('PASS gallery coverage for all 696 species.');
+assert(plover.w.eval(`birds.every(b=>{
+ const p=fieldProfile(b);
+ return [p.summary,p.habitat,p.where,p.action,p.social,p.active,genusNames[b.genus],orderNames[b.order],b.group].every(Boolean)
+  && p.marks.length===3 && p.marks.every(([rank,title,text])=>confidence[rank]&&title&&text)
+  && p.similar.length===2 && new Set([b.i,...p.similar.map(([j])=>j)]).size===3
+  && p.similar.every(([j,text])=>birds[j]&&text)
+  && !taxonomy(b).includes('undefined');
+})`));
+console.log('PASS gallery, profile, taxonomy and lookalike coverage for all 696 species.');
 assert(art[4793].find(v=>v.age==='juvenile').caption.includes('Two dark bands unique'));
 assert(!plover.errors.length);
 plover.w.close();

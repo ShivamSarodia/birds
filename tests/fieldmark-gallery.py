@@ -21,6 +21,7 @@ def exercise(browser, url, width):
         page.wait_for_timeout(540)
 
     def at(i):
+        loc("#zoom[open]").wait_for()
         assert loc('.num').inner_text() == f'{i+1} / 11'
         assert loc('#slides').evaluate('(s,i)=>Math.abs(s.scrollLeft-s.clientWidth*i)<2', i)
         assert loc('#slides img').count() <= 3
@@ -31,6 +32,8 @@ def exercise(browser, url, width):
     assert loc('.tile .season[data-match=true]').count() == 1
     assert loc('.tile .season[data-match=false]').count() == 1
     assert loc('.tile .season').count() == 2
+    assert loc('.tile .season[data-match=false]').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(239, 240, 241)'
+    assert loc('.tile .season[data-match=true]').evaluate('el=>getComputedStyle(el).backgroundColor')=='rgb(227, 242, 230)'
     assert 'unknown' not in loc('#viewer').inner_text().lower()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     loc('.tile').first.tap()
@@ -52,24 +55,28 @@ def exercise(browser, url, width):
     assert 'Flight' not in loc('#viewer').inner_text()
     assert 'Breeding male' in loc('.tile strong').all_text_contents()
     loc('.tile').filter(has_text='Breeding male').first.tap()
+    loc("#zoom[open]").wait_for()
     assert loc('#caption strong').inner_text() == 'Breeding male'
     loc('[data-act=collapse]').tap()
     swipe(True)
     assert loc('[data-act=photos]').get_attribute('aria-pressed')=='true'
     assert loc('.tile').count()==4
     assert loc('.tile strong').all_text_contents().count('Breeding male')>=1
-    assert loc('.observed[data-match=true]').count()==1
+    assert loc('.observed[data-match=true]').count()==0
+    assert loc(".tile:has(.season:not(.observed)) .observed").count()==0
     assert loc('.tile').last.inner_text().strip().endswith('″')
     assert 'Photo ' not in loc('#viewer').inner_text()
     gray = 'rgb(239, 240, 241)'
     other = loc('.observed[data-match=false]')
     assert other.evaluate('el=>getComputedStyle(el).backgroundColor') == gray
     other.tap()
+    loc("#zoom[open]").wait_for()
     assert loc('#caption .observed').evaluate('el=>getComputedStyle(el).backgroundColor') == gray
     assert loc('#caption [data-state=observed]').inner_text() == 'Sep'
     assert loc('#caption strong, #caption p').count() == 0
     loc('[data-act=collapse]').tap()
     loc('.tile').last.tap()
+    loc("#zoom[open]").wait_for()
     assert loc('#caption').inner_text() == ''
     loc('[data-act=collapse]').tap()
     loc('.tile').first.tap()
