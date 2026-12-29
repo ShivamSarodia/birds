@@ -125,12 +125,11 @@ footer.wrap{flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding:15p
 .samples.dragging .sample{cursor:grabbing}
 .samples{grid-area:1/2/3/3;position:relative;--gap:8px;--columns:4;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--gap))/var(--columns) - var(--gap));gap:var(--gap);align-items:start;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity;user-select:none;-webkit-user-select:none}
 .samples::-webkit-scrollbar{display:none}
-.samples[data-count="2"]{--columns:2}
-.samples[data-count="1"]{--columns:1}
+.samples:is([data-count="1"],[data-count="2"]){--columns:2}
 /* Reserve the last grid track even when its link is outside the rendered window. */
 .samples::after{content:"";grid-area:1/var(--count);pointer-events:none}
 /* Keep multi-line names from moving neighboring rows during a swipe. */
-.samples:not([data-count="1"]) .sampleName{min-height:2lh}
+.samples .sampleName{min-height:2lh}
 @media(max-width:500px){
  .samples:not([data-count="1"],[data-count="2"]) .sampleName{min-height:3lh}
 }
@@ -139,7 +138,6 @@ footer.wrap{flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding:15p
 .sample{grid-area:1/var(--column);display:grid;grid-template-columns:minmax(0,1fr);scroll-snap-align:start;gap:3px}
 .sampleName{font-size:.85rem;font-weight:550;line-height:1.18;overflow-wrap:anywhere;text-align:center;text-wrap:pretty}
 .sample .plate{aspect-ratio:auto;height:clamp(96px,10vw,122px);border-radius:7px}
-.samples[data-count="1"] .plate.snapshot img{object-fit:contain}
 .sample .sizeBadge{white-space:nowrap;pointer-events:none}
 @media(hover:hover){
  .branch:hover{border-color:#95b3a2}

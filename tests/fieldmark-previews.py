@@ -29,6 +29,17 @@ def exercise(browser, url):
     assert stats['requests'] < 65
     assert loc('.samples').evaluate_all('rows=>rows.reduce((n,s)=>n+Number(s.dataset.count),0)') == 696
 
+    # A single preview occupies the left slot of a two-bird row.
+    def check_single_preview():
+        single = loc('.samples[data-count="1"]').first
+        single.wait_for()
+        assert single.evaluate("""row=>{
+            const image=row.querySelector('.plate').getBoundingClientRect();
+            const area=row.getBoundingClientRect(), gap=parseFloat(getComputedStyle(row).columnGap);
+            return Math.abs(image.left-area.left)<1 && Math.abs(image.width*2+gap-area.width)<1;
+        }""")
+
+    check_single_preview()
     # Resize using CSS alone. The same gallery should adapt without hardcoded breakpoints.
     first = loc('.sample img').first
     assert 'thumbs/320/' in first.get_attribute('src')
@@ -116,6 +127,14 @@ def exercise(browser, url):
     loc('[data-act=closeSearch]').tap()
     assert loc('#levelTitle').inner_text() == 'Anatidae'
     assert not loc('#query').is_visible()
+    page.goto(url+'#order/Passeriformes')
+    for width in (320, 390, 1200):
+        page.set_viewport_size(dict(width=width,height=844))
+        check_single_preview()
+        single = loc('.samples[data-count="1"] .plate').first.bounding_box()
+        pair = loc('.samples[data-count="2"] .plate').first.bounding_box()
+        for field in ('x', 'width', 'height'):
+            assert abs(single[field] - pair[field]) < 1, (width, single, pair)
     page.goto(url+'#bird/1505663')
     page.wait_for_selector('#viewer .tile img')
     assert loc('#viewer img').first.get_attribute('src').startswith('guide/')
