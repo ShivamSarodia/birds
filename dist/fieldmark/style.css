@@ -175,7 +175,12 @@ footer.wrap{flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding:15p
 .detailBar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;position:sticky;top:0;z-index:3;max-width:1200px;background:white;margin:auto;text-align:center;padding:calc(11px + env(safe-area-inset-top)) 8px 8px}
 .detailBar>button{width:44px;height:44px;color:var(--green);font-size:1.2rem}
 #birdName{outline:none;color:#183b31;font-size:clamp(1.38rem,6.4vw,1.88rem);text-wrap:balance;overflow-wrap:anywhere}
-.detailBar .latin{font-size:.89rem;margin-top:2px}
+.scientific{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:2px}
+.detailBar .latin{font-size:.89rem;margin:0;overflow-wrap:anywhere}
+.scientific .localRate{flex:none;min-width:44px;min-height:34px;margin:-5px 0;border-radius:20px}
+.scientific .percent{min-width:44px;padding:4px 9px;border-radius:20px;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;color:#195740;background:#e3f2e6}
+.localRate[data-band=yellow] .percent{color:#5a4100;background:#ffdf68}
+.localRate[data-band=red] .percent{color:#92231e;background:#ffd9d6}
 .spread{max-width:1200px;margin:auto}
 .media{background:white;min-width:0;container-type:inline-size}
 .modes{border-bottom:1px solid var(--line);display:flex;justify-content:space-evenly}
@@ -330,8 +335,6 @@ html:has(#zoom[open]){overflow:hidden}
 .profile .cue{font:485 21px/1.3 var(--serif);letter-spacing:-.026em;color:var(--dark)}
 .profile section{border-top:1px solid var(--line);padding:20px 0 22px}
 .profile .score{background:#ebf3eb;display:flex;width:100%;padding:12px 13px;color:#1c5141;text-align:left;justify-content:flex-start;gap:11px;line-height:1.32;border-radius:11px;margin-top:16px;font-size:14px}
-.profile .score small{display:block;font-size:11.5px;font-weight:470;color:#4a6559;margin-top:2px}
-.profile .percent{font:570 28px/1.1 var(--serif);letter-spacing:-.045em}
 .profile .score .icon{margin-left:auto;width:17px;color:#567365}
 .profile h2{display:flex;align-items:center;gap:7px;font:590 23px/1.15 var(--serif);letter-spacing:-.035em;color:var(--dark);margin:0 0 14px}
 .profile h3{display:flex;align-items:center;gap:9px;font:680 16px/1.3 DM,sans-serif;letter-spacing:-.013em;margin:0 0 4px}
@@ -384,4 +387,4 @@ html:has(#pair[open]){overflow:hidden}
 .askPair{width:46px;flex:none}
 .askPair .icon{width:24px;height:24px}
 @media(hover:hover){.pairActions button:hover,.taxon:hover,.profile .other:hover{background:#f0f6ed}}
-@media(max-width:360px){.profile{padding:0 15px}.profile .score{gap:8px;padding:11px 9px}.profile .score small{font-size:10.5px}.profile .percent{font-size:24px}.profile .other{gap:9px}.profile h2{font-size:21px}.profile .rank{font-size:10px}}
+@media(max-width:360px){.profile{padding:0 15px}.profile .score{gap:8px;padding:11px 9px}.profile .other{gap:9px}.profile h2{font-size:21px}.profile .rank{font-size:10px}}

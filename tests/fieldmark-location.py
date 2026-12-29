@@ -82,7 +82,8 @@ def exercise(browser, url):
     assert not loc('[href="#bird/3950"]').count()
     loc('[href="#bird/3954"]').tap()
     assert loc('.tile strong').first.inner_text() == 'Nonbreeding adult'
-    assert '94114' in loc('.localRate').inner_text()
+    assert '94114' in loc('.scientific .localRate').get_attribute('aria-label')
+    assert not loc('.profile .localRate').count()
     assert 0 < float(loc('.percent').inner_text().rstrip('%')) <= 100
     loc('.other').first.tap()
     loc('.askPair').tap()
@@ -147,6 +148,21 @@ def exercise(browser, url):
     assert not loc('.sizeBadge[data-rate="rare"]').count()
     assert page.evaluate("""!localStorage.getItem('fieldmark.location.v1') &&
         Object.keys(localStorage).every(k=>!k.startsWith('fieldmark.scores'))""")
+    # Exercise the detail pill independently of the browse filter thresholds.
+    page.goto(url+'#bird/4885', wait_until='domcontentloaded')
+    loc('.profile .localRate').wait_for()
+    assert not loc('.scientific .percent').count()
+    for pct, expected, color in [
+        (0.0251, '0.025%', 'rgb(255, 217, 214)'), (0.99, '0.99%', 'rgb(255, 217, 214)'),
+        (0.999, '<1.0%', 'rgb(255, 217, 214)'), (1, '1.0%', 'rgb(255, 223, 104)'),
+        (4.9, '4.9%', 'rgb(255, 223, 104)'), (4.999, '<5.0%', 'rgb(255, 223, 104)'),
+        (5, '5.0%', 'rgb(227, 242, 230)'), (28.86, '29%', 'rgb(227, 242, 230)')]:
+        page.evaluate("""percent=>document.querySelector('.scientific').innerHTML=
+            '<span class="latin">Recurvirostra americana</span>'+frequencyPill({percent,place:'94114',period:'Feb 8–14'})""",pct)
+        pill=loc('.scientific .latin + .localRate .percent')
+        assert pill.inner_text()==expected
+        assert pill.evaluate('e=>getComputedStyle(e).backgroundColor')==color
+    page.goto(url+'#favorites',wait_until='domcontentloaded')
     # Exercise exact checklist boundaries separately from the model's natural output.
     ids = page.evaluate('''() => {
         const ids=birds.slice(0,4).map(b=>b.id);

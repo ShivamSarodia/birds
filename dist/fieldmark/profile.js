@@ -13,12 +13,15 @@ const confidence=['Diagnostic','Strong clue','Note this'];
 function clueRank(level){
  return `<span class="rank l${level}"><i></i><i></i><i></i>${confidence[level]}</span>`;
 }
-function localFrequency(b){
- const rate=nearby.frequency(b.id);
- const button='<button class="localRate score" data-act="settings" title="Location and date">';
- if(!rate)return button+icon('pin')+'Set location for local frequency'+icon('right')+'</button>';
- const pct=rate.percent<.01?'&lt;0.01':Number(rate.percent.toPrecision(2));
- return `${button}<span class="percent">${pct}%</span><span>of local checklists<small>BirdNET estimate · ${esc(rate.place)} · ${esc(rate.period)}</small></span>${icon('settings')}</button>`;
+const percentFormat=new Intl.NumberFormat('en-US',{minimumSignificantDigits:2,maximumSignificantDigits:2});
+function frequencyPill({percent,place,period}){
+ const band=percent<1?'red':percent<5?'yellow':'green';
+ let value=percentFormat.format(percent);
+ // Keep rounding from suggesting that a lower-band estimate reached the cutoff.
+ if(percent<.01)value='<0.01';
+ else if(percent<1&&value==='1.0'||percent<5&&value==='5.0')value='<'+value;
+ const label=esc(`${value}% of local checklists · BirdNET estimate · ${place} · ${period} · Location settings`);
+ return `<button class="localRate" data-act="settings" data-band="${band}" title="${label}" aria-label="${label}"><span class="percent">${esc(value)}%</span></button>`;
 }
 function taxonomy(b){
  const names={order:orderNames[b.order],family:b.family==='Vireonidae'?'Vireos':b.group,genus:genusNames[b.genus],species:b.name};
@@ -50,11 +53,12 @@ function comparisonImage(b,other,large=false){
  const link=large?src:'thumbs/320/'+src.replace(/^\.\.\//,'');
  return `<span class="plate ${v?'art':'snapshot'}"><img src="${esc(link)}" data-original="${esc(src)}" data-bird="${b.i}" alt="${esc(b.name)}" loading="${large?'eager':'lazy'}"></span>`;
 }
-function mountProfile(b){
+function mountProfile(b,frequency){
  Object.assign(paths,profileIcons);
  const root=$('.profile'),n=fieldProfile(b);
  root.innerHTML=`<div class="introduction">
-  <p class="cue">${esc(n.summary)}</p>${localFrequency(b)}
+  <p class="cue">${esc(n.summary)}</p>
+  ${frequency?'':`<button class="localRate score" data-act="settings">${icon('pin')}Set location for local frequency${icon('right')}</button>`}
  </div>
  <section class="field"><h2>In the field</h2>
  ${Object.entries(fieldLabels).map(([k,title])=>`<div class="row">${icon(k)}<p><b>${title}</b> ${esc(n[k])}</p></div>`).join('')}</section>

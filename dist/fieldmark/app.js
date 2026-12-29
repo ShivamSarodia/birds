@@ -315,15 +315,16 @@ const siteTitle=document.title;
 function detail(b){
  activeBird=b;
  document.title=b.name+' · Fieldmark';
+ const frequency=nearby.frequency(b.id);
  page.innerHTML=`<div class="detailBar">
   <button data-act="close" aria-label="Back">${icon('left')}</button>
-  <div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><span class="latin">${esc(b.latin)}</span></div>
+  <div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><div class="scientific"><span class="latin">${esc(b.latin)}</span>${frequency?frequencyPill(frequency):''}</div></div>
   ${star('#bird/'+b.id)}
  </div>
  <div class="spread"><div class="media"></div>
  <div class="profile"></div></div>`;
  mountGallery(b);
- mountProfile(b);
+ mountProfile(b,frequency);
  window.scrollTo(0,0);
  $('#birdName').focus({preventScroll:true});
 }
