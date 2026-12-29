@@ -48,7 +48,7 @@ def exercise(browser, url):
     assert last.evaluate('a=>Math.abs(a.getBoundingClientRect().right-a.parentNode.getBoundingClientRect().right)<2')
     last.tap()
     page.wait_for_url('**/'+last_id)
-    assert 'thumbs/' not in loc('#viewer img').get_attribute('src')
+    assert 'thumbs/' not in loc('#viewer img').first.get_attribute('src')
     loc('[data-act=close]').tap()
     last.wait_for()
     page.wait_for_function('''()=>document.activeElement.matches('.sample')''')
@@ -117,9 +117,9 @@ def exercise(browser, url):
     assert loc('#levelTitle').inner_text() == 'Anatidae'
     assert not loc('#query').is_visible()
     page.goto(url+'#bird/1505663')
-    page.wait_for_selector('#variants img[src*="thumbs/"]')
-    assert loc('#viewer img').get_attribute('src').startswith('guide/')
-    assert loc('#viewer img').get_attribute('loading') == 'eager'
+    page.wait_for_selector('#viewer .tile img')
+    assert loc('#viewer img').first.get_attribute('src').startswith('guide/')
+    assert loc('#viewer img').first.get_attribute('loading') == 'eager'
     page.wait_for_function("document.querySelector('#viewer img').naturalWidth>320")
     assert not errors, errors
     page.close()
@@ -130,13 +130,16 @@ def exercise(browser, url):
     desktop.wait_for_selector('.card img[src*="thumbs/320/"]')
     desktop.locator('.cardMain').first.click()
     desktop.wait_for_selector('#viewer img')
-    assert 'thumbs/' not in desktop.locator('#viewer img').get_attribute('src')
+    assert 'thumbs/' not in desktop.locator('#viewer img').first.get_attribute('src')
     desktop.close()
     # Delay the main image, then fail a different full-size variant.
     # Keep the same bird and plumage, with a usable photo switcher.
     slow = browser.new_page(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True)
     slow.set_default_timeout(12000)
+    # Use June so the breeding male is first regardless of the test date.
+    slow.clock.set_fixed_time('2026-06-15T12:00:00')
     pending = []
+    slow.route('**/fieldmark/guide/**', lambda route: route.abort())
     slow.route('**/fieldmark/guide/1505663.webp', lambda route: pending.append(route))
     slow.goto(url+'#bird/1505663', wait_until='domcontentloaded')
     slow.wait_for_function("document.querySelector('#viewer img')?.style.backgroundImage.includes('thumbs/320/guide/1505663.webp')")
@@ -145,13 +148,14 @@ def exercise(browser, url):
         const img=document.querySelector('#viewer img');
         return img.naturalWidth>320 && !img.style.backgroundImage;
     }''')
-    slow.route('**/fieldmark/guide/**', lambda route: route.abort())
-    slow.locator('#viewer .next').tap()
+    slow.locator('#viewer .tile').first.tap()
+    slow.locator('#zoom [data-act=next]').tap()
     slow.wait_for_function('''()=>{
-        const img=document.querySelector('#viewer img');
-        return img.src.includes('thumbs/320/guide/') && img.naturalWidth>0;
+        const img=document.querySelector('#slides [data-index="1"] img');
+        return img && img.src.includes('thumbs/320/guide/') && img.naturalWidth>0;
     }''')
     assert slow.locator('#caption strong').inner_text() == 'Nonbreeding adult'
+    slow.locator('[data-act=collapse]').tap()
     assert slow.locator('[data-act=photos]').is_visible()
     slow.route('**/photos/35566782.webp', lambda route: route.abort()
                if '/thumbs/' not in route.request.url else route.continue_())

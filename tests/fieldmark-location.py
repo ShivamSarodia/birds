@@ -81,20 +81,24 @@ def exercise(browser, url):
     assert 'Hudsonian Godwit' in prompt and 'Marbled Godwit' in prompt and 'Family: Scolopacidae' in prompt
     assert not loc('[href="#bird/3950"]').count()
     loc('[href="#bird/3954"]').tap()
-    assert loc('#caption strong').inner_text() == 'Nonbreeding adult'
-    assert loc('#caption .season').inner_text() == 'In season · Dec'
-    assert loc('#variants .season').count() == 1
-    loc('#viewer .next').tap()
+    assert loc('.tile strong').first.inner_text() == 'Nonbreeding adult'
+    assert loc('.tile .season[data-match=true]').count() == 1
+    assert loc('.tile .season[data-match=false]').count() == 2
+    loc('.tile').first.tap()
+    assert loc('#caption .months [aria-current=true]').inner_text() == 'Dec'
+    assert loc('#caption .season').inner_text() == 'In season · Oct–Mar'
+    loc('#zoom [data-act=next]').tap()
     assert loc('#caption strong').inner_text() == 'Breeding adult'
-    assert not loc('#caption .season').count()
+    assert loc('#caption .season').get_attribute('data-match') == 'false'
+    loc('[data-act=collapse]').tap()
     loc('.localRate').tap()
     assert loc('#placeTime').input_value() == '08:37'
     assert loc('#placeDate').input_value() == '2026-12-28'
     loc('#placeDate').fill('2026-05-09')
     loc('#usePlace button').tap()
     loc('#settings').wait_for(state='hidden')
-    assert loc('#caption strong').inner_text() == 'Breeding adult'
-    assert loc('#caption .season').inner_text() == 'In season · May'
+    assert loc('.tile strong').first.inner_text() == 'Breeding adult'
+    assert loc('.tile .season').first.inner_text() == 'In season · Apr–Sep'
     loc('[data-act=close]').tap()
     loc('#browseLink').tap()
     settings()
@@ -122,7 +126,7 @@ def exercise(browser, url):
     loc('.sample:has([data-rate="rare"])').first.tap()
     assert loc('.localRate').inner_text() == 'Rare here'
     loc('[data-act=photos]').tap()
-    assert loc('#viewer .sizeBadge').get_attribute('data-rate') == 'rare'
+    assert loc('#viewer .sizeBadge').first.get_attribute('data-rate') == 'rare'
     loc('.localRate').tap()
     loc('#allCalifornia').tap()
     loc('#settings').wait_for(state='hidden')

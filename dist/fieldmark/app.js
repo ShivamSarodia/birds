@@ -22,13 +22,12 @@ const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']
 const page=$('#species'),query=$('#query');
 const labels={order:'Order',family:'Family',genus:'Genus'};
 let order='',family='',sample=false;
-let activeBird,photoIndex=0;
+let activeBird;
 const byID=new Map(birds.map(b=>[b.id,b]));
 const byName=(a,b)=>a.name.localeCompare(b.name);
 const byGenus=(a,b)=>a.genus.localeCompare(b.genus)||byName(a,b);
 const sorted=birds.slice().sort(byGenus);
 const imageSrc=p=>p[3]||'../photos/'+p[0]+'.webp';
-const img=(b,j)=>`<img class="photo" fetchpriority="high" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}">`;
 function sizeBadge(b){
  const inches=lengths[b.i];
  const rate=nearby.rate(b.id);
@@ -309,100 +308,29 @@ function renderResults(restore){
   filteredEmpty('No birds for this place and date'));
 }
 
-let showPhotos=false,artIndex=0;
-const calendar='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-function seasonTag(view){
- return inSeason(view)?'<span class="season">In season · '+calendar[nearby.month-1]+'</span>':'';
-}
-function variants(views){
- const strip=$('#variants'),caption=$('#caption');
- strip.hidden=showPhotos||views.length<2;
- caption.hidden=showPhotos;
- if(showPhotos)return;
- const current=views[artIndex];
- const months=current.months;
- const dates=months?calendar[months[0]-1]+(months.length>1?'–'+calendar[months.at(-1)-1]:''):'';
- const kind=current.label||'View '+(artIndex+1);
- caption.innerHTML='<div><strong>'+esc(kind)+'</strong>'+seasonTag(current)+(dates?'<span>'+dates+'</span>':'')+'</div>'+
-  (current.caption?'<p>'+esc(current.caption)+'</p>':'');
- if(strip.hidden)return;
- if(!strip.childElementCount){
-  strip.innerHTML=views.map((v,i)=>{
-   const label=v.label||'View '+(i+1);
-   return `<button data-act="variant" data-i="${i}" aria-label="${esc(label)}, ${i+1} of ${views.length}"><img loading="lazy" ${previews.source("guide/"+v.file)} alt=""><span>${esc(label)}</span>${seasonTag(v)}</button>`;
-  }).join('');
-  previews.watch(strip);
- }
- for(const [i,button] of [...strip.children].entries())button.setAttribute('aria-pressed',String(i===artIndex));
- const selected=strip.children[artIndex];
- strip.scrollLeft=selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2;
-}
-// All illustrations and the first photo of each photo-only species have
-// a matching 320px preview. Only request it if the full image is slow or fails.
-function prepareDetailImage(image){
- const src=image.getAttribute('src');
- image.dataset.preview='thumbs/320/'+src.replace(/^\.\.\//,'');
- const timer=setTimeout(()=>{
-  if(image.isConnected&&!image.complete&&image.dataset.preview){
-   image.style.background='url("'+image.dataset.preview+'") center / contain no-repeat content-box';
-  }
- },350);
- image.addEventListener('load',()=>{
-  clearTimeout(timer);
-  image.style.removeProperty('background');
-  delete image.dataset.preview;
- },{once:true});
-}
-function picture(){
- const b=activeBird,viewer=$('#viewer'),views=viewsFor(b);
- for(const button of all('.modes button'))button.setAttribute('aria-pressed',String((button.dataset.act==='photos')===showPhotos));
- viewer.classList.toggle('photos',showPhotos);
- const media=showPhotos?img(b,photoIndex)+sizeBadge(b):cover(b,artIndex,true);
- const total=showPhotos?b.photos.length:views.length;
- const type=showPhotos?'photo':'illustration';
- const step=total>1?`<button data-act="prev" class="round prev" aria-label="Previous ${type}">${icon('left')}</button><button data-act="next" class="round next" aria-label="Next ${type}">${icon('right')}</button><span class="num" aria-live="polite">${(showPhotos?photoIndex:artIndex)+1} / ${total}</span>`:'';
- viewer.innerHTML=`<button data-act="expand" class="largePhoto" aria-label="Toggle full image" aria-pressed="${page.classList.contains('big')}">${media}</button>${step}`;
- if(!showPhotos||(!views.length&&photoIndex===0))prepareDetailImage(viewer.querySelector('img'));
- variants(views);
- $('#photoStatus').textContent='';
- let start;
- viewer.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
- viewer.ontouchend=e=>{
-  if(!start||e.touches.length)return;
-  const d=e.changedTouches[0].clientX-start.clientX;
-  if(Math.abs(d)>45&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-start.clientY))cycle(d<0?1:-1);
- };
-}
-function cycle(delta){
- const n=showPhotos?activeBird.photos.length:guideArt[activeBird.id].length;
- if(n<2)return;
- if(showPhotos)photoIndex=(photoIndex+delta+n)%n;
- else artIndex=(artIndex+delta+n)%n;
- const action=document.activeElement?.dataset.act;
- picture();
- if(action==='variant')$('#variants').children[artIndex].focus({preventScroll:true});
- if(['prev','next'].includes(action))$('#viewer [data-act="'+action+'"]').focus({preventScroll:true});
-}
 const siteTitle=document.title;
 const metrics=['Body mass','Bill length','Tail length','Folded wing'];
 const measure=(b,k)=>b.size?b.size[k]+(k?' mm':' g'):'—';
 function detail(b){
- activeBird=b;photoIndex=0;artIndex=0;showPhotos=!guideIds.has(b.id);
+ activeBird=b;
  document.title=b.name+' · Fieldmark';
- page.className='';
+ const info=(title,body)=>`<details><summary>${title}${icon('right')}</summary>${body}</details>`;
+ const measures=`<dl><div><dt>Bill to tail</dt><dd>≈ ${lengths[b.i]} in</dd></div>${b.size?metrics.map((title,k)=>`<div><dt>${title}</dt><dd>${measure(b,k)}</dd></div>`).join(''):''}</dl>`;
+ const taxonomy=Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('');
  page.innerHTML=`<div class="detailBar">
- <button data-act="close" aria-label="Back">${icon('left')}</button>
- ${showPhotos?'<span></span>':'<div class="modes" role="group" aria-label="View"><button data-act="art">Illustration</button><button data-act="photos">Photos</button></div>'}
- <button data-act="expand" aria-label="Expand image">${icon('expand')}</button>
+  <button data-act="close" aria-label="Back">${icon('left')}</button>
+  <div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><span class="latin">${esc(b.latin)}</span></div>
+  ${star('#bird/'+b.id)}
  </div>
- <div class="spread"><div class="media"><div id="viewer"></div><div id="caption" aria-live="polite"></div><div id="variants" role="group" aria-label="Illustration views"></div><div role="status" id="photoStatus"></div></div>
- <div class="profile"><div class="profileHeading"><div><h1 id="birdName" tabindex="-1">${esc(b.name)}</h1><span class="latin">${esc(b.latin)}</span></div>${star('#bird/'+b.id)}</div>
- <div class="chips">${Object.keys(labels).map(k=>`<button class="chip" data-act="narrow" title="Browse this ${k}" data-key="${k}" data-i="${b.i}">${labels[k]} <b>${esc(b[k])}</b></button>`).join('')}<button class="chip localRate" data-act="settings" data-id="${b.id}" title="Settings" hidden>${icon('pin')}<span></span></button></div>
- <div class="cue">${icon('eye')}<strong>${esc(b.notes[0])}</strong></div>
- ${['Head & bill','Body & wings','Behavior & voice','ID tips'].map((title,k)=>`<section><h4>${title}</h4><p>${esc(b.notes[k+1])}</p></section>`).join('')}
- <section><h4>Measurements</h4><dl><div><dt>Bill to tail</dt><dd>≈ ${lengths[b.i]} in</dd></div>${b.size?metrics.map((title,k)=>`<div><dt>${title}</dt><dd>${measure(b,k)}</dd></div>`).join(''):''}</dl></section>
+ <div class="spread"><div class="media"></div>
+ <div class="profile">
+  <h2 class="cue">${esc(b.notes[0])}</h2><p>${esc(b.notes[4])}</p>
+  <button class="chip localRate" data-act="settings" data-id="${b.id}" title="Settings" hidden>${icon('pin')}<span></span></button>
+  ${['Behavior & voice','Head & bill','Body & wings'].map((title,k)=>info(title,'<p>'+esc(b.notes[[3,1,2][k]])+'</p>')).join('')}
+  ${info('Measurements',measures)}
+  ${info('Taxonomy','<div class="chips">'+taxonomy+'</div>')}
  </div></div>`;
- picture();
+ mountGallery(b);
  nearby.profile();
  window.scrollTo(0,0);
  $('#birdName').focus({preventScroll:true});
@@ -470,15 +398,6 @@ function closePage(){
  if(history.state?.fromList){history.back();return}
  history.replaceState(null,'',activeBird?'#family/'+activeBird.family:'#orders');
  route();
- window.scrollTo(0,0);
-}
-function expand(){
- const big=page.classList.toggle('big');
- const control=$('.detailBar [data-act="expand"]');
- control.innerHTML=icon(big?'close':'expand');
- control.setAttribute('aria-label',big?'Fit image':'Expand image');
- $('.largePhoto').setAttribute('aria-pressed',String(big));
- if(!big&&!showPhotos)variants(viewsFor(activeBird));
  window.scrollTo(0,0);
 }
 const collection=$('#collection');
@@ -681,8 +600,6 @@ document.addEventListener('click',event=>{
   navigate('#bird/'+birds[i].id,'',e.matches('.sample')?i:undefined);
   break;
  case 'close':closePage();break;
- case 'photos':case 'art':
-  showPhotos=act==='photos';picture();window.scrollTo(0,0);break;
  case 'narrow':{
   const b=birds[i];
   navigate(key==='order'?'#order/'+b.order:'#family/'+b.family,key==='genus'?b.genus:'');
@@ -701,29 +618,14 @@ document.addEventListener('click',event=>{
   navigate(destination,destination.startsWith('#order/')&&e.matches('.branchTitle')?query.value:'');
   break;
  }
- case 'variant':artIndex=i;picture();break;
- case 'prev':cycle(-1);break;
- case 'next':cycle(1);break;
- case 'expand':expand();break;
  }
 });
 document.addEventListener('error',e=>{
  const node=e.target;
  if(node.tagName!=='IMG'||previews.fallback(node)||node.dataset.bird===undefined)return;
  const b=birds[node.dataset.bird];
- if(node.dataset.preview){
-  node.src=node.dataset.preview;
-  delete node.dataset.preview;
-  return;
- }
  if(node.src.includes('/large.')){node.src=node.src.replace('/large.','/medium.');return}
  if(node.closest('.plate')){
-  if(node.closest('#viewer')){
-   showPhotos=true;
-   $('.modes')?.setAttribute('hidden','');
-   picture();
-   return;
-  }
   if(node.dataset.fallback)return;
   node.dataset.fallback='true';
   node.closest('.plate').className='plate snapshot';
@@ -731,19 +633,11 @@ document.addEventListener('error',e=>{
   node.src=imageSrc(b.photos[0]);
   return;
  }
- if(!node.matches('.photo'))return;
- if(node.closest('#viewer')&&photoIndex!==0){
-  photoIndex=0;picture();$('#photoStatus').textContent='Photo unavailable. Showing the first photo.';return;
- }
- node.alt='Photo unavailable · '+b.name;
 },true);
 document.addEventListener('keydown',e=>{
  if(!$('#settings').hidden){if(e.key==='Escape')settingsBack();return}
  if(!page.hidden&&!activeBird){if(e.key==='Escape')closePage();return}
- if(activeBird){
-  if(e.key==='Escape'){if(page.classList.contains('big'))expand();else closePage()}
-  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}
- }
+ if(activeBird&&e.key==='Escape'&&!$('#zoom')?.open)closePage();
  if(activeBird||inFavorites())return;
  if(e.key==='Escape'&&!$('#searchRow').hidden){e.preventDefault();closeSearch()}
  if(e.key==='/'&&document.activeElement!==query&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openSearch()}
