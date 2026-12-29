@@ -67,7 +67,11 @@ def exercise(browser, url):
     assert not loc('#query').is_visible()
     loc('#searchButton').tap()
     assert loc('#query').evaluate('e=>document.activeElement===e')
+    assert loc('.sampleName').count() == 0
     loc('#query').fill('plover')
+    loc('.sampleName').first.wait_for()
+    assert loc('.sampleName').count() == loc('.sample').count()
+    assert all('plover' in name.lower() for name in loc('.sampleName').all_text_contents())
     assert loc('.branch').count() == 1
     assert loc('.samples').get_attribute('data-count') == '11'
     loc('.branchTitle').tap()
@@ -78,6 +82,20 @@ def exercise(browser, url):
     page.keyboard.press('Escape')
     assert not loc('#query').is_visible()
     assert loc('.branch').count() > 1
+    # No vireos in this order. Search all Aves, keep the query when
+    # drilling down, and restore the original order after clearing it.
+    loc('#searchButton').tap()
+    loc('#query').fill('vireo')
+    assert loc('#levelTitle').inner_text() == 'Aves'
+    assert loc('#query').evaluate('e=>document.activeElement===e')
+    loc('.branch[data-key=Passeriformes] .branchTitle').tap()
+    assert loc('#query').input_value() == 'vireo'
+    assert loc('#levelTitle').inner_text() == 'Passeriformes'
+    page.go_back()
+    page.wait_for_selector('.branch[data-key=Passeriformes]')
+    assert loc('#query').input_value() == 'vireo'
+    loc('#query').fill('')
+    assert loc('#levelTitle').inner_text() == 'Charadriiformes'
     page.goto(url+'#family/Anatidae')
     page.wait_for_selector('.listBlock .card')
     assert loc('#levelRank').inner_text() == 'Family'
@@ -85,6 +103,19 @@ def exercise(browser, url):
     page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
     page.wait_for_selector('.listBlock:last-child .card img[src]')
     assert loc('.listBlock:last-child .card').last.locator('.speciesName').inner_text() == page.evaluate('findBirds().at(-1).name')
+    loc('#searchButton').tap()
+    loc('#query').fill('Snowy Plover')
+    assert loc('#levelTitle').inner_text() == 'Aves'
+    assert loc('.sampleName').inner_text() == 'Snowy Plover'
+    loc('.sampleName').tap()
+    page.wait_for_selector('#birdName')
+    assert loc('#birdName').inner_text() == 'Snowy Plover'
+    loc('[data-act=close]').tap()
+    page.wait_for_selector('.sampleName')
+    assert loc('#query').input_value() == 'Snowy Plover'
+    loc('[data-act=closeSearch]').tap()
+    assert loc('#levelTitle').inner_text() == 'Anatidae'
+    assert not loc('#query').is_visible()
     page.goto(url+'#bird/1505663')
     page.wait_for_selector('#variants img[src*="thumbs/"]')
     assert loc('#viewer img').get_attribute('src').startswith('guide/')

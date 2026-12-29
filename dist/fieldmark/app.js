@@ -56,8 +56,8 @@ const searchData=birds.map(b=>({
  names:normalize([b.name,b.latin,b.genus,...b.other].join(' ')),
  group:normalize([b.order,b.family,b.group].join(' '))
 }));
-function findBirds(){
- const within=sorted.filter(b=>nearby.includes(b.id)&&(sample?guideIds.has(b.id):(!order||b.order===order)&&(!family||b.family===family)));
+function findBirds(scope={order,family}){
+ const within=sorted.filter(b=>nearby.includes(b.id)&&(sample?guideIds.has(b.id):(!scope.order||b.order===scope.order)&&(!scope.family||b.family===scope.family)));
  const q=normalize(query.value);
  if(!q)return within;
  const terms=q.split(' ');
@@ -66,7 +66,7 @@ function findBirds(){
  // species whose names do not contain "plover". Prefer individual matches.
  const species=within.filter(b=>matches(searchData[b.i].names));
  if(species.length){
-  if(!family&&!sample)return species;
+  if(!scope.family&&!sample)return species;
   const rank=({i})=>{
    const {common,names}=searchData[i];
    return common===q?0:common.includes(q)?1:names.includes(q)?2:3;
@@ -222,16 +222,16 @@ function renderFavorites(){
  collection.innerHTML=favorites.size?filteredEmpty('No favorites for this place and date'):
   `<div class="empty">${icon('star')}<h2>No favorites yet</h2><p>Tap the star beside an order, family, or species to save it here.</p></div>`;
 }
-function sampleLink(b,j,rank){
- return `<a class="sample" href="#bird/${b.id}" data-act="detail" data-i="${b.i}" data-index="${j}" style="--column:${j+1}" aria-label="${esc(b.name)}" tabindex="${j?-1:0}">${cover(b)}${rank==='order'?'':`<span class="sampleName">${esc(b.name)}</span>`}</a>`;
+function sampleLink(b,j,showNames){
+ return `<a class="sample" href="#bird/${b.id}" data-act="detail" data-i="${b.i}" data-index="${j}" style="--column:${j+1}" aria-label="${esc(b.name)}" tabindex="${j?-1:0}">${cover(b)}${showNames?`<span class="sampleName">${esc(b.name)}</span>`:''}</a>`;
 }
-function branchRow(rank,key,items){
+function branchRow(rank,key,items,showNames){
  const isOrder=rank==='order';
  const common=isOrder?orderNames[key]:items[0].group;
  return `<div class="branch" data-key="${esc(key)}">
    <a href="#${rank}/${esc(key)}" class="branchTitle" data-act="branch"><strong${key.length>=15?' class="longName"':''}>${esc(key)}</strong><span>${esc(common)}</span></a>
    <span class="branchCount">${count(items.length)}</span>
-   <span class="samples" data-count="${items.length}" style="--count:${items.length}">${(previews.enabled?items.slice(0,1):items).map((b,j)=>sampleLink(b,j,rank)).join('')}</span>
+   <span class="samples" data-count="${items.length}" style="--count:${items.length}">${(previews.enabled?items.slice(0,1):items).map((b,j)=>sampleLink(b,j,showNames)).join('')}</span>
    ${star('#'+rank+'/'+key)}
   </div>`;
 }
@@ -252,7 +252,7 @@ function closeSearch(){
  }
  $('#searchButton').focus({preventScroll:true});
 }
-function renderHeading(){
+function renderHeading({order,family}){
  const saved=inFavorites();
  const title=saved?'Favorites':sample?'Sibley':family||order||'Aves';
  const key=family?'#family/'+family:order?'#order/'+order:'';
@@ -269,14 +269,22 @@ function renderHeading(){
  $('#trail').innerHTML=key||sample?
   `<a href="${parent}" data-act="branch" aria-label="Back to ${family?esc(order):'Aves'}">${icon('left')}</a>`:
   '<a class="brand" href="#orders" data-act="branch" aria-label="Fieldmark home"><img src="mark.svg" alt=""></a>';
- setSearch(!saved&&!!query.value);
 }
 function renderResults(restore){
- if(inFavorites()){renderFavorites();return}
+ if(inFavorites()){renderHeading({});renderFavorites();return}
  previews.reset();
  $('#clearFavorites').hidden=true;
- const results=findBirds();
- const rank=sample?'':!order?'order':!family?'family':'';
+ const searching=!!normalize(query.value);
+ let scope={order,family};
+ let results=findBirds(scope);
+ // Broaden only this result set. Clearing the query restores the current route.
+ if(order&&searching&&!results.length){
+  scope={};
+  results=findBirds(scope);
+ }
+ renderHeading(scope);
+ const rank=sample?'':!scope.order?'order':!scope.family?'family':'';
+ const showNames=rank==='family'||searching;
  const sections=new Map();
  if(rank)for(const b of results){
   if(!sections.has(b[rank]))sections.set(b[rank],[]);
@@ -288,15 +296,15 @@ function renderResults(restore){
  if(!rank&&results.length)return previews.list(collection,results,card);
  if(sections.size){
   const rows=[...sections].sort(([a],[b])=>a.localeCompare(b));
-  collection.innerHTML=rows.map(([key,items])=>branchRow(rank,key,items)).join('');
+  collection.innerHTML=rows.map(([key,items])=>branchRow(rank,key,items,showNames)).join('');
   for(const [j,strip] of all('.samples').entries()){
    const [key,items]=rows[j];
    const selected=Number.isInteger(restore?.preview)?items.findIndex(b=>b.i===restore.preview):-1;
-   previews.mount(strip,items.length,i=>sampleLink(items[i],i,rank),restore?.positions?.[key],selected);
+   previews.mount(strip,items.length,i=>sampleLink(items[i],i,showNames),restore?.positions?.[key],selected);
   }
   return;
  }
- collection.innerHTML=(normalize(query.value)&&!nearby.unavailable?
+ collection.innerHTML=(searching&&!nearby.unavailable?
   '<div class="empty"><h2>No matches</h2><button class="outline" data-act="reset">Clear search</button></div>':
   filteredEmpty('No birds for this place and date'));
 }
@@ -420,7 +428,7 @@ function route(){
  family=branch?.[1]==='family' ? selected?.family||'' : '';
  if(hash&&!sample&&!selected&&!inFavorites()&&hash!=='#orders')history.replaceState(null,'',location.pathname+location.search);
  query.value=history.state?.search||'';
- renderHeading();
+ setSearch(!inFavorites()&&!!query.value);
  renderResults(history.state);
 }
 function navigate(hash,search='',preview){
@@ -673,7 +681,7 @@ document.addEventListener('click',event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   const destination=e.getAttribute('href');
-  navigate(destination,destination.startsWith('#order/')&&!order?query.value:'');
+  navigate(destination,destination.startsWith('#order/')&&e.matches('.branchTitle')?query.value:'');
   break;
  }
  case 'variant':artIndex=i;picture();break;
