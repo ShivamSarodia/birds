@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:2;background:var(--paper);color:#1a4135;pad
 .locationButton{background:var(--tint);margin-left:4px;width:40px;height:40px}
 .locationButton .icon{width:20px;height:20px}
 .locationButton span{display:none}
-.locationButton[data-state=on],#searchButton[aria-expanded=true]{background:var(--green);color:white}
+#searchButton[aria-expanded=true]{background:var(--green);color:white}
 #searchRow{gap:4px;padding:0 0 9px}
 .search{background:white;border-radius:13px;border:1px solid var(--line);gap:10px;padding:0 12px;height:42px;min-width:0;flex:1}
 .search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #617f722b}
