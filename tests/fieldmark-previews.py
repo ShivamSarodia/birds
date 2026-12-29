@@ -119,6 +119,8 @@ def exercise(browser, url):
     page.goto(url+'#bird/1505663')
     page.wait_for_selector('#variants img[src*="thumbs/"]')
     assert loc('#viewer img').get_attribute('src').startswith('guide/')
+    assert loc('#viewer img').get_attribute('loading') == 'eager'
+    page.wait_for_function("document.querySelector('#viewer img').naturalWidth>320")
     assert not errors, errors
     page.close()
     desktop = browser.new_page(viewport=dict(width=1200,height=820), device_scale_factor=1)
@@ -130,6 +132,36 @@ def exercise(browser, url):
     desktop.wait_for_selector('#viewer img')
     assert 'thumbs/' not in desktop.locator('#viewer img').get_attribute('src')
     desktop.close()
+    # Delay the main image, then fail a different full-size variant.
+    # Keep the same bird and plumage, with a usable photo switcher.
+    slow = browser.new_page(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True)
+    slow.set_default_timeout(12000)
+    pending = []
+    slow.route('**/fieldmark/guide/1505663.webp', lambda route: pending.append(route))
+    slow.goto(url+'#bird/1505663', wait_until='domcontentloaded')
+    slow.wait_for_function("document.querySelector('#viewer img')?.style.backgroundImage.includes('thumbs/320/guide/1505663.webp')")
+    pending.pop().continue_()
+    slow.wait_for_function('''()=>{
+        const img=document.querySelector('#viewer img');
+        return img.naturalWidth>320 && !img.style.backgroundImage;
+    }''')
+    slow.route('**/fieldmark/guide/**', lambda route: route.abort())
+    slow.locator('#viewer .next').tap()
+    slow.wait_for_function('''()=>{
+        const img=document.querySelector('#viewer img');
+        return img.src.includes('thumbs/320/guide/') && img.naturalWidth>0;
+    }''')
+    assert slow.locator('#caption strong').inner_text() == 'Nonbreeding adult'
+    assert slow.locator('[data-act=photos]').is_visible()
+    slow.route('**/photos/35566782.webp', lambda route: route.abort()
+               if '/thumbs/' not in route.request.url else route.continue_())
+    slow.goto(url+'#bird/144233', wait_until='domcontentloaded')
+    slow.wait_for_function('''()=>{
+        const img=document.querySelector('#viewer img');
+        return img && img.src.includes('thumbs/320/photos/') && img.naturalWidth>0;
+    }''')
+    slow.close()
+    print('PASS delayed and failed detail images, including photo-only species')
     print('PASS thumbnail resolution, scroll extent, keyboard, history, search and long lists')
 
 

@@ -28,7 +28,7 @@ const byName=(a,b)=>a.name.localeCompare(b.name);
 const byGenus=(a,b)=>a.genus.localeCompare(b.genus)||byName(a,b);
 const sorted=birds.slice().sort(byGenus);
 const imageSrc=p=>p[3]||'../photos/'+p[0]+'.webp';
-const img=(b,j)=>`<img class="photo" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}">`;
+const img=(b,j)=>`<img class="photo" fetchpriority="high" src="${esc(imageSrc(b.photos[j]))}" data-bird="${b.i}" alt="${esc(b.name)}">`;
 function sizeBadge(b){
  const inches=lengths[b.i];
  const rate=nearby.rate(b.id);
@@ -47,7 +47,7 @@ function viewsFor(b){
 function cover(b,index=0,full=false){
  const art=viewsFor(b)[index];
  const src=art?'guide/'+art.file:imageSrc(b.photos[examplePhotos[b.i]||0]);
- return `<span class="plate ${art?'art':'snapshot'}"><img ${previews.source(src,full)} data-bird="${b.i}" alt="${esc(b.name)}${art?' · '+esc(art.label||'Illustration')+' · David Allen Sibley':''}" loading="lazy">${sizeBadge(b)}</span>`;
+ return `<span class="plate ${art?'art':'snapshot'}"><img ${previews.source(src,full)} data-bird="${b.i}" alt="${esc(b.name)}${art?' · '+esc(art.label||'Illustration')+' · David Allen Sibley':''}" ${full?'loading="eager" fetchpriority="high"':'loading="lazy"'}>${sizeBadge(b)}</span>`;
 }
 const name=b=>`<span class="speciesName">${esc(b.name)}</span><span class="latin">${esc(b.latin)}</span>`;
 const count=n=>n.toLocaleString('en-US')+' species';
@@ -337,6 +337,22 @@ function variants(views){
  const selected=strip.children[artIndex];
  strip.scrollLeft=selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2;
 }
+// All illustrations and the first photo of each photo-only species have
+// a matching 320px preview. Only request it if the full image is slow or fails.
+function prepareDetailImage(image){
+ const src=image.getAttribute('src');
+ image.dataset.preview='thumbs/320/'+src.replace(/^\.\.\//,'');
+ const timer=setTimeout(()=>{
+  if(image.isConnected&&!image.complete&&image.dataset.preview){
+   image.style.background='url("'+image.dataset.preview+'") center / contain no-repeat content-box';
+  }
+ },350);
+ image.addEventListener('load',()=>{
+  clearTimeout(timer);
+  image.style.removeProperty('background');
+  delete image.dataset.preview;
+ },{once:true});
+}
 function picture(){
  const b=activeBird,viewer=$('#viewer'),views=viewsFor(b);
  for(const button of all('.modes button'))button.setAttribute('aria-pressed',String((button.dataset.act==='photos')===showPhotos));
@@ -346,6 +362,7 @@ function picture(){
  const type=showPhotos?'photo':'illustration';
  const step=total>1?`<button data-act="prev" class="round prev" aria-label="Previous ${type}">${icon('left')}</button><button data-act="next" class="round next" aria-label="Next ${type}">${icon('right')}</button><span class="num" aria-live="polite">${(showPhotos?photoIndex:artIndex)+1} / ${total}</span>`:'';
  viewer.innerHTML=`<button data-act="expand" class="largePhoto" aria-label="Toggle full image" aria-pressed="${page.classList.contains('big')}">${media}</button>${step}`;
+ if(!showPhotos||(!views.length&&photoIndex===0))prepareDetailImage(viewer.querySelector('img'));
  variants(views);
  $('#photoStatus').textContent='';
  let start;
@@ -694,6 +711,11 @@ document.addEventListener('error',e=>{
  const node=e.target;
  if(node.tagName!=='IMG'||previews.fallback(node)||node.dataset.bird===undefined)return;
  const b=birds[node.dataset.bird];
+ if(node.dataset.preview){
+  node.src=node.dataset.preview;
+  delete node.dataset.preview;
+  return;
+ }
  if(node.src.includes('/large.')){node.src=node.src.replace('/large.','/medium.');return}
  if(node.closest('.plate')){
   if(node.closest('#viewer')){
