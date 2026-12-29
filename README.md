@@ -1,8 +1,6 @@
 # Baybird
 
-[Play Baybird](https://shivamsarodia.github.io/birds/) · [Browse Fieldmark](https://shivamsarodia.github.io/fieldmark/)
-
-[Fieldmark](https://github.com/ShivamSarodia/fieldmark) is maintained and deployed separately. Baybird links to species profiles such as [Snow Goose](https://shivamsarodia.github.io/fieldmark/#bird/558426).
+[Play Baybird](https://shivamsarodia.github.io/birds/)
 
 Identify a California bird in six guesses from four photos. The Daily bird changes at 4 a.m. Pacific time. Practice keeps separate shuffled cycles for 286 California birds and 117 birds from Emeryville at low tide.
 
