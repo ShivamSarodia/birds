@@ -100,15 +100,24 @@ const byGenusThenName=(a,b)=>a.genus.localeCompare(b.genus)||a.name.localeCompar
 const enter=key=>click('.branch[data-key="'+key+'"] .branchTitle');
 assert.equal(all('.switch,#filters,#group,[data-act=grid],[data-act=list]').length,0);
 assert.equal($('#total').textContent,'23 orders');
+assert.equal($('#levelTitle').textContent,'Aves');
+assert.equal($('#levelName').textContent,'Birds');
+assert.equal($('#levelRank').textContent,'Class');
 verifyBranches('order',birds);
 for(const order of new Set(birds.map(b=>b.order))){
  enter(order);
+ assert.equal($('#levelTitle').textContent,order);
+ assert.equal($('#levelRank').textContent,'Order');
+ assert($('#levelName').textContent);
  const subset=birds.filter(b=>b.order===order);
  verifyBranches('family',subset);
  for(const family of new Set(subset.map(b=>b.family))){
   enter(family);
   const members=subset.filter(b=>b.family===family).sort(byGenusThenName);
   assert.equal(w.location.hash,'#family/'+family);
+  assert.equal($('#levelTitle').textContent,family);
+  assert.equal($('#levelRank').textContent,'Family');
+  assert($('#levelName').textContent);
   assert.deepEqual(all('.list .cardMain').map(el=>+el.dataset.i),Array.from(members,b=>b.i));
   click('#trail a[href="#order/'+order+'"]');
  }
@@ -157,6 +166,7 @@ assert($('.empty'));
 assert.equal(all('[data-act=reset]').length,1);
 act('reset');
 assert.equal(all('.cardMain').length,12);
+click('#trail a[href="#order/Passeriformes"]');
 click('#trail a[href="#orders"]');
 type('#query','cormorant');
 verifyBranches('order',birds.filter(b=>b.family==='Phalacrocoracidae'));

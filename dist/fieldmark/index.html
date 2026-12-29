@@ -7,30 +7,35 @@
 <title>Fieldmark · Birds of California</title>
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <script defer src="birds.js"></script>
 <script defer src="variants.js?v=13"></script>
 <script defer src="guide.js?v=13"></script>
 <script defer src="nearby.js?v=2"></script>
 <script defer src="previews.js?v=1"></script>
-<script defer src="app.js?v=24"></script>
+<script defer src="app.js?v=25"></script>
 </head>
 <body>
-<header><div class="wrap bar">
- <h1><a class="brand" href="./"><img src="mark.svg" alt="">Fieldmark</a></h1>
- <label class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="Search by common or scientific name" placeholder="Search" autocomplete="off" autocorrect="off" spellcheck="false"><kbd>/</kbd></label>
- <a id="favoritesLink" href="#favorites" data-act="branch" aria-label="Favorites" title="Favorites"><i data-icon="star"></i><span>Favorites</span></a>
- <a id="browseLink" href="#orders" data-act="browse" hidden><i data-icon="left"></i>Browse</a>
-</div></header>
+<header>
+ <div class="wrap toolbar" tabindex="-1">
+  <a id="browseLink" href="#orders" data-act="browse" hidden aria-label="Back to browse"><i data-icon="left"></i></a>
+  <nav id="trail" aria-label="Taxonomy"></nav>
+  <div class="heading">
+   <div class="headingTitle"><h1 id="levelTitle"></h1><span id="groupStar"></span></div>
+   <div class="subtitle"><span id="levelName"></span><span class="counts"><span id="levelRank"></span><span id="total" aria-live="polite"></span></span></div>
+  </div>
+  <button id="searchButton" aria-label="Search" title="Search" data-act="search" aria-controls="searchRow" aria-expanded="false"><i data-icon="search"></i></button>
+  <a id="favoritesLink" href="#favorites" data-act="branch" aria-label="Favorites" title="Favorites"><i data-icon="star"></i></a>
+  <button id="clearFavorites" data-act="clearFavorites" hidden>Clear all</button>
+  <button id="locationButton" class="locationButton" data-act="settings" aria-label="Settings"><i data-icon="settings"></i><span>Settings</span></button>
+ </div>
+ <div id="searchRow" class="wrap" role="search" hidden>
+  <label class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="Search by common or scientific name" placeholder="Search birds" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+  <button data-act="closeSearch" aria-label="Close search"><i data-icon="close"></i></button>
+ </div>
+</header>
 <main id="catalog">
  <div class="wrap">
-   <div class="toolbar" tabindex="-1">
-    <nav id="trail" aria-label="Taxonomy"></nav>
-    <span id="total" aria-live="polite"></span>
-    <button id="locationButton" class="locationButton" data-act="settings" aria-label="Settings"><i data-icon="settings"></i><span>Settings</span></button>
-    <button id="clearFavorites" data-act="clearFavorites" hidden>Clear all</button>
-   </div>
-   <div id="levelName" hidden></div>
    <div id="collection"></div>
  </div>
 </main>

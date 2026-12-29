@@ -62,14 +62,25 @@ def exercise(browser, url):
     row.evaluate("s=>s.scrollLeft=0")
     row.locator('[data-index="3"]').wait_for()
     page.set_viewport_size(dict(width=390,height=844))
+    assert loc('#levelTitle').inner_text() == 'Aves'
+    assert loc('#levelRank').inner_text() == 'Class'
+    assert not loc('#query').is_visible()
+    loc('#searchButton').tap()
+    assert loc('#query').evaluate('e=>document.activeElement===e')
     loc('#query').fill('plover')
     assert loc('.branch').count() == 1
     assert loc('.samples').get_attribute('data-count') == '11'
     loc('.branchTitle').tap()
     loc('.sampleName').first.wait_for()
+    assert loc('#levelRank').inner_text() == 'Order'
+    assert loc('#query').input_value() == 'plover'
     assert all('plover' in name.lower() for name in loc('.sampleName').all_text_contents())
+    page.keyboard.press('Escape')
+    assert not loc('#query').is_visible()
+    assert loc('.branch').count() > 1
     page.goto(url+'#family/Anatidae')
     page.wait_for_selector('.listBlock .card')
+    assert loc('#levelRank').inner_text() == 'Family'
     assert loc('.card').count() < 53
     page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
     page.wait_for_selector('.listBlock:last-child .card img[src]')

@@ -190,10 +190,8 @@ function renderFavorites(){
  }
  const keys=[...favorites].filter(k=>visible.has(k));
  document.title='Favorites · Fieldmark';
- $('#trail').innerHTML='<strong aria-current="page">Favorites</strong>';
  $('#total').textContent=keys.length;
  $('#clearFavorites').hidden=!keys.length;
- $('#levelName').hidden=true;
  collection.className='list favorites';
  if(keys.length)return previews.list(collection,keys.reverse(),k=>favoriteRow(k,visible.get(k)));
  collection.innerHTML=favorites.size?filteredEmpty('No favorites for this place and date'):
@@ -212,22 +210,48 @@ function branchRow(rank,key,items){
    ${star('#'+rank+'/'+key)}
   </div>`;
 }
+function setSearch(open){
+ $('#searchRow').hidden=!open;
+ $('#searchButton').setAttribute('aria-expanded',String(open));
+}
+function openSearch(){
+ setSearch(true);
+ query.focus();
+}
+function closeSearch(){
+ setSearch(false);
+ if(query.value){
+  query.value='';
+  renderResults();
+  window.scrollTo(0,0);
+ }
+ $('#searchButton').focus({preventScroll:true});
+}
+function renderHeading(){
+ const saved=inFavorites();
+ const title=saved?'Favorites':sample?'Sibley':family||order||'Aves';
+ const key=family?'#family/'+family:order?'#order/'+order:'';
+ const rank=family?'Family':order?'Order':'Class';
+ const common=family==='Vireonidae'?'Vireos':key?entries.get(key).common:'Birds';
+ $('#levelTitle').textContent=title;
+ $('#levelTitle').classList.toggle('long',title.length>14);
+ $('#groupStar').innerHTML=key?star(key):'';
+ $('#levelName').textContent=saved||sample?'':common;
+ $('#levelRank').textContent=saved||sample?'':rank;
+ $('#searchButton').hidden=$('#favoritesLink').hidden=$('#trail').hidden=saved;
+ $('#browseLink').hidden=!saved;
+ const parent=family?'#order/'+order:'#orders';
+ $('#trail').innerHTML=key||sample?
+  `<a href="${parent}" data-act="branch" aria-label="Back to ${family?esc(order):'Aves'}">${icon('left')}</a>`:
+  '<a class="brand" href="#orders" data-act="branch" aria-label="Fieldmark home"><img src="mark.svg" alt=""></a>';
+ setSearch(!saved&&!!query.value);
+}
 function renderResults(restore){
- const viewing=inFavorites();
- $('.search').hidden=$('#favoritesLink').hidden=viewing;
- $('#browseLink').hidden=!viewing;
- if(viewing){renderFavorites();return}
+ if(inFavorites()){renderFavorites();return}
  previews.reset();
  $('#clearFavorites').hidden=true;
  const results=findBirds();
  const rank=sample?'':!order?'order':!family?'family':'';
- const trail=[['#orders','Orders']];
- if(sample)trail.push(['#sibley','Sibley']);
- if(order)trail.push(['#order/'+order,order]);
- if(family)trail.push(['#family/'+family,family]);
- $('#trail').innerHTML=trail.map(([href,label],i)=>i===trail.length-1
-    ?`<span class="current"><strong aria-current="page">${esc(label)}</strong>${order?star(href):''}</span>`
-    :`<a data-act="branch" href="${href}">${esc(label)}</a>${icon('right')}`).join('');
  const sections=new Map();
  if(rank)for(const b of results){
   if(!sections.has(b[rank]))sections.set(b[rank],[]);
@@ -236,9 +260,6 @@ function renderResults(restore){
  const unit=sections.size===1?rank:rank==='order'?'orders':'families';
  $('#total').textContent=rank?sections.size+' '+unit:count(results.length);
  collection.className=rank?'branches':'list';
- const description=family?birds.find(b=>b.family===family).group:orderNames[order];
- $('#levelName').textContent=description||'';
- $('#levelName').hidden=!description;
  if(!rank&&results.length)return previews.list(collection,results,card);
  if(sections.size){
   const rows=[...sections].sort(([a],[b])=>a.localeCompare(b));
@@ -374,6 +395,7 @@ function route(){
  family=branch?.[1]==='family' ? selected?.family||'' : '';
  if(hash&&!sample&&!selected&&!inFavorites()&&hash!=='#orders')history.replaceState(null,'',location.pathname+location.search);
  query.value=history.state?.search||'';
+ renderHeading();
  renderResults(history.state);
 }
 function navigate(hash,search='',preview){
@@ -385,10 +407,8 @@ function navigate(hash,search='',preview){
  history.pushState({search,fromGuide:hash==='#settings',fromList:hash.startsWith('#bird/'),fromCatalog:hash==='#favorites'},'',hash);
  route();
  if(!page.hidden||hash==='#settings')return;
- const toolbar=$('.toolbar');
- toolbar.focus({preventScroll:true});
- if(inFavorites())window.scrollTo(0,0);
- else if(toolbar.parentElement.getBoundingClientRect().top<0)toolbar.parentElement.scrollIntoView({block:'start'});
+ $('.toolbar').focus({preventScroll:true});
+ window.scrollTo(0,0);
 }
 function settingsBack(){
  if(history.state?.fromGuide){history.back();return}
@@ -532,6 +552,8 @@ document.addEventListener('click',event=>{
  if(!e)return;
  const {act,key}=e.dataset,i=Number(e.dataset.i);
  switch(act){
+ case 'search':if($('#searchRow').hidden)openSearch();else closeSearch();break;
+ case 'closeSearch':closeSearch();break;
  case 'settings':navigate('#settings');break;
  case 'settingsBack':settingsBack();break;
  case 'favorite':
@@ -622,10 +644,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(page.classList.contains('big'))expand();else closePage()}
   if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}
  }
- if(e.key==='/'&&!activeBird&&!inFavorites()&&document.activeElement!==query&&!e.ctrlKey&&!e.metaKey){e.preventDefault();query.focus()}
+ if(activeBird||inFavorites())return;
+ if(e.key==='Escape'&&!$('#searchRow').hidden){e.preventDefault();closeSearch()}
+ if(e.key==='/'&&document.activeElement!==query&&!e.ctrlKey&&!e.metaKey){e.preventDefault();openSearch()}
 });
-query.oninput=()=>renderResults();
-query.onkeydown=e=>{if(e.key==='Enter'){query.blur();$('.toolbar').parentElement.scrollIntoView({block:'start'})}};
+query.oninput=()=>{renderResults();window.scrollTo(0,0)};
+query.onkeydown=e=>{if(e.key==='Enter'){query.blur();window.scrollTo(0,0)}};
 window.addEventListener('popstate',route);
 nearby.start(()=>{
  if(location.hash==='#settings')return;

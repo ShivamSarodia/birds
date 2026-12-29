@@ -54,6 +54,7 @@ def exercise(browser, url):
     ready()
     assert total() == 388
     assert page.evaluate("findBirds().filter(b=>nearby.rate(b.id)==='rare').length") == 170
+    loc('#searchButton').tap()
     loc('#query').fill('godwit')
     assert not loc('[href="#bird/3950"]').count()
     page.wait_for_selector('[href="#bird/3954"] img[src$="147-01-0.webp"]')
@@ -66,6 +67,7 @@ def exercise(browser, url):
     assert not loc('#viewer').count()
     loc('[data-act=close]').tap()
     ready()
+    loc('#searchButton').tap()
     loc('#query').fill('Hudsonian Godwit')
     assert not loc('.sample').count()
     loc('#query').fill('')
