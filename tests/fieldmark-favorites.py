@@ -54,7 +54,7 @@ def exercise(browser, url, width):
             # Motion slows while the bin is exposed, then catches up past the threshold.
             if dx>0:
                 offset = loc('.card').first.evaluate("r=>parseFloat(r.style.getPropertyValue('--slide'))")
-                assert (46<offset<dx) if dx==72 else offset==dx
+                assert (60<offset<dx) if dx==72 else offset==dx
             page.mouse.up()
         page.wait_for_timeout(230)
 
@@ -68,10 +68,22 @@ def exercise(browser, url, width):
     assert 'What other species, if any, should I consider' in text
     assert 'I’m near' not in text and text.count('\n- ') == 3
     assert 'Species: Snowy Plover' in text and 'Family: Charadriidae' in text and 'Order: Charadriiformes' in text
-    loc('.remove').first.tap()
-    assert saved() == keys[:-1]
-    loc('#removal button').tap()
-    assert saved() == keys
+    # At rest, even the rightmost part of the row opens the profile.
+    def covered():
+        return loc('.card').first.evaluate('''row=>{
+            const {right,y,height}=row.getBoundingClientRect();
+            return row.querySelector('.cardMain').contains(document.elementFromPoint(right-16,y+height/2));
+        }''')
+
+    assert covered()
+    if not mobile:
+        loc('.cardMain').first.focus()
+        page.keyboard.press('Tab')
+        loc('.remove').first.click(trial=True)
+        assert not covered()
+        page.keyboard.press('Escape')
+        page.wait_for_timeout(220)
+        assert covered() and saved() == keys
     if mobile:
         drag(180, cancel=True)
         assert saved() == keys and not loc('.swiping').count()

@@ -276,22 +276,21 @@ dt,dd{margin:0}
  .favorites .plate{width:71px}
 }
 
-/* Leave a full tap target beside the link even before a swipe. */
-.favorites .card{--bin:44px;--action:46px;--slide:0px;position:relative;overflow:hidden;background:white;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.favorites .cardMain{position:relative;z-index:1;width:calc(100% - var(--bin));padding-right:2px;background:white;transform:translateX(calc(-1 * var(--slide)));transition:transform .16s ease-out}
+/* The full-width link covers the delete action until a swipe or keyboard focus. */
+.favorites .card{--action:60px;--slide:0px;position:relative;overflow:hidden;background:white;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.favorites .cardMain{position:relative;z-index:1;background:white;transform:translateX(calc(-1 * var(--slide)));transition:transform .16s ease-out}
 .favorites .cardMain img{-webkit-user-drag:none;pointer-events:none}
-.favorites .remove{position:absolute;inset:0 0 0 auto;width:calc(var(--bin) + var(--slide));color:#63776d;transition:width .16s ease-out,background .12s}
+.favorites .remove{position:absolute;inset:0 0 0 auto;width:max(var(--action),var(--slide));color:white;background:#b44436;transition:width .16s ease-out,background .12s}
 .favorites .remove .icon{pointer-events:none;color:inherit;width:20px;height:20px;transition:transform .12s ease-out}
 .favorites .remove:focus-visible{outline-offset:-4px}
-.favorites .revealed{--slide:var(--action)}
-.favorites .revealed .remove,.favorites .swiping .remove{color:white;background:#b44436}
+.favorites .revealed,.favorites .card:has(.remove:focus-visible){--slide:var(--action)}
 .favorites .swiping .cardMain,.favorites .swiping .remove{transition:none}
 .favorites .armed .remove{background:#912e21}
 .favorites .armed .remove .icon{transform:scale(1.28)}
 #removal{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:15px;justify-content:space-between;width:max-content;max-width:92%;border-radius:13px;background:var(--ink);color:white;padding:4px 6px 4px 16px;box-shadow:0 4px 18px #192f2a33;font-size:.94rem}
 #removal button{min-height:44px;color:#ffdb93;padding:0 12px}
 #removal button:focus-visible{outline-offset:-3px}
-@media(hover:hover){.favorites .cardMain:hover{background:#f8faf6}.favorites .card:not(.swiping,.revealed) .remove:hover{color:#a73426;background:#fcf0ed}}
+@media(hover:hover){.favorites .cardMain:hover{background:#f8faf6}.favorites .remove:hover{background:#912e21}}
 @media(prefers-reduced-motion:reduce){.favorites .cardMain,.favorites .remove,.favorites .remove .icon{transition:none}}
 
 

@@ -554,7 +554,7 @@ document.addEventListener('pointercancel',event=>{
 });
 collection.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&event.target.closest('.favorites')){
-  const link=collection.querySelector('.revealed .cardMain');
+  const link=event.target.closest('.remove')?.previousElementSibling||collection.querySelector('.revealed .cardMain');
   closeRevealed();
   link?.focus();
  }
