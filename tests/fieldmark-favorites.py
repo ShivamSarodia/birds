@@ -1,0 +1,104 @@
+"""Exercise favorite gestures and intercept the ChatGPT link without sending it."""
+from shutil import which
+import sys
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+def exercise(browser, url, width):
+    mobile = width < 800
+    page = browser.new_page(viewport=dict(width=width, height=844), is_mobile=mobile, has_touch=True)
+    page.set_default_timeout(12000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.add_init_script("window.open=(url,target,opts)=>{window.lastOpen={url,target,opts}}")
+    page.goto(url+'#favorites', wait_until='domcontentloaded')
+    loc = page.locator
+    loc('.favorites').wait_for()
+    assert loc('#askFavorites').is_disabled()
+    client = page.context.new_cdp_session(page)
+    keys = ['#order/Charadriiformes', '#family/Charadriidae', '#bird/1505663']
+
+    def seed(items):
+        page.evaluate("""items=>{
+          const key='fieldmark.favorites.v1';
+          localStorage.setItem(key,JSON.stringify(items));
+          window.dispatchEvent(new StorageEvent('storage',{key}));
+        }""", items)
+
+    def saved():
+        return page.evaluate("JSON.parse(localStorage.getItem('fieldmark.favorites.v1'))")
+
+    def prompt():
+        page.evaluate('window.lastOpen=null')
+        loc('#askFavorites').tap()
+        opened = page.evaluate("window.lastOpen")
+        url = urlsplit(opened['url'])
+        assert url.scheme == 'https' and url.netloc == 'chatgpt.com'
+        assert opened['target'] == '_blank' and 'noreferrer' in opened['opts']
+        return parse_qs(url.query)['q'][0]
+
+    def drag(dx, dy=0, cancel=False):
+        rect = loc('.favorites .card').first.bounding_box()
+        x, y = rect['x']+rect['width']*.82, rect['y']+rect['height']/2
+        if mobile:
+            for j in range(11):
+                client.send('Input.dispatchTouchEvent', dict(type='touchMove' if j else 'touchStart',
+                    touchPoints=[dict(x=x-dx*j/10, y=y+dy*j/10)]))
+            client.send('Input.dispatchTouchEvent',dict(type='touchCancel' if cancel else 'touchEnd',touchPoints=[]))
+        else:
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x-dx, y+dy, steps=10)
+            # Motion slows while the bin is exposed, then catches up past the threshold.
+            if dx>0:
+                offset = loc('.card').first.evaluate("r=>-parseFloat(r.style.getPropertyValue('--offset'))")
+                assert (66<offset<dx) if dx==90 else offset==dx
+            page.mouse.up()
+        page.wait_for_timeout(230)
+
+    seed(keys)
+    assert page.evaluate("document.body.scrollWidth<=innerWidth")
+    text = prompt()
+    assert 'current time' not in text and text.count('\n- ') == 3
+    assert 'Species: Snowy Plover' in text and 'Family: Charadriidae' in text and 'Order: Charadriiformes' in text
+    if mobile:
+        drag(180, cancel=True)
+        assert saved() == keys and not loc('.swiping').count()
+    drag(90)
+    trash = loc('.revealed .remove')
+    assert '🗑' in trash.inner_text() and 'Snowy Plover' in trash.get_attribute('aria-label')
+    assert saved() == keys
+    trash.tap()
+    loc('#removal').wait_for()
+    assert saved() == keys[:-1]
+    loc('#removal button').tap()
+    assert saved() == keys
+    drag(150, 4)
+    loc('#removal').wait_for()
+    assert saved() == keys[:-1]
+    assert 'Snowy Plover' not in prompt()
+    loc('#removal button').tap()
+    assert saved() == keys
+    many = page.evaluate("birds.slice(0,45).map(b=>'#bird/'+b.id)")
+    seed(many)
+    assert loc('.card').count() < len(many)
+    assert prompt().count('\n- ') == len(many)
+    if mobile:
+        page.evaluate('window.scrollTo(0,240)')
+        page.wait_for_timeout(200)
+        page.evaluate('window.scrollTo(0,0)')
+        drag(15, -75)
+        assert saved() == many and not loc('.revealed').count()
+    assert not errors, errors
+    page.close()
+    print('PASS', width, 'favorites swipe, undo, trash and ChatGPT link')
+
+
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=which('chromium'))
+        for width in (390, 320, 1280):
+            exercise(browser, sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8088/fieldmark/', width)
+        browser.close()

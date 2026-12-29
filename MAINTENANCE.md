@@ -43,6 +43,8 @@ Browsing starts at `#orders` under Aves. The compact heading shows the current s
 
 The full 696-species catalog lives in `data/fieldmark.json`. Its photo choices are independent of the game's clues. For changes to species notes or measurements, also check the regenerated Practice guides. Preserve every local photo that either app references.
 
+Favorites shows a trash button on a short left drag. Continuing past the resistance point and releasing removes the item. The question mark opens a ChatGPT link only on demand. Its query contains the full saved set, including any hidden favorites, plus the active ZIP location or rounded coordinates when available. The browser tests intercept this link before it leaves the page.
+
 ### Responsive Fieldmark previews
 
 The full-size image on each species page still uses the source file. For smaller views, [previews.js](dist/fieldmark/previews.js) measures the actual CSS box and the screen pixel ratio. It promotes an image to a larger file when needed and reuses a loaded larger version if the layout shrinks. The current WebP sizes are 160 and 320 pixels on the long edge for all illustrations, plus 480 for list covers including seasonal variants. The guide also generates all three sizes for the preferred photo of every species without an illustration. Oversized previews or missing derivatives fall back to the original.
@@ -52,6 +54,7 @@ After changing illustrations, cover photos, or the checklist, regenerate these f
 ```sh
 node scripts/fieldmark-art/thumbnails.cjs
 python tests/fieldmark-previews.py http://localhost:8088/fieldmark/
+python tests/fieldmark-favorites.py http://localhost:8088/fieldmark/
 python tests/fieldmark-location.py http://localhost:8088/fieldmark/
 ```
 

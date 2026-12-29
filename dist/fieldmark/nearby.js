@@ -61,10 +61,14 @@ const nearby=(()=>{
   update();
   if(previous!==scores||!scores)changed();
  }
+ function locationLabel(){
+  if(choice?.zip)return choice.city+', CA '+choice.zip;
+  return point?point.lat.toFixed(2)+', '+point.lon.toFixed(2):'';
+ }
  function update(message=''){
   const fixed=choice?.mode==='fixed',live=choice?.mode==='device';
   const name=live?'Here & now':fixed?choice.zip||'Custom':'Settings';
-  const location=choice?.zip?choice.city+' '+choice.zip:point?point.lat.toFixed(2)+', '+point.lon.toFixed(2):name;
+  const location=locationLabel()||name;
   button.dataset.state=busy?'busy':scores?'on':choice?'error':'off';
   button.querySelector('span').textContent=busy?'Updating…':name;
   button.title=choice?'Settings · '+location+' · '+period().label:'Settings';
@@ -228,5 +232,6 @@ const nearby=(()=>{
   setInterval(check,60000);
  }
  return {start,openSettings,leaveSettings,includes,rate,description,profile,
+  get activeLocation(){return choice&&scores?locationLabel():''},
   get month(){return month},get unavailable(){return !!choice&&!scores},get busy(){return busy}};
 })();

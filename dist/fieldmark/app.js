@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const paths={
+ question:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9.3 9a2.8 2.8 0 1 1 4.2 2.5Q12 12.3 12 14m0 3v.1',
  settings:'M3 6h4m4 0h10M3 18h10m4 0h4M9 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4M15 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4M3 12h10m4 0h4m-6-2a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
  map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
  check:'M5 12l5 5L20 7',
@@ -141,7 +142,7 @@ window.addEventListener('storage',event=>{
 function favoriteRow(key,bird){
  const {rank,title,common}=entries.get(key);
  const label=common?`<span class="speciesName">${esc(title)}</span><span class="common">${esc(common)}</span>`:name(bird);
- return `<article class="card"><a class="cardMain" href="${esc(key)}" data-act="branch">${cover(bird)}<span class="cardText">${label}</span><span class="rank">${rank}</span>${icon('right')}</a><button class="remove" data-act="removeFavorite" data-key="${esc(key)}" aria-label="Remove ${esc(title)} from favorites">Remove</button></article>`;
+ return `<article class="card"><a class="cardMain" draggable="false" href="${esc(key)}" data-act="branch">${cover(bird)}<span class="cardText">${label}</span><span class="rank">${rank}</span>${icon('right')}</a><button class="remove" data-act="removeFavorite" data-key="${esc(key)}" aria-label="Remove ${esc(title)} from favorites"><span aria-hidden="true">🗑️</span></button></article>`;
 }
 let removed,undoTimer;
 function dismissRemoval(){
@@ -179,6 +180,24 @@ function filteredEmpty(message,detail=false){
  if(nearby.unavailable)message=nearby.busy?'Checking local birds…':'Local estimates unavailable';
  return `<div class="empty"><h2${detail?' id="birdName"':''}>${message}</h2><button class="outline" data-act="settings">Settings</button></div>`;
 }
+function favoritesPrompt(){
+ let text='i am attempting to identify a bird. i suspect it is one of the below. explain how i should tell these apart to know what i’m looking at.';
+ const place=nearby.activeLocation;
+ if(place)text+=' i’m at '+place+' at the current time.';
+ // The saved set includes filtered and offscreen rows. A saved group represents
+ // the taxon itself, not its example bird or all of its descendants.
+ const items=[...favorites].reverse().map(key=>{
+  const {rank,title,bird,common}=entries.get(key);
+  return '- '+rank+': '+title+' ('+(common||bird.latin)+')';
+ });
+ return text+'\n\n'+items.join('\n');
+}
+function askFavorites(){
+ if(!inFavorites()||!favorites.size)return;
+ const url=new URL('https://chatgpt.com/');
+ url.searchParams.set('q',favoritesPrompt());
+ window.open(url.href,'_blank','noopener,noreferrer');
+}
 function renderFavorites(){
  previews.reset();
  const visible=new Map();
@@ -192,6 +211,7 @@ function renderFavorites(){
  document.title='Favorites · Fieldmark';
  $('#total').textContent=keys.length;
  $('#clearFavorites').hidden=!keys.length;
+ $('#askFavorites').disabled=!favorites.size||(nearby.unavailable&&nearby.busy);
  collection.className='list favorites';
  if(keys.length)return previews.list(collection,keys.reverse(),k=>favoriteRow(k,visible.get(k)));
  collection.innerHTML=favorites.size?filteredEmpty('No favorites for this place and date'):
@@ -239,7 +259,7 @@ function renderHeading(){
  $('#levelName').textContent=saved||sample?'':common;
  $('#levelRank').textContent=saved||sample?'':rank;
  $('#searchButton').hidden=$('#favoritesLink').hidden=$('#trail').hidden=saved;
- $('#browseLink').hidden=!saved;
+ $('#askFavorites').hidden=$('#browseLink').hidden=!saved;
  const parent=family?'#order/'+order:'#orders';
  $('#trail').innerHTML=key||sample?
   `<a href="${parent}" data-act="branch" aria-label="Back to ${family?esc(order):'Aves'}">${icon('left')}</a>`:
@@ -435,50 +455,60 @@ const collection=$('#collection');
 
 // Only claim a gesture once its direction is clear. Let the browser handle
 // vertical scrolling, and keep ordinary taps on the profile link.
-let swipe=null;
+let swipe=null,swiped=false;
 function closeRevealed(){
  collection.querySelector('.revealed')?.classList.remove('revealed');
 }
 document.addEventListener('pointerdown',event=>{
  if(!event.isPrimary||event.button!==0)return;
+ swiped=false;
  const row=event.target.closest('.favorites .card');
  if(!row?.classList.contains('revealed'))closeRevealed();
  if(!row||!event.target.closest('.cardMain'))return;
- swipe={row,id:event.pointerId,x:event.clientX,y:event.clientY,
-  start:row.classList.contains('revealed')?row.querySelector('.remove').offsetWidth:0,
-  threshold:Math.min(row.clientWidth*.56,240)};
+ const action=row.querySelector('.remove').offsetWidth;
+ swipe={row,id:event.pointerId,x:event.clientX,y:event.clientY,action,
+  start:row.classList.contains('revealed')?action:0,
+  threshold:Math.min(138,Math.max(102,row.clientWidth*.33))};
 });
-collection.addEventListener('pointermove',event=>{
+function trackSwipe(event){
  if(!swipe||event.pointerId!==swipe.id)return;
- const {row,x,y,start,threshold}=swipe;
+ const {row,x,y,start,threshold,action}=swipe;
  const dx=x-event.clientX,dy=Math.abs(y-event.clientY);
  if(!swipe.moving){
-  if(Math.max(Math.abs(dx),dy)<9)return;
-  if(Math.abs(dx)<dy*1.35){swipe=null;return}
-  swipe.moving=true;
-  row.setPointerCapture(event.pointerId);
+  if(Math.max(Math.abs(dx),dy)<8)return;
+  if(Math.abs(dx)<dy*1.2){swipe=null;return}
+  swiped=swipe.moving=true;
+  if(event.type==='pointermove')row.setPointerCapture(event.pointerId);
   row.classList.add('swiping');
  }
- swipe.distance=Math.max(0,Math.min(row.clientWidth,start+dx));
- row.style.setProperty('--offset',-swipe.distance+'px');
- row.classList.toggle('armed',swipe.distance>=threshold);
-});
+ // Resist once the bin is exposed, then release the resistance in one step.
+ // A small reverse movement while lifting a finger should not undo that step.
+ const distance=swipe.distance=Math.max(0,start+dx);
+ swipe.armed=distance>=threshold-(swipe.armed?16:0);
+ const offset=swipe.armed||distance<=action?distance:action+(distance-action)*.32;
+ row.style.setProperty('--offset',-Math.min(offset,row.clientWidth)+'px');
+ row.classList.toggle('armed',swipe.armed);
+}
 function finishSwipe(event){
- if(event.type==='lostpointercapture'&&event.target!==swipe?.row)return;
  if(!swipe||event.pointerId!==swipe.id)return;
- const {row,distance,threshold,moving}=swipe;
+ // Fast swipes can have a final position beyond the last pointermove.
+ if(event.type==='pointerup')trackSwipe(event);
+ if(!swipe)return;
+ const {row,distance,armed,moving}=swipe;
  swipe=null;
  if(!moving)return;
+ if(event.type==='pointerup'&&armed){
+  // Keep the original touch target through touchend. Never animate back to zero.
+  requestAnimationFrame(()=>{if(row.isConnected)removeFavorite(row.querySelector('.remove').dataset.key)});
+  return;
+ }
  row.classList.remove('swiping','armed');
  row.style.removeProperty('--offset');
- if(event.type!=='pointerup')return;
- // Keep the touch target mounted through touchend before rebuilding the list.
- if(distance>=threshold)requestAnimationFrame(()=>{
-  if(row.isConnected)removeFavorite(row.querySelector('.remove').dataset.key);
- });
- else row.classList.toggle('revealed',distance>=36);
+ if(event.type==='pointerup')row.classList.toggle('revealed',distance>=30);
 }
-for(const type of ['pointerup','pointercancel','lostpointercapture'])collection.addEventListener(type,finishSwipe);
+document.addEventListener('pointermove',trackSwipe);
+document.addEventListener('pointerup',finishSwipe);
+document.addEventListener('pointercancel',finishSwipe);
 collection.addEventListener('focusin',event=>{
  if(event.target.matches('.remove')){
   closeRevealed();
@@ -545,6 +575,8 @@ collection.addEventListener('keydown',event=>{
  strip.scrollBy({left:event.key==='ArrowRight'?step:-step});
 });
 document.addEventListener('click',event=>{
+ // Some touch browsers synthesize a link click after a horizontal drag.
+ if(swiped&&event.detail&&event.target.closest('.favorites')){event.preventDefault();return}
  const dragged=drag?.moved&&event.detail&&event.target.closest('.branch')===drag.strip.closest('.branch');
  drag=null;
  if(dragged){event.preventDefault();return}
@@ -566,6 +598,7 @@ document.addEventListener('click',event=>{
   if(!event.detail)$('#removal button').focus({preventScroll:true});
   break;
  case 'undoRemoval':undoRemoval();break;
+ case 'askFavorites':askFavorites();break;
  case 'clearFavorites':
   if(favorites.size&&window.confirm(nearby.month?'Clear all favorites, including hidden ones? This cannot be undone.':'Clear all favorites? This cannot be undone.')){
    dismissRemoval();
