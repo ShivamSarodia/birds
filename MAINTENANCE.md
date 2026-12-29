@@ -43,6 +43,20 @@ Browsing starts at `#orders`. Each `#order/Passeriformes` page leads to family p
 
 The full 696-species catalog lives in `data/fieldmark.json`. Its photo choices are independent of the game's clues. For changes to species notes or measurements, also check the regenerated Practice guides. Preserve every local photo that either app references.
 
+### Responsive Fieldmark previews
+
+The full-size image on each species page still uses the source file. For smaller views, [previews.js](dist/fieldmark/previews.js) measures the actual CSS box and the screen pixel ratio. It promotes an image to a larger file when needed and reuses a loaded larger version if the layout shrinks. The current WebP sizes are 160 and 320 pixels on the long edge for all illustrations, plus 480 for list covers including seasonal variants. The guide also generates all three sizes for the preferred photo of every species without an illustration. Oversized previews or missing derivatives fall back to the original.
+
+After changing illustrations, cover photos, or the checklist, regenerate these files from local originals using Node and ImageMagick 7. Start with an empty staging directory to check for obsolete files. Review the staged previews, then copy the contents of `build/fieldmark-thumbs/` into `dist/fieldmark/thumbs/`. Keep the size choices in the generator and `previews.js` aligned. No regeneration is needed for ordinary CSS changes.
+
+```sh
+node scripts/fieldmark-art/thumbnails.cjs
+python tests/fieldmark-previews.py http://localhost:8088/fieldmark/
+python tests/fieldmark-location.py http://localhost:8088/fieldmark/
+```
+
+Run the Python checks with Playwright and Chromium against a server rooted at `dist/` after copying the files. The size and request budgets describe the California catalog. Check them again when expanding. Search and counts always use the complete filtered data. A strip keeps only nearby links and the keyboard selection mounted. Long lists mount and release groups of cards as the viewport moves. Read `data-count` on a strip for its total. DOM link counts describe just the rendered window. The jsdom checks also cover the full-list fallback for environments without the observer APIs.
+
 ## Editing photos
 
 There are 3,472 source views and 2,469 active views in the migration. The review lists 834 rejected views, 169 withheld views and 169 contrasting views across 93 species. A contrasting appearance can reflect sex, season, age or a different morph. These are visual judgments.

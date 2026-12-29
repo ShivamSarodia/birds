@@ -19,9 +19,15 @@ def exercise(browser, url):
     page.clock.set_fixed_time(datetime(2026, 2, 7, 23, tzinfo=timezone.utc))
     loc = page.locator
 
+    # Only the nearby previews have DOM nodes. Check the filtered checklist and
+    # the totals exposed by each scrollable group independently of the viewport.
+    def total():
+        return loc('.samples').evaluate_all("rows=>rows.reduce((n,s)=>n+Number(s.dataset.count),0)")
+
     def ready():
         page.wait_for_selector('#locationButton[data-state="on"]')
-        assert loc('.sample .sizeBadge[data-rate=regular]').count()
+        page.wait_for_selector('.sample .sizeBadge[data-rate=regular]')
+        page.wait_for_selector('.sample .sizeBadge[data-rate=rare]')
         assert not loc('[data-rate=unlikely]').count()
         badges = loc('.sample .sizeBadge[data-rate=rare]')
         assert badges.count()
@@ -33,7 +39,7 @@ def exercise(browser, url):
 
     page.goto(url, wait_until="domcontentloaded")
     loc(".sample").first.wait_for()
-    assert not workers and loc('.sample').count() == 696
+    assert not workers and total() == 696
     assert not loc('.sample [data-rate]:not([data-rate=""])').count()
     page.evaluate("""localStorage.setItem('fieldmark.favorites.v1',JSON.stringify(
         ['#bird/3950','#bird/3954','#family/Scolopacidae']))""")
@@ -46,10 +52,12 @@ def exercise(browser, url):
     loc('#placeTime').fill('08:37')
     loc('#usePlace button').tap()
     ready()
-    assert loc('.sample').count() == 388
-    assert loc('.sample [data-rate=rare]').count() == 170
+    assert total() == 388
+    assert page.evaluate("findBirds().filter(b=>nearby.rate(b.id)==='rare').length") == 170
+    loc('#query').fill('godwit')
     assert not loc('[href="#bird/3950"]').count()
-    assert loc('[href="#bird/3954"] img').get_attribute('src').endswith('147-01-0.webp')
+    page.wait_for_selector('[href="#bird/3954"] img[src$="147-01-0.webp"]')
+    loc('#query').fill('')
     page.reload(wait_until='domcontentloaded')
     ready()
     assert len(workers) == 1
@@ -111,7 +119,7 @@ def exercise(browser, url):
     loc('#settings').wait_for(state='hidden')
     loc('[data-act=close]').tap()
     page.wait_for_selector('.sample')
-    assert loc('.sample').count() == 696
+    assert total() == 696
     loc('#favoritesLink').tap()
     assert loc('#collection .card').count() == 3
     assert not loc('.sizeBadge[data-rate="rare"]').count()
@@ -132,7 +140,8 @@ def exercise(browser, url):
     page.reload(wait_until='domcontentloaded')
     loc('#browseLink').tap()
     ready()
-    assert loc('.sample').count() == 3
+    page.wait_for_selector('.sample[data-index="2"]')
+    assert total() == 3
     assert not loc(f'.sample[href="#bird/{ids[0]}"]').count()
     for bird, band in zip(ids[1:], ['rare', 'rare', 'regular']):
         assert loc(f'.sample[href="#bird/{bird}"] .sizeBadge').get_attribute('data-rate') == band

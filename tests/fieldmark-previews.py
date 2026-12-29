@@ -1,0 +1,98 @@
+"""Exercise real layout, thumbnail selection and navigation under the Pages path."""
+import sys
+from shutil import which
+from playwright.sync_api import sync_playwright
+
+
+def exercise(browser, url):
+    page = browser.new_page(viewport=dict(width=390, height=844), is_mobile=True,
+                            has_touch=True, device_scale_factor=3)
+    errors = []
+    page.set_default_timeout(12000)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
+    loc = page.locator
+    page.goto(url, wait_until='networkidle', timeout=45000)
+    page.wait_for_selector('.sample[data-index="2"] img[src]')
+    page.wait_for_function("""()=>[...document.querySelectorAll('.sample img')].every(img=>{
+        const r=img.getBoundingClientRect(),p=img.closest('.samples').getBoundingClientRect();
+        return r.top>=innerHeight||r.left>=p.right-1||img.naturalWidth>0
+    })""")
+    stats = page.evaluate("""()=>{
+      const rs=performance.getEntriesByType('resource'),images=rs.filter(r=>r.initiatorType==='img');
+      return {links:document.querySelectorAll('.sample').length,nodes:document.querySelectorAll('*').length,
+        requests:images.length,bytes:images.reduce((n,r)=>n+r.encodedBodySize,0),
+        total:rs.reduce((n,r)=>n+r.encodedBodySize,0)}
+    }""")
+    print('Cold order view', stats, flush=True)
+    assert stats['links'] < 100 and 0 < stats['bytes'] < 800000
+    assert stats['requests'] < 65
+    assert loc('.samples').evaluate_all('rows=>rows.reduce((n,s)=>n+Number(s.dataset.count),0)') == 696
+
+    # Resize using CSS alone. The same gallery should adapt without hardcoded breakpoints.
+    first = loc('.sample img').first
+    assert 'thumbs/320/' in first.get_attribute('src')
+    style = page.add_style_tag(content='.sample .plate {height:145px !important}')
+    page.wait_for_selector('.sample img[src*="thumbs/480/"]')
+    assert 'thumbs/480/' in first.get_attribute('src')
+    style.evaluate('s=>s.remove()')
+    row = loc('.branch[data-key=Passeriformes] .samples')
+    row.scroll_into_view_if_needed()
+    row.locator('[data-index="2"]').wait_for()
+    total = int(row.get_attribute('data-count'))
+    assert row.evaluate('s=>s.children.length') < 12
+    row.evaluate('s=>s.scrollLeft=s.scrollWidth')
+    last = row.locator(f'[data-index="{total-1}"]')
+    last.wait_for()
+    last_id = last.get_attribute('href')
+    assert last.evaluate('a=>Math.abs(a.getBoundingClientRect().right-a.parentNode.getBoundingClientRect().right)<2')
+    last.tap()
+    page.wait_for_url('**/'+last_id)
+    assert 'thumbs/' not in loc('#viewer img').get_attribute('src')
+    loc('[data-act=close]').tap()
+    last.wait_for()
+    page.wait_for_function('''()=>document.activeElement.matches('.sample')''')
+    assert last.evaluate('a=>a===document.activeElement')
+    for _ in range(12):
+        page.keyboard.press('ArrowLeft')
+    assert page.evaluate("document.activeElement.dataset.index") == str(total-13)
+    page.set_viewport_size(dict(width=1280,height=850))
+    page.wait_for_function("()=>document.documentElement.scrollWidth<=innerWidth")
+    row.scroll_into_view_if_needed()
+    row.evaluate("s=>s.scrollLeft=0")
+    row.locator('[data-index="3"]').wait_for()
+    page.set_viewport_size(dict(width=390,height=844))
+    loc('#query').fill('plover')
+    assert loc('.branch').count() == 1
+    assert loc('.samples').get_attribute('data-count') == '11'
+    loc('.branchTitle').tap()
+    loc('.sampleName').first.wait_for()
+    assert all('plover' in name.lower() for name in loc('.sampleName').all_text_contents())
+    page.goto(url+'#family/Anatidae')
+    page.wait_for_selector('.listBlock .card')
+    assert loc('.card').count() < 53
+    page.evaluate('window.scrollTo(0,document.body.scrollHeight)')
+    page.wait_for_selector('.listBlock:last-child .card img[src]')
+    assert loc('.listBlock:last-child .card').last.locator('.speciesName').inner_text() == page.evaluate('findBirds().at(-1).name')
+    page.goto(url+'#bird/1505663')
+    page.wait_for_selector('#variants img[src*="thumbs/"]')
+    assert loc('#viewer img').get_attribute('src').startswith('guide/')
+    assert not errors, errors
+    page.close()
+    desktop = browser.new_page(viewport=dict(width=1200,height=820), device_scale_factor=1)
+    desktop.goto(url+'#family/Falconidae', wait_until='domcontentloaded')
+    desktop.wait_for_selector('.card img[src*="thumbs/160/"]')
+    desktop.add_style_tag(content='.list .plate{width:215px;height:170px}')
+    desktop.wait_for_selector('.card img[src*="thumbs/320/"]')
+    desktop.locator('.cardMain').first.click()
+    desktop.wait_for_selector('#viewer img')
+    assert 'thumbs/' not in desktop.locator('#viewer img').get_attribute('src')
+    desktop.close()
+    print('PASS thumbnail resolution, scroll extent, keyboard, history, search and long lists')
+
+
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=which('chromium'))
+        exercise(browser, sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8088/fieldmark/')
+        browser.close()

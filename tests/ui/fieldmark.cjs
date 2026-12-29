@@ -31,6 +31,22 @@ for(const v of views){
  assert(fs.statSync(src+'guide/'+v.file).size>100);
 }
 assert.equal(lengths.length,birds.length);
+const previewPhotos=w.eval('examplePhotos');
+const previews=new Set();
+for(const bird of birds){
+ const photo=bird.photos[previewPhotos[bird.i]||0];
+ const images=art[bird.id]||[{file:photo[0]+'.webp'}];
+ for(const [i,v] of images.entries()){
+  const key=(art[bird.id]?'guide/':'photos/')+v.file;
+  for(const edge of i===0||v.months&&!v.view?[160,320,480]:[160,320]){
+   const path=edge+'/'+key;
+   previews.add(path);
+   assert(fs.statSync(src+'thumbs/'+path).size>0,path);
+  }
+ }
+}
+assert.deepEqual(fs.readdirSync(src+'thumbs',{recursive:true}).filter(f=>f.endsWith('.webp')).sort(),[...previews].sort());
+console.log('PASS',previews.size,'responsive preview assets including seasonal covers.');
 assert.deepEqual(fs.readdirSync(src+'guide',{recursive:true}).filter(f=>f.endsWith('.webp')).sort(),views.map(v=>v.file).sort());
 for(const bird of birds){
  assert(lengths[bird.i]>=3&&lengths[bird.i]<=70,bird.name);
