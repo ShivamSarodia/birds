@@ -9,7 +9,7 @@ function monthRange(months){
 }
 function galleryItems(b,month){
  const art=viewsFor(b).map((view,i)=>({
-  ...view,label:view.label||'Illustration '+(i+1),src:'guide/'+view.file,
+  ...view,alt:view.label||'Illustration '+(i+1),label:view.label==='Flight'?'':view.label,src:'guide/'+view.file,
   category:view.view==='flight'||/wing detail/i.test(view.label)?'flight':'art'
  }));
  // Dates can overlap. Keep the source order within each group of matches.
@@ -19,7 +19,7 @@ function galleryItems(b,month){
   const plumage=info.breeding===true?'Breeding':info.breeding===false?'Nonbreeding':'';
   const label=[plumage,info.age,info.sex].filter(Boolean).join(' ');
   return {...info,category:'photos',photo:i,src:imageSrc(p),
-   label:label?label[0]+label.slice(1).toLowerCase():'Photo '+(i+1)};
+   label:label?label[0]+label.slice(1).toLowerCase():'',alt:label||'Photo '+(i+1)};
  });
  const result=[];
  for(const category of ['art','flight','photos']){
@@ -39,13 +39,18 @@ function timing(item,month){
   const same=item.month===month;
   tags.push(`<span class="season observed" data-match="${same}">${same?icon('check'):''}Seen in ${monthNames[item.month-1]}</span>`);
  }
- return tags.join('')||'<span class="season">Month unknown</span>';
+ return tags.join('');
+}
+function imageLabels(item,month,expanded=false){
+ const title=item.label?`<strong>${esc(item.label)}</strong>`:'';
+ const tags=timing(item,month);
+ return title+(expanded&&tags?'<div>'+tags+'</div>':tags);
 }
 function monthStrip(item,month){
  if(!item.months&&!item.month)return '';
  return '<div class="months" aria-label="'+(item.months?'Plumage months':'Observation month')+'">'+monthNames.map((name,i)=>{
   const n=i+1,match=item.months?item.months.includes(n):n===item.month;
-  const state=match?'yes':item.months?'no':'';
+  const state=item.months?(match?'yes':'no'):match?(n===month?'yes':'observed'):'';
   const hint=item.months?(match?'in season':'off season'):match?'observed':'';
   return `<span data-state="${state}" aria-current="${n===month}" title="${name} ${hint}">${name}</span>`;
  }).join('')+'</div>';
@@ -53,7 +58,7 @@ function monthStrip(item,month){
 function galleryImage(b,item,eager){
  const photo=item.category==='photos',src=item.src;
  const preview=!photo||(!guideIds.has(b.id)&&item.photo===0);
- const alt=esc(b.name+' · '+item.label+(photo?'':' · David Allen Sibley'));
+ const alt=esc(b.name+' · '+item.alt+(photo?'':' · David Allen Sibley'));
  return `<span class="frame ${photo?'snapshot':'art'}"><img class="${photo?'photo':'illustration'}" src="${esc(src)}" ${preview?'data-preview="thumbs/320/'+esc(src.replace(/^\.\.\//,''))+'"':''} ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} alt="${alt}">${sizeBadge(b)}</span>`;
 }
 function prepareGalleryImages(root){
@@ -93,15 +98,15 @@ function mountGallery(b){
   const first=items.findIndex(item=>item.category===group);
   viewer.innerHTML=items.map((item,i)=>item.category===group?
    `<button class="tile" data-act="expand" data-index="${i}">${galleryImage(b,item,i===first)}
-     <strong>${esc(item.label)}</strong>${timing(item,month)}</button>`:'').join('');
+     ${imageLabels(item,month)}</button>`:'').join('');
   prepareGalleryImages(viewer);
  }
  function caption(i){
   const item=items[i];
   position=i;
   $('.zoomHead .num').textContent=(i+1)+' / '+items.length;
-  const note=item.caption||(item.month&&!item.months?'Observation month only. Plumage dates unknown.':'');
-  $('#caption').innerHTML=`<strong>${esc(item.label)}</strong><div>${timing(item,month)}</div>${monthStrip(item,month)}${note?'<p>'+esc(note)+'</p>':''}`;
+  const note=item.caption;
+  $('#caption').innerHTML=`${imageLabels(item,month,true)}${monthStrip(item,month)}${note?'<p>'+esc(note)+'</p>':''}`;
   // Limit large images to the active slide and its two immediate neighbors.
   for(const slide of track.children){
    const j=Number(slide.dataset.index);

@@ -30,7 +30,8 @@ def exercise(browser, url, width):
     assert loc('.tile').first.locator('strong').inner_text() == 'Breeding male'
     assert loc('.tile .season[data-match=true]').count() == 1
     assert loc('.tile .season[data-match=false]').count() == 1
-    assert loc('.tile .season:not([data-match])').count() == 1
+    assert loc('.tile .season').count() == 2
+    assert 'unknown' not in loc('#viewer').inner_text().lower()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     loc('.tile').first.tap()
     at(0)
@@ -48,11 +49,26 @@ def exercise(browser, url, width):
     loc('#zoom').wait_for(state='hidden')
     swipe(True)
     assert loc('[data-act=flight]').get_attribute('aria-pressed')=='true'
+    assert 'Flight' not in loc('.tile strong').all_text_contents()
+    assert 'Breeding male · Flight' in loc('.tile strong').all_text_contents()
     swipe(True)
     assert loc('[data-act=photos]').get_attribute('aria-pressed')=='true'
     assert loc('.tile').count()==4
     assert loc('.tile strong').all_text_contents().count('Breeding male')>=1
-    assert loc('.observed').count()>0
+    assert loc('.observed[data-match=true]').count()==1
+    assert loc('.tile').last.inner_text().strip().endswith('″')
+    assert 'Photo ' not in loc('#viewer').inner_text()
+    gray = 'rgb(239, 240, 241)'
+    other = loc('.observed[data-match=false]')
+    assert other.evaluate('el=>getComputedStyle(el).backgroundColor') == gray
+    other.tap()
+    assert loc('#caption .observed').evaluate('el=>getComputedStyle(el).backgroundColor') == gray
+    assert loc('#caption [data-state=observed]').inner_text() == 'Sep'
+    assert loc('#caption strong, #caption p').count() == 0
+    loc('[data-act=collapse]').tap()
+    loc('.tile').last.tap()
+    assert loc('#caption').inner_text() == ''
+    loc('[data-act=collapse]').tap()
     loc('.tile').first.tap()
     at(7)
     swipe(True)

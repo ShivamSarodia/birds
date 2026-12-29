@@ -194,6 +194,7 @@ footer.wrap{flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding:15p
 .season{display:inline-flex;align-items:center;gap:3px;border-radius:7px;padding:3px 7px;line-height:1.28;color:var(--muted);font-size:clamp(.7rem,3.1cqw,.81rem);font-weight:500}
 .season[data-match=true],.months [data-state=yes]{color:#195740;background:#e3f2e6}
 .season[data-match=false],.months [data-state=no]{color:#96432e;background:#fcece5}
+.season.observed[data-match=false],.months [data-state=observed]{color:#55595c;background:#eff0f1}
 .season .icon{width:14px;height:14px}
 .retry{display:grid;place-items:center;height:100%;background:var(--paper);color:var(--green);cursor:pointer}
 .profile{padding:18px 20px 24px;border-top:1px solid var(--line)}
