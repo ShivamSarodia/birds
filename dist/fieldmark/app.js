@@ -184,9 +184,11 @@ function filteredEmpty(message,detail=false){
  return `<div class="empty"><h2${detail?' id="birdName"':''}>${message}</h2><button class="outline" data-act="settings">Settings</button></div>`;
 }
 function favoritesPrompt(){
- let text='i am attempting to identify a bird. i suspect it is one of the below. explain how i should tell these apart to know what i’m looking at.';
+ let text='I’m trying to identify a bird. I’m considering the possibilities listed below.';
  const place=nearby.activeLocation;
- if(place)text+=' i’m at '+place+' at the current time.';
+ if(place)text+=' I’m near '+place+' right now.';
+ text+='\n\nHow can I tell them apart in the field? Which specific markings, calls, or behaviors would make the identification unmistakable? If no single clue is conclusive, what combination of clues should I look for?';
+ text+='\n\nWhat other species, if any, should I consider, and how can I rule them in or out?';
  // The saved set includes filtered and offscreen rows. A saved group represents
  // the taxon itself, not its example bird or all of its descendants.
  const items=[...favorites].reverse().map(key=>{

@@ -77,7 +77,7 @@ def exercise(browser, url):
     page.evaluate("window.open=url=>{window.link=url}")
     loc('#askFavorites').tap()
     prompt = page.evaluate("new URL(window.link).searchParams.get('q')")
-    assert 'San Francisco, CA 94114 at the current time.' in prompt
+    assert 'I’m near San Francisco, CA 94114 right now.' in prompt
     assert 'Hudsonian Godwit' in prompt and 'Marbled Godwit' in prompt and 'Family: Scolopacidae' in prompt
     assert not loc('[href="#bird/3950"]').count()
     loc('[href="#bird/3954"]').tap()
@@ -107,7 +107,7 @@ def exercise(browser, url):
     loc("#settings").wait_for(state="hidden")
     ready()
     assert loc('#locationButton span').inner_text() == 'Here & now'
-    assert '37.76, -122.43 at the current time.' in page.evaluate('favoritesPrompt()')
+    assert 'I’m near 37.76, -122.43 right now.' in page.evaluate('favoritesPrompt()')
     # Small steps accumulate from the last prediction. A return trip reuses the first.
     for lat, n in [(37.76004, 1), (37.83, 1), (37.91, 2), (37.76, 2)]:
         ctx.set_geolocation({"latitude": lat, "longitude": -122.43})
@@ -131,7 +131,7 @@ def exercise(browser, url):
     assert total() == 696
     loc('#favoritesLink').tap()
     assert loc('#collection .card').count() == 3
-    assert 'current time' not in page.evaluate('favoritesPrompt()')
+    assert 'I’m near' not in page.evaluate('favoritesPrompt()')
     assert not loc('.sizeBadge[data-rate="rare"]').count()
     assert page.evaluate("""!localStorage.getItem('fieldmark.location.v1') &&
         Object.keys(localStorage).every(k=>!k.startsWith('fieldmark.scores'))""")

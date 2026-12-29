@@ -61,7 +61,12 @@ def exercise(browser, url, width):
     seed(keys)
     assert page.evaluate("document.body.scrollWidth<=innerWidth")
     text = prompt()
-    assert 'current time' not in text and text.count('\n- ') == 3
+    assert text.startswith('I’m trying to identify a bird.')
+    assert 'How can I tell them apart in the field?' in text
+    assert 'markings, calls, or behaviors would make the identification unmistakable?' in text
+    assert 'If no single clue is conclusive' in text
+    assert 'What other species, if any, should I consider' in text
+    assert 'I’m near' not in text and text.count('\n- ') == 3
     assert 'Species: Snowy Plover' in text and 'Family: Charadriidae' in text and 'Order: Charadriiformes' in text
     loc('.remove').first.tap()
     assert saved() == keys[:-1]
