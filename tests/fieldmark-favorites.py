@@ -12,7 +12,7 @@ def exercise(browser, url, width):
     page.set_default_timeout(12000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.add_init_script("window.open=(url,target,opts)=>{window.lastOpen={url,target,opts}}")
+    page.add_init_script("window.opens=[];window.open=(url,target,opts)=>window.opens.push({url,target,opts})")
     page.goto(url+'#favorites', wait_until='domcontentloaded')
     loc = page.locator
     loc('.favorites').wait_for()
@@ -31,9 +31,9 @@ def exercise(browser, url, width):
         return page.evaluate("JSON.parse(localStorage.getItem('fieldmark.favorites.v1'))")
 
     def prompt():
-        page.evaluate('window.lastOpen=null')
+        page.evaluate('window.opens=[]')
         loc('#askFavorites').tap()
-        opened = page.evaluate("window.lastOpen")
+        opened, = page.evaluate("window.opens")
         url = urlsplit(opened['url'])
         assert url.scheme == 'https' and url.netloc == 'chatgpt.com'
         assert opened['target'] == '_blank' and 'noreferrer' in opened['opts']

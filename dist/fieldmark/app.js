@@ -168,13 +168,15 @@ function undoRemoval(){
  dismissRemoval();
  saveFavorites();
 }
-// A browser may suppress the first synthetic click after a fast swipe.
-$('#removal button').addEventListener('touchend',event=>{
- if(event.touches.length||event.changedTouches.length!==1)return;
+// Mobile browsers may suppress the next click after a fast drag. Accept a
+// single touch ending on the same control, and cancel its synthetic click.
+document.addEventListener('touchend',event=>{
+ const button=event.target.closest('#askFavorites,#removal button,.favorites .remove');
+ if(!button||event.touches.length||event.changedTouches.length!==1)return;
  const {clientX,clientY}=event.changedTouches[0];
- if(document.elementFromPoint(clientX,clientY)!==event.currentTarget)return;
+ if(!button.contains(document.elementFromPoint(clientX,clientY)))return;
  event.preventDefault();
- undoRemoval();
+ button.click();
 },{passive:false});
 function filteredEmpty(message,detail=false){
  if(nearby.unavailable)message=nearby.busy?'Checking local birds…':'Local estimates unavailable';
